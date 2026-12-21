@@ -15,3 +15,5 @@ D44 (en `docs/DECISIONES.md`).
 
 ## Commits
 Ver `git log` (feat(frontend): página Cupo, Refs #12).
+
+Resumen para cierre: Página Cupo con oferta, rechazo, aceptación y banner de recuperación. Las pruebas de la fase pasan; la cita REC se verifica con el simulador.

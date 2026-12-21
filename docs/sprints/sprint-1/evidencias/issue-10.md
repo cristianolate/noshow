@@ -14,3 +14,5 @@ Página `/seleccionar-usuario` que lista `GET /api/usuarios`, guarda el usuario 
 
 ## Decisiones
 D42.
+
+Resumen para cierre: Selección de usuario con redirección por rol y comodín. Las pruebas de la fase pasan en verde.

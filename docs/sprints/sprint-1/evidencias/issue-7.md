@@ -22,3 +22,5 @@ D39. No se agregó prueba de `RelojService` (temporizador) ni de las rutas (las 
 
 ## Commits
 Ver `git log` (Refs #7).
+
+Resumen para cierre: Núcleo con `ApiService` tipado, interceptores de usuario y error, guards por rol y reloj. Las pruebas de `nucleo.spec.ts` pasan en verde.

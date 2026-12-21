@@ -15,3 +15,5 @@ D46.
 
 ## Commits
 Ver `git log` (Refs #14).
+
+Resumen para cierre: Recordatorios con el orden de §13, «Confirmó» y guard de secretaria. Las pruebas de la fase pasan en verde.

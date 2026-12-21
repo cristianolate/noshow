@@ -13,3 +13,5 @@ Página `/agenda`: selectores de fecha y centro, segment por profesional/box, bu
 
 ## Decisiones
 D43.
+
+Resumen para cierre: Agenda con botones solo desde `acciones_permitidas` y «No asistió» según la hora. Las pruebas de la fase pasan; falta la prueba manual en navegador.

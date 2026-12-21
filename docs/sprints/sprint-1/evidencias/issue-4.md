@@ -42,3 +42,5 @@ Ninguna nueva (la forma de `Recordatorio`, `EventoAuditoria` y `CandidatoExcluid
 
 ## Commits
 - 6472c95 feat(frontend): contratos TypeScript core/modelos.ts (Refs #4)
+
+Resumen para cierre: Contratos `modelos.ts` alineados con §10, §12 y §13, con tabla 1:1 endpoint a interfaz para el PR. Compilan y sus pruebas pasan.

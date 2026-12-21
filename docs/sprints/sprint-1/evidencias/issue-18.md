@@ -16,3 +16,5 @@
 
 ## Decisiones
 D50: `lang="es-CL"` en el documento y tablas con scroll horizontal en vez de rediseño para tablet.
+
+Resumen para cierre: Accesibilidad básica (`lang` es-CL, `aria-label` y tablas con scroll) y build sin warnings. La revisión en navegador a 768 px queda pendiente de verificar.

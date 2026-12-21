@@ -11,3 +11,5 @@ D41 (ver `docs/DECISIONES.md`).
 
 ## Commits
 Ver `git log` (Refs #9).
+
+Resumen para cierre: Componentes compartidos: `estado-chip` con los 6 estados, `riesgo-badge`, `kpi-card`, `filtro-fechas` y `tabla-ofertas`. Sus 7 pruebas pasan en verde.

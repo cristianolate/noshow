@@ -15,3 +15,5 @@ D45 (BOM re-antepuesto en la descarga).
 
 ## Commits
 23017c9
+
+Resumen para cierre: Historial con filtros, paginación y CSV con BOM y `;`. Las pruebas de la fase pasan; la descarga real en navegador no está verificada.

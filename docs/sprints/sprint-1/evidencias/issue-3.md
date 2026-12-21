@@ -22,3 +22,5 @@ D35 (Vitest) y D36 (sin Capacitor, cdk, ESLint 10).
 
 ## Commits
 8a49e84 feat(frontend): proyecto Ionic Angular standalone con versiones fijadas (Refs #3)
+
+Resumen para cierre: Proyecto Ionic 8 y Angular 21 con versiones fijadas sin `^`, locale es-CL, proxy a :8000 y `npm start` en :8100. Build, lint y pruebas por defecto en verde.

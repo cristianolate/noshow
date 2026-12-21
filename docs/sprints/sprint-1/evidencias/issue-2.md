@@ -13,3 +13,5 @@ Manual en Git Bash: `python scripts/tareas.py ayuda` lista los cuatro objetivos 
 
 ## Decisiones
 Ninguna nueva.
+
+Resumen para cierre: Andamiaje listo: `.editorconfig`, objetivos front documentados en `tareas.py` y README mínimo. `python scripts/tareas.py ayuda` lista los cuatro objetivos front en Git Bash.

@@ -15,3 +15,5 @@ D47.
 
 ## Commits
 Ver `git log` (Refs #15).
+
+Resumen para cierre: Panel con KPI, gráficos de ng2-charts y guard de jefa; las tasas null se muestran como «—». Las pruebas de la fase pasan en verde.

@@ -19,3 +19,5 @@
 
 ## Commits
 Ver `git log` (Refs #17).
+
+Resumen para cierre: Tour de Driver.js por rol con botón «Ver tour» y pruebas en verde. El recorrido manual con capturas quedó pendiente.

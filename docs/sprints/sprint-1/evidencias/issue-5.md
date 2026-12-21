@@ -15,3 +15,5 @@ Contenido: `usuarios` (3, §10.2), `catalogos` (centros con región/comuna, espe
 ## Decisiones
 - Citas con offset `-03:00` (Santiago, horario de verano) y `fecha_hora_fin` calculada; el riesgo, acciones y cupos los calcula el mock del simulador (issues posteriores).
 - `catalogos.especialidades` incluye solo las especialidades usadas en datos (no las ~100 oficiales). Sin número D nuevo.
+
+Resumen para cierre: Generador de fixtures determinista: 153 citas, 40 entradas de espera y fechas con agenda 16 a 18-12. Dos ejecuciones producen el mismo archivo.

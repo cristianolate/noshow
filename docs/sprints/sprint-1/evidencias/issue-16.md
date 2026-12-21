@@ -15,3 +15,5 @@ D48.
 
 ## Commits
 Ver `git log` (Refs #16).
+
+Resumen para cierre: Auditoría con filtros, paginación y guard de jefa. Las pruebas de la fase pasan en verde.

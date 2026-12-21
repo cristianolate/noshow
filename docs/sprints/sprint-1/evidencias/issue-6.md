@@ -20,3 +20,5 @@ El interceptor se registra en `main.ts` (`provideHttpClient(withInterceptors([..
 
 ## Commits
 Ver `git log` (Refs #6).
+
+Resumen para cierre: Simulador en memoria con CA1 a CA5, permisos 401 y 403 y reloj D26. Sus 15 pruebas pasan en verde.

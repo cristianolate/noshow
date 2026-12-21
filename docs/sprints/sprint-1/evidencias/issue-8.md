@@ -14,3 +14,5 @@ D40 (ver `docs/DECISIONES.md`).
 
 ## Commits
 Ver `git log` (feat(frontend) layout, Refs #8).
+
+Resumen para cierre: Layout con split-pane, menú por rol, reloj «Mié 16-12-2026 12:00 (simulado)» y pie fijo. Sus pruebas pasan en verde.
