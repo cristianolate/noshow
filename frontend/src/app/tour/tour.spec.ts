@@ -38,16 +38,15 @@ describe('TourService y botón «Ver tour»', () => {
   });
 
   it('el layout muestra el botón y el tour se puede abrir, cerrar y repetir', async () => {
-    localStorage.setItem(
-      CLAVE_USUARIO,
-      JSON.stringify({ usuario_id: 1, nombre: 'U', rol: 'jefa', centro_id: null }),
-    );
-    TestBed.configureTestingModule({ providers: [
+    localStorage.setItem(CLAVE_USUARIO, JSON.stringify({ usuario_id: 1, nombre: 'U', rol: 'jefa', centro_id: null }));
+    TestBed.configureTestingModule({
+      providers: [
         provideRouter([
           { path: 'panel', children: [] },
           { path: 'historial', children: [] },
         ]),
-      ] });
+      ],
+    });
     const fx = TestBed.createComponent(LayoutComponent);
     fx.detectChanges();
     expect(fx.nativeElement.querySelector('[data-testid="ver-tour"]')).not.toBeNull();

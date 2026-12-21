@@ -40,7 +40,8 @@ const SECRETARIA: PasoTour[] = [
     ruta: '/agenda',
     selector: '[data-testid="ofrecer"]',
     titulo: 'Ofrecer el cupo',
-    descripcion: 'Pulsa «Ofrecer a …», registra la respuesta (Aceptó, Rechazó o No contestó) y el cupo pasa al siguiente.',
+    descripcion:
+      'Pulsa «Ofrecer a …», registra la respuesta (Aceptó, Rechazó o No contestó) y el cupo pasa al siguiente.',
   },
   {
     ruta: '/historial',
