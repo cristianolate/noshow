@@ -191,7 +191,19 @@ def ofrecer(
 
 
 def _revalidar_aceptacion(db: Session, oferta: Oferta, cupo: Cupo) -> None:
-    """R4(4) y R6 al aceptar; si falla, 409 y la oferta sigue pendiente."""
+    """R4(1), R4(4) y R6 al aceptar; si falla, 409 y la oferta sigue pendiente."""
+    entrada = db.scalar(
+        select(ListaEspera)
+        .where(ListaEspera.lista_espera_id == oferta.lista_espera_id)
+        .with_for_update()
+    )
+    if entrada is None or entrada.estado != "activa":
+        raise ErrorNegocio(
+            "LISTA_ESPERA_NO_ACTIVA",
+            "La persona ya no está activa en la lista de espera (p. ej., ya aceptó otro cupo).",
+            409,
+            {"paciente_id": oferta.paciente_id},
+        )
     ventana = {"ini": cupo.fecha_hora, "fin": cupo.fecha_hora_fin}
     if db.execute(_SQL_CITA_SOLAPADA, {"pac": oferta.paciente_id, **ventana}).first():
         raise ErrorNegocio(

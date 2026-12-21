@@ -186,6 +186,42 @@ def test_acepta_falla_por_box_ocupado(cliente, db, escenario, crear_cita):
     assert escenario.estado == "ofreciendo"
 
 
+def test_acepta_falla_si_la_entrada_ya_no_esta_activa(
+    cliente, db, crear_cupo, crear_entrada_lista, reloj_fijo, reiniciar_secuencia_rec
+):
+    """R4(1): una persona con ofertas pendientes en dos cupos no puede aceptar ambas."""
+    reloj_fijo(AHORA)
+    c1 = crear_cupo(T0, box="B-A")
+    c2 = crear_cupo(T0 + timedelta(hours=3), box="B-B")
+    crear_entrada_lista("PAC-T0001")
+    o1 = ofrecer(cliente, c1.cupo_id).json()["oferta"]
+    # estado heredado/concurrente: segunda oferta pendiente para la misma entrada
+    db.add(
+        Oferta(
+            cupo_id=c2.cupo_id,
+            lista_espera_id=o1["lista_espera_id"]
+            if "lista_espera_id" in o1
+            else db.get(Oferta, o1["oferta_id"]).lista_espera_id,
+            paciente_id="PAC-T0001",
+            orden_en_cupo=1,
+            posicion_en_lista=1,
+            prioridad="Alta",
+            fecha_ingreso=date(2026, 11, 1),
+            motivo="x",
+            ofrecida_en=AHORA,
+            ofrecida_por=1,
+            respuesta="pendiente",
+        )
+    )
+    c2.estado = "ofreciendo"
+    db.commit()
+    o2 = db.scalars(select(Oferta).where(Oferta.cupo_id == c2.cupo_id)).one()
+    assert responder(cliente, o1["oferta_id"], "acepta").status_code == 200
+    r = responder(cliente, o2.oferta_id, "acepta")
+    assert r.status_code == 409 and codigo(r) == "LISTA_ESPERA_NO_ACTIVA"
+    assert db.scalars(select(Cita).where(Cita.origen == "recuperada")).all().__len__() == 1
+
+
 def test_responder_dos_veces_409(cliente, escenario):
     o = ofrecer(cliente, escenario.cupo_id).json()["oferta"]
     assert responder(cliente, o["oferta_id"], "rechaza").status_code == 200

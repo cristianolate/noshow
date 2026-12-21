@@ -35,6 +35,7 @@ export type CodigoError =
   | 'PACIENTE_CON_CITA_A_ESA_HORA'
   | 'RELOJ_NO_EDITABLE'
   | 'OFERTA_INMUTABLE'
+  | 'LISTA_ESPERA_NO_ACTIVA'
   | 'VALIDACION';
 
 // ---------- §10.1 Errores ----------
