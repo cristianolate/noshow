@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Annotated
 
-from fastapi import Depends, Header
+from fastapi import Depends, Header, Request
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -27,6 +27,7 @@ MATRIZ: dict[str, frozenset[str]] = {
 
 
 def usuario_actual(
+    request: Request,
     db: Annotated[Session, Depends(get_db)],
     x_usuario_id: Annotated[str | None, Header()] = None,
 ) -> Usuario:
@@ -39,6 +40,7 @@ def usuario_actual(
     usuario = db.get(Usuario, uid) if uid is not None else None
     if usuario is None or not usuario.activo:
         raise ErrorNegocio("USUARIO_INVALIDO", "El usuario no existe o está inactivo.", 401)
+    request.state.usuario_id = usuario.usuario_id  # lo lee el middleware de auditoría
     return usuario
 
 

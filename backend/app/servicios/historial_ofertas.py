@@ -10,6 +10,7 @@ from typing import Any
 from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
 
+from app.auditoria import auditar
 from app.config import get_settings
 from app.modelos import Cupo, Especialidad, Oferta, Usuario
 from app.servicios import cupos as srv_cupos
@@ -122,6 +123,7 @@ def exportar_csv(db: Session, ahora: datetime, **filtros: Any) -> str:
     w = csv.writer(buf, delimiter=";", lineterminator="\r\n")
     w.writerow(COLUMNAS)
     for o, c in filas:
+        auditar("Patient", o.paciente_id)
         fh = c.fecha_hora.astimezone(z)
         w.writerow(
             _celda(v)

@@ -95,7 +95,7 @@ def test_csv_consultas_constantes(cliente, db, ofertas):
     from sqlalchemy import event
 
     n = []
-    ev = lambda *a: n.append(1)  # noqa: E731
+    ev = lambda _c, _cur, st, *_a: n.append(1) if "evento_auditoria" not in st else None  # noqa: E731
     event.listen(db.get_bind(), "before_cursor_execute", ev)
     try:
         cliente.get("/api/ofertas/export.csv", headers=H1)

@@ -8,6 +8,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.auditoria import auditar
 from app.config import get_settings
 from app.errores import ErrorNegocio
 from app.modelos import Cita, Paciente, Recordatorio, Usuario
@@ -118,4 +119,5 @@ def registrar(
 def riesgo_paciente(db: Session, paciente_id: str, fecha_referencia: date) -> dict[str, Any]:
     if db.get(Paciente, paciente_id) is None:
         raise ErrorNegocio("NO_ENCONTRADO", f"No existe el paciente {paciente_id}.", 404)
+    auditar("Patient", paciente_id)
     return riesgo_en_lote(db, [paciente_id], fecha_referencia)[paciente_id]

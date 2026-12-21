@@ -9,6 +9,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.auditoria import auditar
 from app.errores import ErrorNegocio, traducir_integridad
 from app.modelos import Cita, Cupo, HistorialEstadoCita, ListaEspera, Oferta, Usuario
 from app.servicios import citas as srv_citas
@@ -44,6 +45,9 @@ def ofertas_a_dicts(db: Session, ofertas: list[Oferta]) -> list[dict[str, Any]]:
     def usuario(uid: int | None) -> dict[str, Any] | None:
         return None if uid is None else {"usuario_id": uid, "nombre": nombres.get(uid)}
 
+    for o in ofertas:
+        auditar("Patient", o.paciente_id)
+        auditar("Task", o.oferta_id)
     return [
         {
             "oferta_id": o.oferta_id,

@@ -5,10 +5,10 @@
 - Sprint: 2 — Backend, estándares de salud e integración
 - Rama: sprint-2-backend (desde `main` con el PR #19 fusionado)
 - Fase: implementación
-- Issue en curso: — (último terminado: #30 S2-11)
-- Issues: 11/16 cerrados (#20–#35, milestone del Sprint 2; `docs/sprints/sprint-2/issues.json`)
+- Issue en curso: — (último terminado: #31 S2-12)
+- Issues: 12/16 cerrados (#20–#35, milestone del Sprint 2; `docs/sprints/sprint-2/issues.json`)
 - Plan: `docs/sprints/sprint-2/PLAN.md`
-- Decisiones nuevas: D51–D83 (H2, H3, H5–H9 y H11 decididos)
+- Decisiones nuevas: D51–D84 (H2, H3, H5–H9 y H11 decididos)
 - Bloqueos / preguntas abiertas: ninguno
 - Pendientes heredados del S1: recorrido en navegador real (se cubre en S2-15 con la API real)
 - Próximo paso: `/clear` y continuar con el siguiente issue del plan (siguiente del plan). Nota: puerto 8000 ocupado localmente por Manager.exe

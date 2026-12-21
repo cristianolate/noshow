@@ -9,6 +9,7 @@ from typing import Any
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
+from app.auditoria import auditar
 from app.config import get_settings
 from app.dominio.lista_espera import EntradaMotivo, texto_motivo
 from app.errores import ErrorNegocio
@@ -139,6 +140,10 @@ def resumenes_cupos(db: Session, cupos: Sequence[Cupo]) -> list[dict[str, Any]]:
             )
         )
     }
+    for c in cupos:
+        auditar("Slot", c.cupo_id)
+        if c.cupo_id in pendientes:
+            auditar("Patient", pendientes[c.cupo_id]["paciente_id"])
     return [
         {
             "cupo_id": c.cupo_id,
@@ -200,6 +205,7 @@ def total_elegibles(db: Session, cupo: Cupo) -> int:
 
 
 def _candidato(fila: Any, posicion: int, ref: date, riesgo: dict, motivo: str) -> dict[str, Any]:
+    auditar("Patient", fila.paciente_id)
     return {
         "posicion": posicion,
         "lista_espera_id": fila.lista_espera_id,
@@ -249,6 +255,8 @@ def armar_candidatos(
 def _excluidos(db: Session, cupo: Cupo, fecha_referencia: date) -> list[dict[str, Any]]:
     filas = list(db.execute(_SQL_EXCLUIDOS, _params(cupo)))
     riesgos = riesgo_en_lote(db, (f.paciente_id for f in filas), fecha_referencia)
+    for f in filas:
+        auditar("Patient", f.paciente_id)
     return [
         {
             "lista_espera_id": f.lista_espera_id,

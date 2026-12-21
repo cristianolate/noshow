@@ -8,6 +8,7 @@ from typing import Any
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session, aliased
 
+from app.auditoria import auditar
 from app.dominio.estados import acciones_permitidas, validar_transicion
 from app.dominio.liberacion import libera_cupo
 from app.errores import ErrorNegocio, traducir_integridad
@@ -60,6 +61,7 @@ def _ref(codigo: str | None, glosa: str | None) -> dict[str, str] | None:
 
 def cita_a_dict(fila: Any, riesgo: dict) -> dict[str, Any]:
     c: Cita = fila.Cita
+    auditar("Patient", c.paciente_id)
     return {
         "cita_id": c.cita_id,
         "fecha_hora": c.fecha_hora.isoformat(),
@@ -132,6 +134,7 @@ def transicionar(
     cita = db.scalars(select(Cita).where(Cita.cita_id == cita_id).with_for_update()).first()
     if cita is None:
         raise _no_encontrada(cita_id)
+    auditar("Appointment", cita.cita_id)
     origen = cita.estado
     validar_transicion(origen, estado_destino)  # 409 TRANSICION_INVALIDA; nada se escribe
     if estado_destino == "cancelada":

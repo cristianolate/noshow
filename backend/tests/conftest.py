@@ -18,6 +18,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from alembic import command
+from app.auditoria import EscritorSavepoint, obtener_escritor
 from app.config import get_settings
 from app.db import get_db
 from app.main import app
@@ -87,6 +88,7 @@ def db(engine_test) -> Iterator[Session]:
 @pytest.fixture
 def cliente(db: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db
+    app.dependency_overrides[obtener_escritor] = lambda: EscritorSavepoint(db)
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()

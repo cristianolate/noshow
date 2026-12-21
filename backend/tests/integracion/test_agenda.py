@@ -59,7 +59,8 @@ def test_agenda_maximo_5_consultas(cliente, db, crear_cita, crear_historial, rel
     conn = db.get_bind()
 
     def contar(_c, _cur, statement, *_a):
-        if not statement.startswith(("SAVEPOINT", "RELEASE")):  # artefacto del fixture
+        propio = statement.startswith(("SAVEPOINT", "RELEASE")) or "evento_auditoria" in statement
+        if not propio:  # artefactos del fixture y de la auditoría
             conteo.append(statement)
 
     event.listen(conn, "before_cursor_execute", contar)
