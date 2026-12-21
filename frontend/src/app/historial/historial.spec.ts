@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import type { Catalogos, PaginaOfertas } from '../core/modelos';
 
-import { asegurarBom, construirConsulta, totalPaginas } from './consulta';
+import { asegurarBom, construirConsulta, nombreExportacion, totalPaginas } from './consulta';
 import { HistorialPage } from './historial.page';
 
 describe('construirConsulta (filtros del historial)', () => {
@@ -65,5 +65,49 @@ describe('HistorialPage', () => {
     const f = TestBed.createComponent(HistorialPage);
     f.detectChanges();
     expect(listarOfertas).toHaveBeenCalledWith({ pagina: 1, tamano: 50 });
+  });
+});
+
+describe('exportación CSV', () => {
+  it('nombra el archivo con la fecha del sistema', () => {
+    expect(nombreExportacion(new Date(2026, 11, 5))).toBe('ofertas_2026-12-05.csv');
+  });
+  it('el Blob empieza con BOM y el enlace se agrega y quita del body', async () => {
+    const cat = { centros: [], especialidades: [] } as unknown as Catalogos;
+    const pagina: PaginaOfertas = { total: 0, pagina: 1, tamano: 50, items: [] };
+    const exportarOfertasCsv = vi.fn().mockReturnValue(of('a;b'));
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: ApiService,
+          useValue: { obtenerCatalogos: () => of(cat), listarOfertas: () => of(pagina), exportarOfertasCsv },
+        },
+      ],
+    });
+    let blob: Blob | undefined;
+    URL.createObjectURL = vi.fn((b: Blob) => {
+      blob = b;
+      return 'blob:x';
+    });
+    URL.revokeObjectURL = vi.fn();
+    let enDom = false;
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      enDom = document.body.contains(this);
+      expect(this.download).toMatch(/^ofertas_\d{4}-\d{2}-\d{2}\.csv$/);
+    });
+    const f = TestBed.createComponent(HistorialPage);
+    f.detectChanges();
+    f.componentInstance.exportar();
+    expect(click).toHaveBeenCalled();
+    expect(enDom).toBe(true);
+    expect(document.body.querySelector('a[download]')).toBeNull();
+    const buf = await new Promise<ArrayBuffer>((ok) => {
+      const lector = new FileReader();
+      lector.onload = () => ok(lector.result as ArrayBuffer);
+      lector.readAsArrayBuffer(blob!);
+    });
+    const bytes = new Uint8Array(buf);
+    expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    click.mockRestore();
   });
 });

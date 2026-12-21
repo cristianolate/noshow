@@ -17,7 +17,7 @@ import { ApiService } from '../core/api.service';
 import type { Catalogos, PaginaOfertas, RespuestaOferta } from '../core/modelos';
 
 import type { FiltrosHistorial } from './consulta';
-import { asegurarBom, construirConsulta, TAMANO_PAGINA, totalPaginas } from './consulta';
+import { asegurarBom, construirConsulta, nombreExportacion, TAMANO_PAGINA, totalPaginas } from './consulta';
 
 const RESPUESTAS: { valor: RespuestaOferta; etiqueta: string }[] = [
   { valor: 'pendiente', etiqueta: 'Pendiente' },
@@ -181,8 +181,10 @@ export class HistorialPage {
         const url = URL.createObjectURL(new Blob([asegurarBom(csv)], { type: 'text/csv;charset=utf-8' }));
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'export.csv';
+        a.download = nombreExportacion();
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         URL.revokeObjectURL(url);
         void this.toast.create({ message: 'CSV exportado.', duration: 2500 }).then((t) => t.present());
       },
