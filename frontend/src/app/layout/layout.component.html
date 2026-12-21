@@ -1,0 +1,42 @@
+<ion-split-pane contentId="principal">
+  <ion-menu contentId="principal">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>noshow</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        @for (o of opciones(); track o.ruta) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item [routerLink]="o.ruta" routerLinkActive="activo" lines="none" detail="false">
+              <ion-icon slot="start" [name]="o.icono"></ion-icon>
+              <ion-label>{{ o.titulo }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <div id="principal" class="principal">
+    <ion-header>
+      <ion-toolbar>
+        <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+        <ion-title>{{ titulo() }}</ion-title>
+        <ion-buttons slot="end">
+          <app-reloj-sistema></app-reloj-sistema>
+          @if (usuario(); as u) {
+            <span class="usuario" data-testid="usuario">{{ u.nombre }} · {{ rolTexto() }}</span>
+          }
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <div class="contenido"><ion-router-outlet></ion-router-outlet></div>
+    <ion-footer>
+      <ion-toolbar>
+        <p class="pie" data-testid="pie">{{ pie }}</p>
+      </ion-toolbar>
+    </ion-footer>
+  </div>
+</ion-split-pane>

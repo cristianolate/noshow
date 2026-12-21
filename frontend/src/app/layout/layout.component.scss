@@ -1,0 +1,24 @@
+.principal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.contenido {
+  position: relative;
+  flex: 1;
+}
+.usuario {
+  margin: 0 12px;
+  font-size: 0.9rem;
+}
+.pie {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--ion-color-medium);
+}
+ion-item.activo {
+  --background: var(--ion-color-light);
+  font-weight: 600;
+}
