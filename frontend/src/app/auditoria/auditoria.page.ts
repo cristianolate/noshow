@@ -11,11 +11,17 @@ import {
 
 import type { RangoFechas } from '../compartido/filtro-fechas.component';
 import { FiltroFechasComponent } from '../compartido/filtro-fechas.component';
+import { fechaHoraCl } from '../compartido/formato-fecha';
 import { ApiService } from '../core/api.service';
 import type { PaginaAuditoria } from '../core/modelos';
 
 import type { FiltrosAuditoria } from './consulta';
 import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } from './consulta';
+
+/** «45 entidades»; con `+` si el backend truncó la lista. */
+export function textoEntidades(n: number, truncadas: boolean): string {
+  return `${n}${truncadas ? '+' : ''} ${n === 1 ? 'entidad' : 'entidades'}`;
+}
 
 /** §10.12 / §11.1 Registro de auditoría (solo jefa). */
 @Component({
@@ -74,18 +80,25 @@ import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } f
         <tbody>
           @for (e of items(); track e.id) {
             <tr>
-              <td>{{ e.registrado_en }}</td>
-              <td>{{ e.usuario_id ?? '—' }}</td>
+              <td>{{ fechaHora(e.registrado_en) }}</td>
+              <td>{{ e.usuario?.nombre ?? '—' }}</td>
               <td>{{ etiqueta(e.accion) }}</td>
               <td>{{ e.interaccion }}</td>
               <td>{{ e.metodo_http }} {{ e.ruta }}</td>
               <td>{{ e.http_status }}</td>
               <td>
-                @for (en of e.entidades; track $index) {
-                  <span>{{ en.tipo }}/{{ en.id }} </span>
-                }
-                @if (e.entidades_truncadas) {
-                  <span>…</span>
+                @if (e.entidades.length > 0) {
+                  <details>
+                    <summary>{{ textoEntidades(e.entidades.length, e.entidades_truncadas) }}</summary>
+                    @for (en of e.entidades; track $index) {
+                      <span>{{ en.tipo }}/{{ en.id }} </span>
+                    }
+                    @if (e.entidades_truncadas) {
+                      <span>…</span>
+                    }
+                  </details>
+                } @else {
+                  —
                 }
               </td>
             </tr>
@@ -139,6 +152,8 @@ export class AuditoriaPage {
 
   protected readonly acciones = ACCIONES;
   protected readonly etiqueta = etiquetaAccion;
+  protected readonly fechaHora = fechaHoraCl;
+  protected readonly textoEntidades = textoEntidades;
   readonly filtros = signal<FiltrosAuditoria>({});
   readonly pagina = signal(1);
   readonly datos = signal<PaginaAuditoria | null>(null);
