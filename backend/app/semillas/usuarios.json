@@ -1,0 +1,5 @@
+[
+  {"usuario_id": 1, "nombre": "Carolina Muñoz", "rol": "secretaria", "centro_codigo": "CEN-01"},
+  {"usuario_id": 2, "nombre": "Javiera Soto", "rol": "secretaria", "centro_codigo": "CEN-02"},
+  {"usuario_id": 3, "nombre": "Patricia Rojas", "rol": "jefa", "centro_codigo": null}
+]
