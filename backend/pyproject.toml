@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noshow-backend"
+version = "0.1.0"
+description = "API de noshow: agenda ambulatoria y recuperación de cupos (datos ficticios)"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi==0.168.3",
+    "uvicorn[standard]==0.58.0",
+    "SQLAlchemy==2.0.59",
+    "psycopg[binary]==3.3.10",
+    "alembic==1.20.1",
+    "pydantic-settings==2.16.4",
+    "typer==0.29.5",
+    "tzdata==2026.6",
+    "fhir.resources==8.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "httpx==0.29.0",
+    "ruff==0.17.8",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "rendimiento: pruebas de rendimiento (excluidas de la corrida normal)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
