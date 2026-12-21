@@ -137,6 +137,12 @@ def lint():
         correr([npm(), "run", "lint", "--if-present"], FRONT)
 
 
+@tarea("fixtures")
+def fixtures():
+    """Regenera frontend/src/app/mock/fixtures.json desde data/ (solo stdlib)."""
+    correr([sys.executable, str(RAIZ / "scripts/generar_fixtures.py")])
+
+
 @tarea("bitacora")
 def bitacora():
     correr([sys.executable, str(RAIZ / "scripts/bitacora.py")])
