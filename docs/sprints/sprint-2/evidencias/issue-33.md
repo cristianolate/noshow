@@ -10,5 +10,8 @@
 - Plan: `Index Scan using idx_lista_espera_orden on lista_espera`; sin `Seq Scan` sobre `lista_espera` (los Seq Scan restantes son de `oferta`/`cupo`, tablas casi vacías).
 - `python scripts/tareas.py test-perf`: 2 passed, 293 deselected. `python scripts/tareas.py test`: 293 passed, 2 deselected (rendimiento excluido). ruff sin errores.
 
+## Commits
+- 9e7c34d
+
 ## Decisiones
 - D88 (agregada a `docs/DECISIONES.md`).
