@@ -118,6 +118,8 @@ def api():
 @tarea("test")
 def test():
     correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", py(), "-m", "pytest", "-m", "not rendimiento", "--cov=app"], BACK)
+    # Umbral S2-16 (§14.1): >= 85 % en dominio y servicios (D91)
+    correr([py(), "-m", "coverage", "report", "--include=app/dominio/*,app/servicios/*", "--fail-under=85"], BACK)
 
 
 @tarea("test-perf")
