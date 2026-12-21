@@ -63,5 +63,22 @@ def reloj(
     typer.echo(f"Reloj fijado en {ahora.isoformat()} (offset {offset.total_seconds():.0f} s)")
 
 
+@app.command("sembrar-rendimiento")
+def sembrar_rendimiento_cmd(
+    n: Annotated[
+        int, typer.Option("--n", min=1, help="Entradas activas de lista de espera")
+    ] = 5000,
+) -> None:
+    """Siembra `n` entradas, `n` citas y 1 cupo (semilla fija) para la demo de §20."""
+    from app.semillas.rendimiento import limpiar_rendimiento, sembrar_rendimiento
+
+    with sessionmaker(bind=engine)() as db:
+        limpiar_rendimiento(db)
+        cupo_id = sembrar_rendimiento(db, n)
+        db.commit()
+    typer.echo(f"Sembradas {n} entradas activas y {n} citas; cupo_id={cupo_id}")
+    typer.echo(f"Prueba: GET /api/cupos/{cupo_id}/candidatos?limite=20")
+
+
 if __name__ == "__main__":
     app()

@@ -5,8 +5,8 @@
 - Sprint: 2 — Backend, estándares de salud e integración
 - Rama: sprint-2-backend (desde `main` con el PR #19 fusionado)
 - Fase: implementación
-- Issue en curso: — (último terminado: #32 S2-13)
-- Issues: 13/16 cerrados (#20–#35, milestone del Sprint 2; `docs/sprints/sprint-2/issues.json`)
+- Issue en curso: — (último terminado: #33 S2-14)
+- Issues: 14/16 cerrados (#20–#35, milestone del Sprint 2; `docs/sprints/sprint-2/issues.json`)
 - Plan: `docs/sprints/sprint-2/PLAN.md`
 - Decisiones nuevas: D51–D87 (H2, H3, H5–H9 y H11 decididos)
 - Bloqueos / preguntas abiertas: ninguno
