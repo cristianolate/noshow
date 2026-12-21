@@ -21,7 +21,15 @@ from alembic import command
 from app.config import get_settings
 from app.db import get_db
 from app.main import app
-from app.modelos import Centro, Cita, HistorialAsistencia, ListaEspera, Paciente, Profesional
+from app.modelos import (
+    Centro,
+    Cita,
+    Cupo,
+    HistorialAsistencia,
+    ListaEspera,
+    Paciente,
+    Profesional,
+)
 from app.reloj import get_reloj
 from app.semillas.cargar import cargar_catalogos, cargar_usuarios
 
@@ -211,3 +219,35 @@ def crear_historial(db: Session) -> Callable[..., HistorialAsistencia]:
         return h
 
     return fabrica
+
+
+@pytest.fixture
+def crear_cupo(db: Session, crear_cita: Callable[..., Cita]) -> Callable[..., Cupo]:
+    """Crea una cita `cancelada` y su cupo (estado `disponible` por defecto)."""
+
+    def fabrica(inicio: datetime, *, estado: str = "disponible", **kw) -> Cupo:
+        cita = crear_cita(inicio, estado="cancelada", **kw)
+        cupo = Cupo(
+            cita_origen_id=cita.cita_id,
+            centro_id=cita.centro_id,
+            profesional_id=cita.profesional_id,
+            box=cita.box,
+            especialidad_codigo=cita.especialidad_codigo,
+            tipo_consulta_codigo=cita.tipo_consulta_codigo,
+            fecha_hora=cita.fecha_hora,
+            fecha_hora_fin=cita.fecha_hora_fin,
+            duracion_min=cita.duracion_min,
+            estado=estado,
+            liberado_en=inicio - timedelta(hours=3),
+        )
+        db.add(cupo)
+        db.flush()
+        return cupo
+
+    return fabrica
+
+
+@pytest.fixture
+def reiniciar_secuencia_rec(db: Session) -> None:
+    """La secuencia REC no se revierte con el rollback: se reinicia dentro de la transacción."""
+    db.execute(text("ALTER SEQUENCE seq_cita_recuperada RESTART WITH 1"))

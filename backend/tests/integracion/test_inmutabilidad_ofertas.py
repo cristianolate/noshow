@@ -99,3 +99,10 @@ def test_respuesta_ya_registrada_no_se_cambia(db, oferta):
 
 def test_volver_a_pendiente_falla(db, oferta):
     _falla(db, "UPDATE oferta SET respuesta = 'pendiente' WHERE oferta_id = :i", i=oferta.oferta_id)
+
+
+def test_no_existen_rutas_de_borrado_ni_edicion(cliente, oferta):
+    h = {"X-Usuario-Id": "1"}
+    for metodo in ("delete", "put", "patch"):
+        r = getattr(cliente, metodo)(f"/api/ofertas/{oferta.oferta_id}", headers=h)
+        assert r.status_code == 405, metodo

@@ -52,3 +52,35 @@ def test_ca5(cliente, crear_cita, crear_historial, reloj_fijo):
     assert cita["riesgo_inasistencia"]["en_riesgo"] is True
     assert cita["riesgo_inasistencia"]["fechas"] == ["2026-10-05", "2026-11-20"]
     assert j["resumen"]["pacientes_en_riesgo"] == 1
+
+
+def _escenario_ca1(crear_cupo, crear_entrada_lista, reloj_fijo):
+    reloj_fijo(datetime(2026, 12, 16, 8, tzinfo=Z))
+    cupo = crear_cupo(datetime(2026, 12, 16, 10, tzinfo=Z))  # especialidad 3 = Cardiología
+    crear_entrada_lista("PAC-014", prioridad="Alta", fecha_ingreso=date(2026, 12, 1))
+    crear_entrada_lista("PAC-022", prioridad="Alta", fecha_ingreso=date(2026, 11, 28))
+    crear_entrada_lista("PAC-031", prioridad="Media", fecha_ingreso=date(2026, 11, 20))
+    return cupo
+
+
+def test_ca1(cliente, crear_cupo, crear_entrada_lista, reloj_fijo):
+    """Orden de candidatos: PAC-022, PAC-014, PAC-031."""
+    cupo = _escenario_ca1(crear_cupo, crear_entrada_lista, reloj_fijo)
+    j = cliente.get(f"/api/cupos/{cupo.cupo_id}/candidatos", headers=H1).json()
+    assert [c["paciente_id"] for c in j["candidatos"]] == ["PAC-022", "PAC-014", "PAC-031"]
+
+
+def test_ca2(cliente, crear_cupo, crear_entrada_lista, reloj_fijo):
+    """Ofrecer a PAC-022 y rechazar: pasa a PAC-014; el cupo muestra 2 ofertas."""
+    cupo = _escenario_ca1(crear_cupo, crear_entrada_lista, reloj_fijo)
+    o = cliente.post(f"/api/cupos/{cupo.cupo_id}/ofertas", headers=H1).json()["oferta"]
+    assert o["paciente_id"] == "PAC-022"
+    r = cliente.post(
+        f"/api/ofertas/{o['oferta_id']}/respuesta", json={"respuesta": "rechaza"}, headers=H1
+    ).json()
+    assert r["siguiente_oferta"]["paciente_id"] == "PAC-014"
+    d = cliente.get(f"/api/cupos/{cupo.cupo_id}", headers=H1).json()
+    assert [(x["orden_en_cupo"], x["paciente_id"], x["respuesta"]) for x in d["ofertas"]] == [
+        (1, "PAC-022", "rechaza"),
+        (2, "PAC-014", "pendiente"),
+    ]
