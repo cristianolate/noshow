@@ -41,6 +41,12 @@ export const routes: Routes = [
         loadComponent: () => import('./recordatorios/recordatorios.page').then((m) => m.RecordatoriosPage),
       },
       {
+        path: 'panel',
+        canActivate: [rolGuard],
+        data: { roles: ['jefa'] },
+        loadComponent: () => import('./panel/panel.page').then((m) => m.PanelPage),
+      },
+      {
         path: 'home',
         loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
       },
