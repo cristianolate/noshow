@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -112,7 +113,16 @@ def importar():
 
 @tarea("api")
 def api():
-    correr([py(), "-m", "uvicorn", "app.main:app", "--reload", "--port", os.environ.get("NOSHOW_API_PORT", "8000")], BACK)
+    puerto = os.environ.get("NOSHOW_API_PORT", "8000")
+    with socket.socket() as s:
+        if s.connect_ex(("127.0.0.1", int(puerto))) == 0:
+            sys.exit(
+                f"El puerto {puerto} ya está en uso por otro programa. Elige otro y reintenta:\n"
+                "  export NOSHOW_API_PORT=8001   # Git Bash\n"
+                "  python scripts/tareas.py api\n"
+                "(y el mismo valor al correr `tareas.py front` y `demo`)."
+            )
+    correr([py(), "-m", "uvicorn", "app.main:app", "--reload", "--port", puerto], BACK)
 
 
 @tarea("test")
