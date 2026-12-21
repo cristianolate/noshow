@@ -117,6 +117,11 @@ describe('PanelPage', () => {
     expect(el.querySelectorAll('[data-testid="fila-especialidad"]').length).toBe(1);
     expect(el.querySelector('[data-testid="grafico-dias"]')).not.toBeNull();
     expect(el.querySelector('[data-testid="grafico-causas"]')).not.toBeNull();
+    for (const id of ['grafico-dias', 'grafico-causas']) {
+      const c = el.querySelector(`[data-testid='${id}']`);
+      expect(c?.getAttribute('role')).toBe('img');
+      expect(c?.getAttribute('aria-label')).toBeTruthy();
+    }
     expect(el.querySelector('[data-testid="ver-historial"]')?.getAttribute('href')).toBe('/historial');
   });
 

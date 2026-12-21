@@ -77,6 +77,8 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
           <canvas
             baseChart
             data-testid="grafico-dias"
+            role="img"
+            aria-label="Gráfico de barras: cupos liberados y recuperados por día"
             type="bar"
             [data]="datosDias()"
             [options]="opcionesBarras"
@@ -88,6 +90,8 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
           <canvas
             baseChart
             data-testid="grafico-causas"
+            role="img"
+            aria-label="Gráfico de barras horizontales: causas por las que se pierden los cupos"
             type="bar"
             [data]="datosCausas()"
             [options]="opcionesHorizontal"
