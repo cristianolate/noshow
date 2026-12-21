@@ -1,0 +1,281 @@
+{
+  "sprint": 1,
+  "nombre": "Frontend",
+  "milestone": "Sprint 1 — Frontend",
+  "rama": "sprint-1-frontend",
+  "issues": [
+    {
+      "clave": "S1-01",
+      "titulo": "Andamiaje del repositorio para el frontend",
+      "cuerpo": "## Contexto\nPreparar el repositorio para trabajar en Windows 10 con Git Bash sin `make` (H11): `.editorconfig` (UTF-8, LF), revisión de los objetivos front de `scripts/tareas.py` y README mínimo con cómo levantar el frontend.\n\n## Secciones de spec\n- §5.2 (estructura)\n- H11\n- CLAUDE.md (restricciones del entorno)\n\n## Criterios de aceptación\n- [ ] `.editorconfig` con UTF-8, LF e indentación coherente con Angular\n- [ ] `python scripts/tareas.py ayuda` lista `front-install`, `front`, `test-front` y `build-front`\n- [ ] README mínimo con los requisitos (Node, npm, Chrome) y los comandos `tareas.py` del frontend\n- [ ] Todos los comandos funcionan en Git Bash\n\n## Pruebas esperadas\n- Ejecución manual de `python scripts/tareas.py ayuda` en Git Bash (evidencia en el PR)\n\n## Fuera de alcance\nProyecto Angular (S1-02). Backend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "devops",
+        "tipo:chore"
+      ],
+      "depende_de": [],
+      "tamano": "S",
+      "numero": 2
+    },
+    {
+      "clave": "S1-02",
+      "titulo": "Proyecto Ionic Angular standalone con versiones fijadas",
+      "cuerpo": "## Contexto\nCrear `frontend/` con `npx @ionic/cli start frontend blank --type=angular-standalone --no-git` (o la bandera equivalente). Fijar las versiones de D29 sin `^`: @ionic/angular 8.8.x, Angular 21.x, ng2-charts 10.x, chart.js 4.x, driver.js 1.4.x. Registrar el locale `es-CL`, `proxy.conf.json` (/api → http://localhost:8000) y los environments con `apiBaseUrl='/api'` y `useMock`.\n\n## Secciones de spec\n- §4.3\n- §5.2\n- §11.2\n- D29\n- D30\n\n## Criterios de aceptación\n- [ ] `npm start` levanta en http://localhost:8100 usando `proxy.conf.json`\n- [ ] `npm run build` de producción sin errores\n- [ ] `package.json` sin `^` ni `~`; `npm ls @angular/core @ionic/angular ng2-charts` muestra las versiones de D29\n- [ ] Locale `es-CL` registrado: `DatePipe` formatea `dd-MM-yyyy` y `HH:mm`\n- [ ] `environment.useMock` = true en desarrollo\n- [ ] Runner de pruebas identificado y `python scripts/tareas.py test-front` funciona (ajustar tareas.py si la plantilla trae Vitest, D30)\n\n## Pruebas esperadas\n- Prueba por defecto del componente raíz pasa con `python scripts/tareas.py test-front`\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:chore"
+      ],
+      "depende_de": [
+        "S1-01"
+      ],
+      "tamano": "M",
+      "numero": 3
+    },
+    {
+      "clave": "S1-03",
+      "titulo": "Contratos TypeScript `core/modelos.ts` fieles a §10",
+      "cuerpo": "## Contexto\nDefinir las interfaces TypeScript idénticas a los esquemas de la API: errores (§10.1), usuarios, reloj, catálogos, agenda, citas, transiciones, cupos, candidatos, ofertas, historial paginado, panel (§12), serie diaria, recordatorios (§13) y auditoría (§10.12). Este archivo es el contrato compartido por el simulador y los servicios.\n\n## Secciones de spec\n- §10 completa\n- §12 (forma de la respuesta)\n- §13\n- D34\n\n## Criterios de aceptación\n- [ ] Tipos literales para estados de cita, estados de cupo, respuestas de oferta, motivos de no liberación, motivos de exclusión y códigos de error\n- [ ] Nombres de campos idénticos a §10 (snake_case en español)\n- [ ] `cancelaciones_sin_registro?` opcional en los KPI del panel (D34)\n- [ ] Tabla de revisión 1:1 endpoint → interfaz en la descripción del PR\n\n## Pruebas esperadas\n- `npm run build` compila (verificación de tipos)\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-02"
+      ],
+      "tamano": "M",
+      "numero": 4
+    },
+    {
+      "clave": "S1-04",
+      "titulo": "Generador de fixtures desde `data/` para el simulador",
+      "cuerpo": "## Contexto\nScript `scripts/generar_fixtures.py` (solo stdlib, UTF-8, LF) que lee `data/*.csv` y `data/codigos_n231/` y escribe `frontend/src/app/mock/fixtures.json` (versionado). Todas las citas son de CEN-01 (H2). Usa las glosas oficiales N231 por código (H8). Usuarios de §10.2 con CEN-01/CEN-02. No modifica `data/`.\n\n## Secciones de spec\n- §6 (lectura de archivos)\n- §10.2 (usuarios semilla)\n- D32\n- D33\n- H2\n- H8\n\n## Criterios de aceptación\n- [ ] `fixtures.json` contiene 153 citas, 40 entradas de lista de espera, el historial de asistencia, los centros con región y comuna, las especialidades, los tipos de consulta y de identificador y los 3 usuarios\n- [ ] `fechas_con_agenda` = 2026-12-16, 2026-12-17 y 2026-12-18 (D33)\n- [ ] Glosas de especialidad oficiales por código; las diferencias con el CSV se imprimen como advertencia\n- [ ] Determinista: dos ejecuciones producen el mismo archivo\n- [ ] Objetivo `python scripts/tareas.py fixtures` agregado\n\n## Pruebas esperadas\n- Ejecutar el script dos veces y comparar con `git diff --exit-code`\n\n## Fuera de alcance\nImportador real a BD (S2). Backend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-03"
+      ],
+      "tamano": "M",
+      "numero": 5
+    },
+    {
+      "clave": "S1-05",
+      "titulo": "API simulada en memoria (interceptor `mock-api`)",
+      "cuerpo": "## Contexto\nInterceptor HTTP activable con `environment.useMock` que responde todos los endpoints de §10 con estado en memoria inicializado desde `fixtures.json`. Replica el flujo de demo completo (D28): R1 (máquina de estados y `acciones_permitidas`), R2 (≥ 60 min libera), R3/R4 (orden, elegibilidad 1–6, excluidos y texto de motivo §8.4), R5 (ofrecer, siguiente automática, aceptar crea `REC-000001` confirmada, expiración), R7 (ventana de 90 días inclusive), recordatorios §13, panel §12 y serie diaria, auditoría con sus propios eventos y export CSV. El reloj simulado arranca en 2026-12-16T12:00-03:00 (D26), avanza en tiempo real y guarda el offset en `localStorage`. Errores con el formato §10.1 y la matriz de permisos §10.2. Encabezado en el código: «Simulador de desarrollo; no es la implementación oficial de las reglas (ver S2)».\n\n## Secciones de spec\n- §8.1–§8.5, §8.7\n- §9\n- §10 completa\n- §12\n- §13\n- D26\n- D28\n\n## Criterios de aceptación\n- [ ] CA1: candidatos de Cardiología CEN-01 para el cupo del 17-12 10:00 en orden PAC-022, PAC-014, PAC-031, …\n- [ ] CA2: PAC-022 rechaza → oferta automática a PAC-014; 2 ofertas registradas\n- [ ] CA3: cancelar CIT-0069 con reloj 17-12 09:30 → `cupo_liberado=false`, `motivo_no_liberado=MENOS_DE_60_MIN`\n- [ ] CA4: `atendida → no_asistio` → 409 `TRANSICION_INVALIDA` con `detalle {estado_actual, estado_solicitado, permitidos}`\n- [ ] CA5: PAC-052 aparece con `en_riesgo=true` en la agenda del 16-12\n- [ ] Sin `X-Usuario-Id` → 401; la jefa transiciona → 403; la secretaria pide el panel → 403\n- [ ] PUT/POST reiniciar del reloj funcionan; reiniciar vuelve a D26\n- [ ] Export CSV con BOM, separador `;` y las columnas de §10.10\n\n## Pruebas esperadas\n- Pruebas unitarias del simulador para CA1–CA5, permisos y reloj\n\n## Fuera de alcance\nImplementación oficial de R1–R7 en backend (S2). Backend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "pruebas",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S1-03",
+        "S1-04"
+      ],
+      "tamano": "L",
+      "numero": 6
+    },
+    {
+      "clave": "S1-06",
+      "titulo": "Núcleo: servicios, interceptores y guards",
+      "cuerpo": "## Contexto\n`api.service` (un método por endpoint, base `environment.apiBaseUrl`), `usuario.service` (signal `usuarioActual`, `localStorage` `noshow.usuario`), `usuario.interceptor` (`X-Usuario-Id`), `error.interceptor` (`ion-toast` danger 4 s con `error.mensaje`; con 401 limpia el usuario y navega a `/seleccionar-usuario`), `usuario.guard`, `rol.guard`, `reloj.service` (consulta al iniciar y cada 60 s).\n\n## Secciones de spec\n- §11.2\n- §10.1\n- §10.2\n\n## Criterios de aceptación\n- [ ] Cada endpoint de §10 tiene su método tipado con `modelos.ts`\n- [ ] El interceptor añade `X-Usuario-Id` solo si hay usuario\n- [ ] Con 401 se limpia el usuario y se redirige\n- [ ] Los guards bloquean sin usuario y por rol\n\n## Pruebas esperadas\n- `usuario.interceptor` añade la cabecera (§14.6)\n- `error.interceptor` maneja 401\n- `rol.guard` permite o deniega según el rol\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "pruebas",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-03"
+      ],
+      "tamano": "M",
+      "numero": 7
+    },
+    {
+      "clave": "S1-07",
+      "titulo": "Layout: split-pane, menú por rol, reloj del sistema y pie",
+      "cuerpo": "## Contexto\n`ion-split-pane` con `ion-menu`: Agenda, Recordatorios (secretaria), Historial de ofertas, Panel (jefa), Auditoría (jefa), Cambiar usuario. Barra superior con el nombre de la página, componente `reloj-sistema` (formato «Mié 16-12-2026 12:00 (simulado)», modal con `ion-datetime` para fijar la hora y botón «Reiniciar») y el nombre y rol del usuario. Pie fijo de §11.3.\n\n## Secciones de spec\n- §11.3\n- §9\n- §10.3 (reloj)\n\n## Criterios de aceptación\n- [ ] El menú muestra solo las opciones del rol\n- [ ] El reloj muestra la hora simulada; fijar o reiniciar la hora se refleja en las vistas\n- [ ] Con `editable=false` se oculta el botón de cambiar hora\n- [ ] Pie: «Datos 100 % ficticios · Prototipo sin autenticación real · API FHIR R4: /api/fhir/metadata»\n\n## Pruebas esperadas\n- Prueba del menú por rol\n- Prueba de formato del reloj\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-06"
+      ],
+      "tamano": "M",
+      "numero": 8
+    },
+    {
+      "clave": "S1-08",
+      "titulo": "Componentes compartidos",
+      "cuerpo": "## Contexto\n`estado-chip` (etiqueta es-CL y color por estado: agendada medium, confirmada primary, llego tertiary, atendida success, cancelada dark, no_asistio danger), `riesgo-badge` (ícono naranjo con tooltip «2 inasistencias en 90 días: 05-10-2026, 20-11-2026»), `kpi-card`, `filtro-fechas`, `tabla-ofertas` (reutilizada en Cupo, Historial y Panel).\n\n## Secciones de spec\n- §11.9\n- §11.4 (colores)\n- §14.6\n\n## Criterios de aceptación\n- [ ] `estado-chip` correcto para los 6 estados\n- [ ] `riesgo-badge` solo visible si `en_riesgo`, con fechas en dd-mm-aaaa\n- [ ] `tabla-ofertas` usable en las 3 páginas\n\n## Pruebas esperadas\n- Prueba de `estado-chip`: etiqueta y color de los 6 estados (§14.6)\n- Prueba de `riesgo-badge`\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "pruebas",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-03"
+      ],
+      "tamano": "M",
+      "numero": 9
+    },
+    {
+      "clave": "S1-09",
+      "titulo": "Página Seleccionar usuario",
+      "cuerpo": "## Contexto\nLista de usuarios desde `GET /api/usuarios`; al elegir se guarda y se redirige según el rol.\n\n## Secciones de spec\n- §11.1\n- §10.2\n\n## Criterios de aceptación\n- [ ] Secretaria → `/agenda`; jefa → `/panel`\n- [ ] La ruta `**` redirige a `/agenda` o a `/seleccionar-usuario` si no hay usuario\n- [ ] «Cambiar usuario» del menú vuelve a esta página\n\n## Pruebas esperadas\n- Prueba de redirección por rol\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-06",
+        "S1-07"
+      ],
+      "tamano": "S",
+      "numero": 10
+    },
+    {
+      "clave": "S1-10",
+      "titulo": "Página Agenda (HU1, HU2)",
+      "cuerpo": "## Contexto\nSelector de fecha limitado a `fechas_con_agenda` + fecha de referencia, centro, segment «Por profesional | Por box», buscador por `paciente_id`, filtro por estado, tarjetas resumen y lista agrupada. Acciones solo desde `acciones_permitidas`; «No asistió» solo si `ahora >= fecha_hora`; «Cancelar» abre `ion-alert` con motivos y observación; toasts verde y amarillo; chip «Cupo: {estado}» → `/cupos/{id}`; badge «Recuperada»; recarga cada 60 s y tras cada acción.\n\n## Secciones de spec\n- §11.4\n- §10.4\n- §10.5\n- §8.1\n- D31\n\n## Criterios de aceptación\n- [ ] Los botones se generan exclusivamente desde `acciones_permitidas`\n- [ ] Cancelar CIT-0068 con reloj 16-12 12:00 → toast «Cupo liberado. ¿Ofrecerlo ahora?» que navega al cupo\n- [ ] Cancelar con < 60 min → toast amarillo «Cancelación con menos de 60 minutos: el cupo no se ofrece.»\n- [ ] PAC-052 (CIT-0049) con `riesgo-badge`\n- [ ] CEN-02 muestra el estado vacío explicativo (D31)\n- [ ] La jefa ve la agenda sin botones de acción\n\n## Pruebas esperadas\n- Prueba de la función de mapeo `acciones_permitidas` → botones: no dibuja acciones no permitidas (§14.6)\n- Prueba de «No asistió» oculto antes de la hora\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "pruebas",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S1-05",
+        "S1-07",
+        "S1-08"
+      ],
+      "tamano": "L",
+      "numero": 11
+    },
+    {
+      "clave": "S1-11",
+      "titulo": "Página Cupo (HU3, HU4)",
+      "cuerpo": "## Contexto\nCabecera del cupo con cuenta regresiva; «A quién ofrecer» con `criterio_orden`, tabla de candidatos (fila 1 destacada) y toggle «Ver excluidos y por qué»; botón «Ofrecer a {PAC}»; tarjeta «Oferta en curso» con «Aceptó», «Rechazó» y «No contestó» más observación; toast «Se pasó a {PAC}»; banner «Cupo recuperado: cita {REC} creada para {PAC}»; línea de tiempo inmutable. Vista de solo lectura para la jefa. Manejo de los 409 (`PACIENTE_CON_CITA_A_ESA_HORA`, `BOX_OCUPADO`: indicar registrar «rechaza» con observación).\n\n## Secciones de spec\n- §11.5\n- §10.6–§10.9\n- §8.4\n- §8.5\n\n## Criterios de aceptación\n- [ ] Flujo CA2 completo en la UI: ofrecer a PAC-022 → Rechazó → toast «Se pasó a PAC-014» → Aceptó → banner REC\n- [ ] La cita REC aparece en la agenda del 17-12 con badge «Recuperada»\n- [ ] El botón «Ofrecer» se oculta con una oferta pendiente o un cupo cerrado\n- [ ] La jefa no ve los botones de acción\n\n## Pruebas esperadas\n- Prueba de visibilidad de los botones según el estado del cupo y el rol\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S1-10"
+      ],
+      "tamano": "L",
+      "numero": 12
+    },
+    {
+      "clave": "S1-12",
+      "titulo": "Página Historial de ofertas y exportación CSV (HU5)",
+      "cuerpo": "## Contexto\nFiltros (rango de fechas, centro, especialidad, respuesta, paciente), tabla paginada con `tabla-ofertas` y botón «Exportar CSV» que descarga `export.csv` con los mismos filtros.\n\n## Secciones de spec\n- §11.7\n- §10.10\n\n## Criterios de aceptación\n- [ ] Los filtros y la paginación funcionan contra el simulador\n- [ ] El CSV descargado tiene BOM, separador `;` y las columnas exactas de §10.10\n- [ ] Orden `ofrecida_en DESC, oferta_id DESC`\n\n## Pruebas esperadas\n- Prueba de construcción de los parámetros de filtro\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-08"
+      ],
+      "tamano": "M",
+      "numero": 13
+    },
+    {
+      "clave": "S1-13",
+      "titulo": "Página Recordatorios priorizados (S2)",
+      "cuerpo": "## Contexto\nLista de citas `agendada` del día (por defecto, el día siguiente a la fecha de referencia) ordenada según §13, con número de prioridad, `riesgo-badge`, hora, paciente, especialidad y último intento; botones «Confirmó», «No contestó» y «Dejé mensaje»; leyenda de orden.\n\n## Secciones de spec\n- §13\n- §11.6\n\n## Criterios de aceptación\n- [ ] Para el 17-12, CIT-0054 (PAC-209, en riesgo) aparece primero\n- [ ] «Confirmó» pasa la cita a `confirmada` y sale de la lista\n- [ ] Leyenda visible: «… No se envían mensajes reales.»\n- [ ] Solo secretaria (guard de rol)\n\n## Pruebas esperadas\n- Prueba del orden mostrado\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-05",
+        "S1-08"
+      ],
+      "tamano": "M",
+      "numero": 14
+    },
+    {
+      "clave": "S1-14",
+      "titulo": "Página Panel de la jefa (S1, HU5)",
+      "cuerpo": "## Contexto\nFiltros (rango, centro, especialidad); fila de `kpi-card` (Cupos liberados, Cupos recuperados, Tasa de recuperación %, Horas perdidas, Tasa de pérdida % con referencia «línea base ~20 %»); barras por día (ng2-charts); barras horizontales «¿Por qué se pierden?» + tabla de motivos de cancelación; tabla por especialidad; embudo de ofertas; últimas 20 ofertas con enlace a `/ofertas`.\n\n## Secciones de spec\n- §12\n- §11.8\n- D34\n\n## Criterios de aceptación\n- [ ] Los KPI se recalculan al cambiar los filtros\n- [ ] Tasas null se muestran como «—»\n- [ ] Los gráficos se renderizan con datos del simulador\n- [ ] Tras el flujo de la demo, cupos recuperados = 1\n- [ ] Solo jefa (guard de rol)\n\n## Pruebas esperadas\n- Prueba de formato de porcentajes y valores null\n\n## Fuera de alcance\nCálculo oficial de métricas en SQL (S2). Backend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-05",
+        "S1-08"
+      ],
+      "tamano": "L",
+      "numero": 15
+    },
+    {
+      "clave": "S1-15",
+      "titulo": "Página Auditoría (jefa)",
+      "cuerpo": "## Contexto\nTabla paginada de eventos de auditoría con filtros (desde, hasta, usuario, paciente, acción), orden `registrado_en DESC`.\n\n## Secciones de spec\n- §10.12\n- §11.1\n\n## Criterios de aceptación\n- [ ] Filtros y paginación funcionan\n- [ ] La secretaria no accede (guard; el simulador responde 403)\n\n## Pruebas esperadas\n- Prueba del guard de rol en la ruta\n\n## Fuera de alcance\nRegistro de auditoría inmutable real y AuditEvent FHIR (S2). Backend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "auditoria",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-05"
+      ],
+      "tamano": "S",
+      "numero": 16
+    },
+    {
+      "clave": "S1-16",
+      "titulo": "Tour guiado con Driver.js por rol",
+      "cuerpo": "## Contexto\nBotón «Ver tour» en la barra. Secretaria: agenda → cancelar CIT-0068 → cupo → ofrecer. Jefa: panel → historial. Sigue el guion corregido D27 y usa textos en es-CL.\n\n## Secciones de spec\n- K5\n- D27\n- §14.7 (corregido por H4)\n\n## Criterios de aceptación\n- [ ] El tour de la secretaria recorre los pasos sobre elementos reales de la UI\n- [ ] El tour de la jefa recorre el panel y el historial\n- [ ] El tour se puede cerrar y repetir; no deja la UI en un estado inconsistente\n\n## Pruebas esperadas\n- Recorrido manual documentado con capturas en `docs/sprints/sprint-1/evidencias/`\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S1-10",
+        "S1-11",
+        "S1-12",
+        "S1-13",
+        "S1-14"
+      ],
+      "tamano": "M",
+      "numero": 17
+    },
+    {
+      "clave": "S1-17",
+      "titulo": "Accesibilidad, responsive y presupuesto de build",
+      "cuerpo": "## Contexto\nRevisión final del sprint: etiquetas accesibles (aria-label en los botones de ícono), contraste, uso en tablet ≥ 768 px, textos en es-CL y fechas dd-mm-aaaa, y build de producción sin warnings de presupuesto.\n\n## Secciones de spec\n- §3\n- §11.3\n- §14.6\n\n## Criterios de aceptación\n- [ ] `npm run build` de producción sin warnings de presupuesto\n- [ ] Usable a 768 px y en escritorio\n- [ ] Sin textos en inglés visibles\n- [ ] Revisión manual documentada en `docs/sprints/sprint-1/evidencias/`\n\n## Pruebas esperadas\n- Ejecutar `python scripts/tareas.py build-front` y `test-front` en verde\n\n## Fuera de alcance\nBackend real, BD, FHIR y despliegue (Sprints 2 y 3).\n\nPlan: `docs/sprints/sprint-1/PLAN.md`",
+      "etiquetas": [
+        "sprint-1",
+        "frontend",
+        "tipo:chore"
+      ],
+      "depende_de": [
+        "S1-09",
+        "S1-15",
+        "S1-16"
+      ],
+      "tamano": "S",
+      "numero": 18
+    }
+  ]
+}

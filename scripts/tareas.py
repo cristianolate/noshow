@@ -106,21 +106,25 @@ def test_perf():
 
 @tarea("front-install")
 def front_install():
+    """Instala las dependencias del frontend (npm ci)."""
     correr([npm(), "ci"], FRONT)
 
 
 @tarea("front")
 def front():
+    """Levanta el frontend en modo desarrollo (npm start)."""
     correr([npm(), "start"], FRONT)
 
 
 @tarea("test-front")
 def test_front():
-    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", npm(), "test", "--", "--watch=false", "--browsers=ChromeHeadless"], FRONT)
+    """Corre las pruebas unitarias del frontend (Vitest vía `ng test --no-watch`, D30/D35)."""
+    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", npm(), "run", "test:unit"], FRONT)
 
 
 @tarea("build-front")
 def build_front():
+    """Compila el frontend para producción (npm run build)."""
     correr([npm(), "run", "build"], FRONT)
 
 
@@ -131,6 +135,12 @@ def lint():
         correr([py(), "-m", "ruff", "format", "--check", "."], BACK)
     if (FRONT / "package.json").exists():
         correr([npm(), "run", "lint", "--if-present"], FRONT)
+
+
+@tarea("fixtures")
+def fixtures():
+    """Regenera frontend/src/app/mock/fixtures.json desde data/ (solo stdlib)."""
+    correr([sys.executable, str(RAIZ / "scripts/generar_fixtures.py")])
 
 
 @tarea("bitacora")

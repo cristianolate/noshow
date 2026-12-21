@@ -8,7 +8,7 @@ Estado: `abierto` → `decidido (D-n)`.
 
 | # | Hallazgo | Evidencia | Propuesta | Sprint | Estado |
 |---|---|---|---|---|---|
-| H1 | **Hora de referencia contradictoria.** LEEME fija «16-12-2026 12:00 (las citas anteriores ya ocurrieron)», pero la spec pone `RELOJ_INICIAL = 08:00`. A las 08:00 las 48 citas del 16-12 entre 09:00 y 11:30 ya estarían en `atendida`/`no_asistio`, en el futuro. | `LEEME.txt` línea 2; spec §9 | `RELOJ_INICIAL=2026-12-16T12:00:00-03:00` | S1 (mock) y S2 | abierto |
+| H1 | **Hora de referencia contradictoria.** LEEME fija «16-12-2026 12:00 (las citas anteriores ya ocurrieron)», pero la spec pone `RELOJ_INICIAL = 08:00`. A las 08:00 las 48 citas del 16-12 entre 09:00 y 11:30 ya estarían en `atendida`/`no_asistio`, en el futuro. | `LEEME.txt` línea 2; spec §9 | `RELOJ_INICIAL=2026-12-16T12:00:00-03:00` | S1 (mock) y S2 | decidido (D26) |
 | H2 | **Centro de cada cita.** `agenda.csv` no tiene columna de centro. | LEEME: «agenda.csv: citas … de un centro médico ficticio (CEN-01)» | Regla §6.2(b): todas las citas son de `CEN-01`, citando el LEEME. No requiere preguntar. | S2 | abierto |
 | H3 | **Valor `asistio` en el historial** no está en la tabla de normalización §6.4 (la spec obliga a detenerse). | `historial_asistencia.csv`: 308 `asistio`, 51 `no_asistio`, 37 `cancelada` | Aceptar `asistio` como estado final válido **solo** del historial (no es estado de cita). | S2 | abierto |
 
@@ -16,13 +16,13 @@ Estado: `abierto` → `decidido (D-n)`.
 
 | # | Hallazgo | Evidencia | Propuesta | Sprint |
 |---|---|---|---|---|
-| H4 | **Guion de demo §14.7 imposible**: pide cancelar una Cardiología de las 10:00 del 16-12, pero CIT-0017 y CIT-0018 están `atendida`. | `agenda.csv` | Usar el 17-12: cancelar **CIT-0068** (10:00, PROF-01, confirmada) con reloj 16-12 12:00 → libera; candidatos PAC-022, PAC-014. Paso 6: reloj 17-12 09:31 y cancelar **CIT-0069** (10:00, PROF-02) → no libera. | S1 y S3 |
+| H4 | **Guion de demo §14.7 imposible**: pide cancelar una Cardiología de las 10:00 del 16-12, pero CIT-0017 y CIT-0018 están `atendida`. | `agenda.csv` | Usar el 17-12: cancelar **CIT-0068** (10:00, PROF-01, confirmada) con reloj 16-12 12:00 → libera; candidatos PAC-022, PAC-014. Paso 6: reloj 17-12 09:31 y cancelar **CIT-0069** (10:00, PROF-02) → no libera. | S1 y S3 — **decidido (D27)** |
 | H5 | **`test_fhir_coherencia` espera 3 `Task`** tras CA2 + aceptación, pero ese flujo produce 2 ofertas (PAC-022 rechaza, PAC-014 acepta). | spec §14.4 bis vs. §14.4 | Esperar 2 `Task` (rejected, completed). | S2 |
 | H6 | **`CUPO_VENCIDO` inalcanzable**: `expirar_vencidos()` corre antes de ofrecer, así que el cupo ya está `expirado` y responde `CUPO_NO_DISPONIBLE`. | spec §8.5 y §10.8 | Responder `CUPO_VENCIDO` cuando el cupo pasó a `expirado` **en esa misma llamada**; `CUPO_NO_DISPONIBLE` si ya lo estaba. | S2 |
 | H7 | **Panel: `cancelaciones_tardias` engañoso.** Las 5 canceladas importadas (CIT-0052, 0092, 0097, 0146, 0148) no generan cupo (D13), así que se contarían como «tardías» sin saber cuándo se cancelaron. | spec §12 | Excluir las citas importadas sin `cancelada_en` de `cancelaciones_tardias` y mostrarlas aparte como `cancelaciones_sin_registro`. | S2 (y UI en S1) |
 | H8 | **Glosas de especialidad del CSV ≠ catálogo oficial** (códigos sí coinciden): «Traumatología» (53 = Traumatología y Ortopedia), «Gastroenterología» (18 = … Adulto), «Medicina interna», **«Salud mental» (48 = Psiquiatría Adulto)**. | `agenda.csv`, `lista_espera.csv` vs. `codigos_n231/` | Usar siempre la glosa oficial por código; el importador reporta la diferencia como **advertencia** (no rechazo). Confirmar que «Salud mental» = Psiquiatría Adulto es aceptable. | S2 |
 | H9 | **Duplicado exacto** en historial: `PAC-206, 2026-11-02, asistio` dos veces. | `historial_asistencia.csv` | Insertar una vez y reportar como duplicado (no afecta R7). | S2 |
-| H10 | **CEN-02 sin agenda.** Solo existe agenda de CEN-01; Javiera Soto (secretaria CEN-02) verá agenda vacía; PAC-070 y PAC-018 nunca serán elegibles. | `agenda.csv`, `lista_espera.csv` | Mantener (demuestra el filtro por centro, R4.3). UI con estado vacío explicativo. | S1 |
+| H10 | **CEN-02 sin agenda.** Solo existe agenda de CEN-01; Javiera Soto (secretaria CEN-02) verá agenda vacía; PAC-070 y PAC-018 nunca serán elegibles. | `agenda.csv`, `lista_espera.csv` | Mantener (demuestra el filtro por centro, R4.3). UI con estado vacío explicativo. | S1 — **decidido (D31)** |
 
 ## Diferencias de nombres de columnas (para `mapeo_columnas.py`)
 
@@ -39,9 +39,16 @@ Estado: `abierto` → `decidido (D-n)`.
 | # | Hallazgo | Propuesta |
 |---|---|---|
 | H11 | La spec asume Docker Compose y `make` en local; el desarrollador trabaja en Windows 10 sin Docker ni WSL, con PostgreSQL local y Git Bash (sin `make`). | `scripts/tareas.py` como ejecutor multiplataforma; Makefile solo como atajo opcional. Verificar versión de PostgreSQL local (≥ 15) y que `btree_gist` esté disponible (`CREATE EXTENSION`). Pruebas contra BD local `noshow_test`. |
-| H12 | El orden pedido (frontend → backend) es inverso a las fases §18. | Sprint 1 «contract-first»: interfaces TS fieles a §10 + **API simulada** (interceptor con fixtures generados desde `data/`). Sprint 2 implementa el backend y retira el simulador con un issue de integración. Riesgo: deriva de contratos → prueba de contrato en S2 que compara `openapi.json` con `modelos.ts`. |
+| H12 | El orden pedido (frontend → backend) es inverso a las fases §18. | Sprint 1 «contract-first»: interfaces TS fieles a §10 + **API simulada** (interceptor con fixtures generados desde `data/`). Sprint 2 implementa el backend y retira el simulador con un issue de integración. Riesgo: deriva de contratos → prueba de contrato en S2 que compara `openapi.json` con `modelos.ts`. — **decidido (D28)** |
 | H13 | Afirmaciones normativas posteriores al corte de conocimiento del modelo (Ley 21.855 que posterga la 21.719; versión de CL Core 2.0.0 en ballot). | Verificar con fuentes oficiales antes de escribirlas en el README (Sprint 3); si no se pueden verificar, redactar con cautela. |
 | H14 | `make fhir-validate` requiere Java 17 y descarga del validador HL7. | Opcional; si no hay Java en Windows, ejecutarlo en CI (GitHub Actions) en Sprint 3. |
+
+## Desviaciones de la spec detectadas en el Sprint 1 (para aprobación en el PR)
+
+| # | Hallazgo | Evidencia | Propuesta | Sprint | Estado |
+|---|---|---|---|---|---|
+| H15 | **Agenda se aparta de §11.4.** La spec pide `ion-datetime` en popover y un único `ion-alert` con radio + observación. Se implementó `ion-select` con `fechas_con_agenda` + fecha de referencia (el `ion-datetime` no restringe bien a una lista) y dos `ion-alert` encadenados (radio de motivos y luego textarea), porque Ionic no mezcla radios y textarea en un alert. | `docs/DECISIONES.md` D43; `frontend/src/app/agenda/agenda.page.ts` | Aprobar la desviación en el PR o pedir el cambio a `ion-datetime`. | S1 | pendiente de aprobación en el PR (D43) |
+| H16 | **Ruta del historial.** §12 nombra la ruta `/ofertas`; el frontend usa `/historial` y el enlace «Ver historial completo» del panel apunta a ella. | `docs/DECISIONES.md` D47; `frontend/src/app/app.routes.ts` | Aprobar `/historial` o renombrar la ruta a `/ofertas`. | S1 | pendiente de aprobación en el PR (D47) |
 
 ## Datos útiles para pruebas (calculados del dataset real, ventana R7 = 17-09 a 16-12)
 
