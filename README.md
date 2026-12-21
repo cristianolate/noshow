@@ -7,3 +7,16 @@ Herramienta web para la agenda ambulatoria: registra estados de citas, recupera 
 
 ## Estado
 Ver `docs/sprints/ESTADO.md`.
+
+## Frontend: requisitos y comandos
+Requisitos (Windows 10 + Git Bash, sin `make`, sin Docker): Node.js LTS (con npm), Python 3.11 y Google Chrome (para las pruebas con ChromeHeadless).
+
+Todos los comandos se ejecutan desde la raíz del repositorio:
+
+| Comando | Qué hace |
+|---|---|
+| `python scripts/tareas.py ayuda` | Lista los objetivos disponibles |
+| `python scripts/tareas.py front-install` | Instala dependencias (`npm ci`) |
+| `python scripts/tareas.py front` | Levanta el frontend en desarrollo |
+| `python scripts/tareas.py test-front` | Corre las pruebas (ChromeHeadless) |
+| `python scripts/tareas.py build-front` | Compila para producción |
