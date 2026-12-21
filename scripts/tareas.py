@@ -112,7 +112,7 @@ def importar():
 
 @tarea("api")
 def api():
-    correr([py(), "-m", "uvicorn", "app.main:app", "--reload", "--port", "8000"], BACK)
+    correr([py(), "-m", "uvicorn", "app.main:app", "--reload", "--port", os.environ.get("NOSHOW_API_PORT", "8000")], BACK)
 
 
 @tarea("test")
