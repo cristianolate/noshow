@@ -19,6 +19,7 @@ function resumen(tasaRec: number | null, tasaPer: number | null, recuperados = 1
       cancelaciones: 12,
       cancelaciones_con_cupo: 7,
       cancelaciones_tardias: 5,
+      cancelaciones_sin_registro: 3,
       no_asistio: 14,
       cupos_liberados: 7,
       cupos_recuperados: recuperados,
@@ -112,7 +113,7 @@ describe('PanelPage', () => {
     const { f } = montar(resumen(0.571, 0.14, 1));
     const el = f.nativeElement as HTMLElement;
     const valores = Array.from(el.querySelectorAll('[data-testid="kpi-valor"]')).map((x) => x.textContent?.trim());
-    expect(valores).toEqual(['7', '1', '57,1 %', '21', '14 %']);
+    expect(valores).toEqual(['7', '1', '57,1 %', '21', '14 %', '3']);
     expect(el.textContent).toContain('línea base ~20 %');
     expect(el.querySelectorAll('[data-testid="fila-especialidad"]').length).toBe(1);
     expect(el.querySelector('[data-testid="grafico-dias"]')).not.toBeNull();

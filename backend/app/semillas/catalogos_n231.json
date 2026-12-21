@@ -1,0 +1,2146 @@
+{
+  "especialidad": [
+    {
+      "codigo": "1",
+      "glosa": "Anatomía Patológica"
+    },
+    {
+      "codigo": "2",
+      "glosa": "Anestesiología"
+    },
+    {
+      "codigo": "3",
+      "glosa": "Cardiología"
+    },
+    {
+      "codigo": "4",
+      "glosa": "Cirugía General"
+    },
+    {
+      "codigo": "5",
+      "glosa": "Cirugía de Cabeza, Cuello y Maxilofacial"
+    },
+    {
+      "codigo": "6",
+      "glosa": "Cirugía Cardiovascular"
+    },
+    {
+      "codigo": "7",
+      "glosa": "Cirugía de Tórax"
+    },
+    {
+      "codigo": "8",
+      "glosa": "Cirugía Plástica y Reparadora"
+    },
+    {
+      "codigo": "9",
+      "glosa": "Cirugía Pediátrica"
+    },
+    {
+      "codigo": "10",
+      "glosa": "Cirugía Vascular Periférica"
+    },
+    {
+      "codigo": "11",
+      "glosa": "Coloproctología"
+    },
+    {
+      "codigo": "12",
+      "glosa": "Dermatología"
+    },
+    {
+      "codigo": "13",
+      "glosa": "Diabetología"
+    },
+    {
+      "codigo": "14",
+      "glosa": "Endocrinología Adulto"
+    },
+    {
+      "codigo": "15",
+      "glosa": "Endocrinología Pediátrica"
+    },
+    {
+      "codigo": "16",
+      "glosa": "Enfermedades Respiratorias del Adulto"
+    },
+    {
+      "codigo": "17",
+      "glosa": "Enfermedades Respiratorias Pediátricas"
+    },
+    {
+      "codigo": "18",
+      "glosa": "Gastroenterología Adulto"
+    },
+    {
+      "codigo": "19",
+      "glosa": "Gastroenterología Pediátrica"
+    },
+    {
+      "codigo": "20",
+      "glosa": "Genética Clínica"
+    },
+    {
+      "codigo": "21",
+      "glosa": "Geriatría"
+    },
+    {
+      "codigo": "22",
+      "glosa": "Ginecología Pediátrica y de la Adolescencia"
+    },
+    {
+      "codigo": "23",
+      "glosa": "Hematología"
+    },
+    {
+      "codigo": "24",
+      "glosa": "Imagenología"
+    },
+    {
+      "codigo": "25",
+      "glosa": "Infectología"
+    },
+    {
+      "codigo": "26",
+      "glosa": "Inmunología"
+    },
+    {
+      "codigo": "27",
+      "glosa": "Laboratorio Clínico"
+    },
+    {
+      "codigo": "28",
+      "glosa": "Medicina Familiar"
+    },
+    {
+      "codigo": "29",
+      "glosa": "Medicina Física y Rehabilitación Adulto"
+    },
+    {
+      "codigo": "30",
+      "glosa": "Medicina Interna"
+    },
+    {
+      "codigo": "31",
+      "glosa": "Medicina Intensiva Adulto"
+    },
+    {
+      "codigo": "32",
+      "glosa": "Medicina Intensiva Pediátrica"
+    },
+    {
+      "codigo": "33",
+      "glosa": "Medicina Legal"
+    },
+    {
+      "codigo": "34",
+      "glosa": "Medicina Materno Fetal"
+    },
+    {
+      "codigo": "35",
+      "glosa": "Medicina Nuclear"
+    },
+    {
+      "codigo": "36",
+      "glosa": "Medicina de Urgencia"
+    },
+    {
+      "codigo": "37",
+      "glosa": "Nefrología Adulto"
+    },
+    {
+      "codigo": "38",
+      "glosa": "Nefrología Pediátrica"
+    },
+    {
+      "codigo": "39",
+      "glosa": "Neonatología"
+    },
+    {
+      "codigo": "40",
+      "glosa": "Neurocirugía"
+    },
+    {
+      "codigo": "41",
+      "glosa": "Neurología Adulto"
+    },
+    {
+      "codigo": "42",
+      "glosa": "Neurología Pediátrica"
+    },
+    {
+      "codigo": "43",
+      "glosa": "Obstetricia y Ginecología"
+    },
+    {
+      "codigo": "44",
+      "glosa": "Oftalmología"
+    },
+    {
+      "codigo": "45",
+      "glosa": "Oncología Médica"
+    },
+    {
+      "codigo": "46",
+      "glosa": "Otorrinolaringología"
+    },
+    {
+      "codigo": "47",
+      "glosa": "Pediatría"
+    },
+    {
+      "codigo": "48",
+      "glosa": "Psiquiatría Adulto"
+    },
+    {
+      "codigo": "49",
+      "glosa": "Psiquiatría Pediátrica y de la Adolescencia"
+    },
+    {
+      "codigo": "50",
+      "glosa": "Radioterapia Oncológica"
+    },
+    {
+      "codigo": "51",
+      "glosa": "Reumatología"
+    },
+    {
+      "codigo": "52",
+      "glosa": "Salud Pública"
+    },
+    {
+      "codigo": "53",
+      "glosa": "Traumatología y Ortopedia"
+    },
+    {
+      "codigo": "54",
+      "glosa": "Urología"
+    },
+    {
+      "codigo": "55",
+      "glosa": "Cardiología Pediátrica"
+    },
+    {
+      "codigo": "56",
+      "glosa": "Cirugía Digestiva"
+    },
+    {
+      "codigo": "57",
+      "glosa": "Cirugía Plástica y Reparadora Pediátrica"
+    },
+    {
+      "codigo": "58",
+      "glosa": "Ginecología"
+    },
+    {
+      "codigo": "59",
+      "glosa": "Hemato-Oncología Pediátrica"
+    },
+    {
+      "codigo": "60",
+      "glosa": "Infectología Pediátrica"
+    },
+    {
+      "codigo": "61",
+      "glosa": "Medicina Familiar del Niño"
+    },
+    {
+      "codigo": "62",
+      "glosa": "Medicina Física y Rehabilitación Pediátrica"
+    },
+    {
+      "codigo": "63",
+      "glosa": "Nutrición Clínica del Adulto"
+    },
+    {
+      "codigo": "64",
+      "glosa": "Nutrición Clínica Pediátrica"
+    },
+    {
+      "codigo": "65",
+      "glosa": "Reumatología Pediátrica"
+    },
+    {
+      "codigo": "66",
+      "glosa": "Obstetricia"
+    },
+    {
+      "codigo": "67",
+      "glosa": "Traumatología y Ortopedia Pediátrica"
+    },
+    {
+      "codigo": "68",
+      "glosa": "Urología Pediátrica"
+    },
+    {
+      "codigo": "69",
+      "glosa": "Ginecología Oncológica"
+    },
+    {
+      "codigo": "70",
+      "glosa": "Mastología (Cirugía de mamas)"
+    },
+    {
+      "codigo": "71",
+      "glosa": "Medicina Paliativa y de Manejo del Dolor"
+    },
+    {
+      "codigo": "72",
+      "glosa": "Medicina Reproductiva e Infertilidad"
+    },
+    {
+      "codigo": "73",
+      "glosa": "Medicina del Adolescente"
+    },
+    {
+      "codigo": "74",
+      "glosa": "Medicina del Deporte"
+    },
+    {
+      "codigo": "75",
+      "glosa": "Microbiología"
+    },
+    {
+      "codigo": "76",
+      "glosa": "Neurorradiología"
+    }
+  ],
+  "tipo_consulta": [
+    {
+      "codigo": "1",
+      "glosa": "Primera consulta"
+    },
+    {
+      "codigo": "2",
+      "glosa": "Consulta de seguimiento"
+    }
+  ],
+  "tipo_identificador": [
+    {
+      "codigo": "1",
+      "glosa": "RUN"
+    },
+    {
+      "codigo": "2",
+      "glosa": "RUN Materno / Progenitor (a)"
+    },
+    {
+      "codigo": "4",
+      "glosa": "Número de Pasaporte"
+    },
+    {
+      "codigo": "5",
+      "glosa": "Número de Documento Identificador de País de Origen"
+    },
+    {
+      "codigo": "6",
+      "glosa": "Número de Identificador Provisorio (NIP)"
+    },
+    {
+      "codigo": "7",
+      "glosa": "Número de Historia Clínica"
+    },
+    {
+      "codigo": "8",
+      "glosa": "Identificación Provisoria del Estudiante (IPE)"
+    }
+  ],
+  "region": [
+    {
+      "codigo": "1",
+      "glosa": "Tarapacá"
+    },
+    {
+      "codigo": "2",
+      "glosa": "Antofagasta"
+    },
+    {
+      "codigo": "3",
+      "glosa": "Atacama"
+    },
+    {
+      "codigo": "4",
+      "glosa": "Coquimbo"
+    },
+    {
+      "codigo": "5",
+      "glosa": "Valparaíso"
+    },
+    {
+      "codigo": "6",
+      "glosa": "Libertador General Bernardo O'Higgins"
+    },
+    {
+      "codigo": "7",
+      "glosa": "Maule"
+    },
+    {
+      "codigo": "8",
+      "glosa": "Biobío"
+    },
+    {
+      "codigo": "9",
+      "glosa": "La Araucanía"
+    },
+    {
+      "codigo": "10",
+      "glosa": "Los Lagos"
+    },
+    {
+      "codigo": "11",
+      "glosa": "Aysén del General Carlos Ibáñez del Campo"
+    },
+    {
+      "codigo": "12",
+      "glosa": "Magallanes y Antártica Chilena"
+    },
+    {
+      "codigo": "13",
+      "glosa": "Metropolitana de Santiago"
+    },
+    {
+      "codigo": "14",
+      "glosa": "Los Ríos"
+    },
+    {
+      "codigo": "15",
+      "glosa": "Arica y Parinacota"
+    },
+    {
+      "codigo": "16",
+      "glosa": "Ñuble"
+    }
+  ],
+  "comuna": [
+    {
+      "codigo": "1101",
+      "glosa": "Iquique",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "1107",
+      "glosa": "Alto Hospicio",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "1401",
+      "glosa": "Pozo Almonte",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "1402",
+      "glosa": "Camiña",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "1403",
+      "glosa": "Colchane",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "1404",
+      "glosa": "Huara",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "1405",
+      "glosa": "Pica",
+      "region_codigo": "1"
+    },
+    {
+      "codigo": "2101",
+      "glosa": "Antofagasta",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2102",
+      "glosa": "Mejillones",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2103",
+      "glosa": "Sierra Gorda",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2104",
+      "glosa": "Taltal",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2201",
+      "glosa": "Calama",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2202",
+      "glosa": "Ollagüe",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2203",
+      "glosa": "San Pedro de Atacama",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2301",
+      "glosa": "Tocopilla",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "2302",
+      "glosa": "María Elena",
+      "region_codigo": "2"
+    },
+    {
+      "codigo": "3101",
+      "glosa": "Copiapó",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3102",
+      "glosa": "Caldera",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3103",
+      "glosa": "Tierra Amarilla",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3201",
+      "glosa": "Chañaral",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3202",
+      "glosa": "Diego de Almagro",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3301",
+      "glosa": "Vallenar",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3302",
+      "glosa": "Alto del Carmen",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3303",
+      "glosa": "Freirina",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "3304",
+      "glosa": "Huasco",
+      "region_codigo": "3"
+    },
+    {
+      "codigo": "4101",
+      "glosa": "La Serena",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4102",
+      "glosa": "Coquimbo",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4103",
+      "glosa": "Andacollo",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4104",
+      "glosa": "La Higuera",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4105",
+      "glosa": "Paiguano",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4106",
+      "glosa": "Vicuña",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4201",
+      "glosa": "Illapel",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4202",
+      "glosa": "Canela",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4203",
+      "glosa": "Los Vilos",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4204",
+      "glosa": "Salamanca",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4301",
+      "glosa": "Ovalle",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4302",
+      "glosa": "Combarbalá",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4303",
+      "glosa": "Monte Patria",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4304",
+      "glosa": "Punitaqui",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "4305",
+      "glosa": "Río Hurtado",
+      "region_codigo": "4"
+    },
+    {
+      "codigo": "5101",
+      "glosa": "Valparaíso",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5102",
+      "glosa": "Casablanca",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5103",
+      "glosa": "Concón",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5104",
+      "glosa": "Juan Fernández",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5105",
+      "glosa": "Puchuncaví",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5107",
+      "glosa": "Quintero",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5109",
+      "glosa": "Viña del Mar",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5201",
+      "glosa": "Isla de Pascua",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5301",
+      "glosa": "Los Andes",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5302",
+      "glosa": "Calle Larga",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5303",
+      "glosa": "Rinconada",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5304",
+      "glosa": "San Esteban",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5401",
+      "glosa": "La Ligua",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5402",
+      "glosa": "Cabildo",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5403",
+      "glosa": "Papudo",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5404",
+      "glosa": "Petorca",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5405",
+      "glosa": "Zapallar",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5501",
+      "glosa": "Quillota",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5502",
+      "glosa": "Calera",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5503",
+      "glosa": "Hijuelas",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5504",
+      "glosa": "La Cruz",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5506",
+      "glosa": "Nogales",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5601",
+      "glosa": "San Antonio",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5602",
+      "glosa": "Algarrobo",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5603",
+      "glosa": "Cartagena",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5604",
+      "glosa": "El Quisco",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5605",
+      "glosa": "El Tabo",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5606",
+      "glosa": "Santo Domingo",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5701",
+      "glosa": "San Felipe",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5702",
+      "glosa": "Catemu",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5703",
+      "glosa": "Llaillay",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5704",
+      "glosa": "Panquehue",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5705",
+      "glosa": "Putaendo",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5706",
+      "glosa": "Santa María",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5801",
+      "glosa": "Quilpué",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5802",
+      "glosa": "Limache",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5803",
+      "glosa": "Olmué",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "5804",
+      "glosa": "Villa Alemana",
+      "region_codigo": "5"
+    },
+    {
+      "codigo": "6101",
+      "glosa": "Rancagua",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6102",
+      "glosa": "Codegua",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6103",
+      "glosa": "Coinco",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6104",
+      "glosa": "Coltauco",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6105",
+      "glosa": "Doñihue",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6106",
+      "glosa": "Graneros",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6107",
+      "glosa": "Las Cabras",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6108",
+      "glosa": "Machalí",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6109",
+      "glosa": "Malloa",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6110",
+      "glosa": "Mostazal",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6111",
+      "glosa": "Olivar",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6112",
+      "glosa": "Peumo",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6113",
+      "glosa": "Pichidegua",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6114",
+      "glosa": "Quinta de Tilcoco",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6115",
+      "glosa": "Rengo",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6116",
+      "glosa": "Requínoa",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6117",
+      "glosa": "San Vicente",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6201",
+      "glosa": "Pichilemu",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6202",
+      "glosa": "La Estrella",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6203",
+      "glosa": "Litueche",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6204",
+      "glosa": "Marchihue",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6205",
+      "glosa": "Navidad",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6206",
+      "glosa": "Paredones",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6301",
+      "glosa": "San Fernando",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6302",
+      "glosa": "Chépica",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6303",
+      "glosa": "Chimbarongo",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6304",
+      "glosa": "Lolol",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6305",
+      "glosa": "Nancagua",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6306",
+      "glosa": "Palmilla",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6307",
+      "glosa": "Peralillo",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6308",
+      "glosa": "Placilla",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6309",
+      "glosa": "Pumanque",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "6310",
+      "glosa": "Santa Cruz",
+      "region_codigo": "6"
+    },
+    {
+      "codigo": "7101",
+      "glosa": "Talca",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7102",
+      "glosa": "Constitución",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7103",
+      "glosa": "Curepto",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7104",
+      "glosa": "Empedrado",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7105",
+      "glosa": "Maule",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7106",
+      "glosa": "Pelarco",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7107",
+      "glosa": "Pencahue",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7108",
+      "glosa": "Río Claro",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7109",
+      "glosa": "San Clemente",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7110",
+      "glosa": "San Rafael",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7201",
+      "glosa": "Cauquenes",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7202",
+      "glosa": "Chanco",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7203",
+      "glosa": "Pelluhue",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7301",
+      "glosa": "Curicó",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7302",
+      "glosa": "Hualañé",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7303",
+      "glosa": "Licantén",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7304",
+      "glosa": "Molina",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7305",
+      "glosa": "Rauco",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7306",
+      "glosa": "Romeral",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7307",
+      "glosa": "Sagrada Familia",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7308",
+      "glosa": "Teno",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7309",
+      "glosa": "Vichuquén",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7401",
+      "glosa": "Linares",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7402",
+      "glosa": "Colbún",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7403",
+      "glosa": "Longaví",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7404",
+      "glosa": "Parral",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7405",
+      "glosa": "Retiro",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7406",
+      "glosa": "San Javier",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7407",
+      "glosa": "Villa Alegre",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "7408",
+      "glosa": "Yerbas Buenas",
+      "region_codigo": "7"
+    },
+    {
+      "codigo": "8101",
+      "glosa": "Concepción",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8102",
+      "glosa": "Coronel",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8103",
+      "glosa": "Chiguayante",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8104",
+      "glosa": "Florida",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8105",
+      "glosa": "Hualqui",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8106",
+      "glosa": "Lota",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8107",
+      "glosa": "Penco",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8108",
+      "glosa": "San Pedro de la Paz",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8109",
+      "glosa": "Santa Juana",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8110",
+      "glosa": "Talcahuano",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8111",
+      "glosa": "Tomé",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8112",
+      "glosa": "Hualpén",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8201",
+      "glosa": "Lebu",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8202",
+      "glosa": "Arauco",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8203",
+      "glosa": "Cañete",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8204",
+      "glosa": "Contulmo",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8205",
+      "glosa": "Curanilahue",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8206",
+      "glosa": "Los Alamos",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8207",
+      "glosa": "Tirúa",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8301",
+      "glosa": "Los Angeles",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8302",
+      "glosa": "Antuco",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8303",
+      "glosa": "Cabrero",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8304",
+      "glosa": "Laja",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8305",
+      "glosa": "Mulchén",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8306",
+      "glosa": "Nacimiento",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8307",
+      "glosa": "Negrete",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8308",
+      "glosa": "Quilaco",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8309",
+      "glosa": "Quilleco",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8310",
+      "glosa": "San Rosendo",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8311",
+      "glosa": "Santa Bárbara",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8312",
+      "glosa": "Tucapel",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8313",
+      "glosa": "Yumbel",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "8314",
+      "glosa": "Alto Biobío",
+      "region_codigo": "8"
+    },
+    {
+      "codigo": "9101",
+      "glosa": "Temuco",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9102",
+      "glosa": "Carahue",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9103",
+      "glosa": "Cunco",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9104",
+      "glosa": "Curarrehue",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9105",
+      "glosa": "Freire",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9106",
+      "glosa": "Galvarino",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9107",
+      "glosa": "Gorbea",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9108",
+      "glosa": "Lautaro",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9109",
+      "glosa": "Loncoche",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9110",
+      "glosa": "Melipeuco",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9111",
+      "glosa": "Nueva Imperial",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9112",
+      "glosa": "Padre Las Casas",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9113",
+      "glosa": "Perquenco",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9114",
+      "glosa": "Pitrufquén",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9115",
+      "glosa": "Pucón",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9116",
+      "glosa": "Saavedra",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9117",
+      "glosa": "Teodoro Schmidt",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9118",
+      "glosa": "Toltén",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9119",
+      "glosa": "Vilcún",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9120",
+      "glosa": "Villarrica",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9121",
+      "glosa": "Cholchol",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9201",
+      "glosa": "Angol",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9202",
+      "glosa": "Collipulli",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9203",
+      "glosa": "Curacautín",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9204",
+      "glosa": "Ercilla",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9205",
+      "glosa": "Lonquimay",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9206",
+      "glosa": "Los Sauces",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9207",
+      "glosa": "Lumaco",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9208",
+      "glosa": "Purén",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9209",
+      "glosa": "Renaico",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9210",
+      "glosa": "Traiguén",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "9211",
+      "glosa": "Victoria",
+      "region_codigo": "9"
+    },
+    {
+      "codigo": "10101",
+      "glosa": "Puerto Montt",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10102",
+      "glosa": "Calbuco",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10103",
+      "glosa": "Cochamó",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10104",
+      "glosa": "Fresia",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10105",
+      "glosa": "Frutillar",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10106",
+      "glosa": "Los Muermos",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10107",
+      "glosa": "Llanquihue",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10108",
+      "glosa": "Maullín",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10109",
+      "glosa": "Puerto Varas",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10201",
+      "glosa": "Castro",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10202",
+      "glosa": "Ancud",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10203",
+      "glosa": "Chonchi",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10204",
+      "glosa": "Curaco de Vélez",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10205",
+      "glosa": "Dalcahue",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10206",
+      "glosa": "Puqueldón",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10207",
+      "glosa": "Queilén",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10208",
+      "glosa": "Quellón",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10209",
+      "glosa": "Quemchi",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10210",
+      "glosa": "Quinchao",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10301",
+      "glosa": "Osorno",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10302",
+      "glosa": "Puerto Octay",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10303",
+      "glosa": "Purranque",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10304",
+      "glosa": "Puyehue",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10305",
+      "glosa": "Río Negro",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10306",
+      "glosa": "San Juan de la Costa",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10307",
+      "glosa": "San Pablo",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10401",
+      "glosa": "Chaitén",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10402",
+      "glosa": "Futaleufú",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10403",
+      "glosa": "Hualaihué",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "10404",
+      "glosa": "Palena",
+      "region_codigo": "10"
+    },
+    {
+      "codigo": "11101",
+      "glosa": "Coyhaique",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11102",
+      "glosa": "Lago Verde",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11201",
+      "glosa": "Aysén",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11202",
+      "glosa": "Cisnes",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11203",
+      "glosa": "Guaitecas",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11301",
+      "glosa": "Cochrane",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11302",
+      "glosa": "O'Higgins",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11303",
+      "glosa": "Tortel",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11401",
+      "glosa": "Chile Chico",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "11402",
+      "glosa": "Río Ibáñez",
+      "region_codigo": "11"
+    },
+    {
+      "codigo": "12101",
+      "glosa": "Punta Arenas",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12102",
+      "glosa": "Laguna Blanca",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12103",
+      "glosa": "Río Verde",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12104",
+      "glosa": "San Gregorio",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12201",
+      "glosa": "Cabo de Hornos",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12202",
+      "glosa": "Antártica",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12301",
+      "glosa": "Porvenir",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12302",
+      "glosa": "Primavera",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12303",
+      "glosa": "Timaukel",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12401",
+      "glosa": "Natales",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "12402",
+      "glosa": "Torres del Paine",
+      "region_codigo": "12"
+    },
+    {
+      "codigo": "13101",
+      "glosa": "Santiago",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13102",
+      "glosa": "Cerrillos",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13103",
+      "glosa": "Cerro Navia",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13104",
+      "glosa": "Conchalí",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13105",
+      "glosa": "El Bosque",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13106",
+      "glosa": "Estación Central",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13107",
+      "glosa": "Huechuraba",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13108",
+      "glosa": "Independencia",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13109",
+      "glosa": "La Cisterna",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13110",
+      "glosa": "La Florida",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13111",
+      "glosa": "La Granja",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13112",
+      "glosa": "La Pintana",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13113",
+      "glosa": "La Reina",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13114",
+      "glosa": "Las Condes",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13115",
+      "glosa": "Lo Barnechea",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13116",
+      "glosa": "Lo Espejo",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13117",
+      "glosa": "Lo Prado",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13118",
+      "glosa": "Macul",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13119",
+      "glosa": "Maipú",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13120",
+      "glosa": "Ñuñoa",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13121",
+      "glosa": "Pedro Aguirre Cerda",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13122",
+      "glosa": "Peñalolén",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13123",
+      "glosa": "Providencia",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13124",
+      "glosa": "Pudahuel",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13125",
+      "glosa": "Quilicura",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13126",
+      "glosa": "Quinta Normal",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13127",
+      "glosa": "Recoleta",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13128",
+      "glosa": "Renca",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13129",
+      "glosa": "San Joaquín",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13130",
+      "glosa": "San Miguel",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13131",
+      "glosa": "San Ramón",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13132",
+      "glosa": "Vitacura",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13201",
+      "glosa": "Puente Alto",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13202",
+      "glosa": "Pirque",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13203",
+      "glosa": "San José de Maipo",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13301",
+      "glosa": "Colina",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13302",
+      "glosa": "Lampa",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13303",
+      "glosa": "Tiltil",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13401",
+      "glosa": "San Bernardo",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13402",
+      "glosa": "Buin",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13403",
+      "glosa": "Calera de Tango",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13404",
+      "glosa": "Paine",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13501",
+      "glosa": "Melipilla",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13502",
+      "glosa": "Alhué",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13503",
+      "glosa": "Curacaví",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13504",
+      "glosa": "María Pinto",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13505",
+      "glosa": "San Pedro",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13601",
+      "glosa": "Talagante",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13602",
+      "glosa": "El Monte",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13603",
+      "glosa": "Isla de Maipo",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13604",
+      "glosa": "Padre Hurtado",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "13605",
+      "glosa": "Peñaflor",
+      "region_codigo": "13"
+    },
+    {
+      "codigo": "14101",
+      "glosa": "Valdivia",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14102",
+      "glosa": "Corral",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14103",
+      "glosa": "Lanco",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14104",
+      "glosa": "Los Lagos",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14105",
+      "glosa": "Máfil",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14106",
+      "glosa": "Mariquina",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14107",
+      "glosa": "Paillaco",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14108",
+      "glosa": "Panguipulli",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14201",
+      "glosa": "La Unión",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14202",
+      "glosa": "Futrono",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14203",
+      "glosa": "Lago Ranco",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "14204",
+      "glosa": "Río Bueno",
+      "region_codigo": "14"
+    },
+    {
+      "codigo": "15101",
+      "glosa": "Arica",
+      "region_codigo": "15"
+    },
+    {
+      "codigo": "15102",
+      "glosa": "Camarones",
+      "region_codigo": "15"
+    },
+    {
+      "codigo": "15201",
+      "glosa": "Putre",
+      "region_codigo": "15"
+    },
+    {
+      "codigo": "15202",
+      "glosa": "General Lagos",
+      "region_codigo": "15"
+    },
+    {
+      "codigo": "16101",
+      "glosa": "Chillán",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16102",
+      "glosa": "Bulnes",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16103",
+      "glosa": "Chillán Viejo",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16104",
+      "glosa": "El Carmen",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16105",
+      "glosa": "Pemuco",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16106",
+      "glosa": "Pinto",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16107",
+      "glosa": "Quillón",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16108",
+      "glosa": "San Ignacio",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16109",
+      "glosa": "Yungay",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16201",
+      "glosa": "Quirihue",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16202",
+      "glosa": "Cobquecura",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16203",
+      "glosa": "Coelemu",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16204",
+      "glosa": "Ninhue",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16205",
+      "glosa": "Portezuelo",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16206",
+      "glosa": "Ranquil",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16207",
+      "glosa": "Treguaco",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16301",
+      "glosa": "San Carlos",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16302",
+      "glosa": "Coihueco",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16303",
+      "glosa": "Ñiquén",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16304",
+      "glosa": "San Fabián",
+      "region_codigo": "16"
+    },
+    {
+      "codigo": "16305",
+      "glosa": "San Nicolás",
+      "region_codigo": "16"
+    }
+  ]
+}

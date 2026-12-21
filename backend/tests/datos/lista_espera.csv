@@ -1,0 +1,4 @@
+paciente_id,tipo_identificador,especialidad,especialidad_codigo,prioridad,fecha_ingreso,centro_id
+PAC-001,7,Cardiología,3,alta,2026-11-16,CEN-01
+PAC-010,7,Cardiología,3,Media,16-11-2026,CEN-01
+PAC-011,7,Inventada,999,Baja,2026-11-20,CEN-01

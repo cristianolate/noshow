@@ -61,14 +61,35 @@ def tarea(nombre: str):
 
 @tarea("db-crear")
 def db_crear():
-    """Crea las BD noshow y noshow_test y la extensión btree_gist en PostgreSQL local (usa psql)."""
+    """Crea el rol y las BD noshow, noshow_test y noshow_test_importacion con btree_gist (D59)."""
     e = env_bd()
     usuario, bd = e.get("POSTGRES_USER", "noshow"), e.get("POSTGRES_DB", "noshow")
+    clave = e.get("POSTGRES_PASSWORD", "noshow_dev")
     entorno = {**os.environ, "PGPASSWORD": e.get("POSTGRES_ADMIN_PASSWORD", os.environ.get("PGPASSWORD", ""))}
     admin = e.get("POSTGRES_ADMIN_USER", "postgres")
-    for nombre in (bd, f"{bd}_test"):
-        subprocess.run(["psql", "-U", admin, "-h", "localhost", "-c", f"CREATE DATABASE {nombre} OWNER {usuario};"], env=entorno)
-        subprocess.run(["psql", "-U", admin, "-h", "localhost", "-d", nombre, "-c", "CREATE EXTENSION IF NOT EXISTS btree_gist;"], env=entorno)
+
+    def psql(sql: str, base: str = "postgres") -> str:
+        r = subprocess.run(
+            ["psql", "-U", admin, "-h", "localhost", "-d", base, "-tA", "-v", "ON_ERROR_STOP=1", "-c", sql],
+            env=entorno, capture_output=True, text=True,
+        )
+        if r.returncode != 0:
+            sys.exit(f"psql falló ({sql.split()[0]} {base}): {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'sin detalle'}")
+        return r.stdout.strip()
+
+    if not psql(f"SELECT 1 FROM pg_roles WHERE rolname='{usuario}'"):
+        psql(f"CREATE ROLE {usuario} LOGIN PASSWORD '{clave}'")
+        print(f"rol {usuario}: creado")
+    else:
+        psql(f"ALTER ROLE {usuario} LOGIN PASSWORD '{clave}'")
+        print(f"rol {usuario}: contraseña sincronizada con .env")
+    for nombre in (bd, f"{bd}_test", f"{bd}_test_importacion"):
+        if psql(f"SELECT 1 FROM pg_database WHERE datname='{nombre}'"):
+            print(f"{nombre}: ya existe")
+        else:
+            psql(f"CREATE DATABASE {nombre} OWNER {usuario}")
+            print(f"{nombre}: creada")
+        psql("CREATE EXTENSION IF NOT EXISTS btree_gist", nombre)
 
 
 @tarea("backend-install")
@@ -97,6 +118,8 @@ def api():
 @tarea("test")
 def test():
     correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", py(), "-m", "pytest", "-m", "not rendimiento", "--cov=app"], BACK)
+    # Umbral S2-16 (§14.1): >= 85 % en dominio y servicios (D91)
+    correr([py(), "-m", "coverage", "report", "--include=app/dominio/*,app/servicios/*", "--fail-under=85"], BACK)
 
 
 @tarea("test-perf")
@@ -137,10 +160,10 @@ def lint():
         correr([npm(), "run", "lint", "--if-present"], FRONT)
 
 
-@tarea("fixtures")
-def fixtures():
-    """Regenera frontend/src/app/mock/fixtures.json desde data/ (solo stdlib)."""
-    correr([sys.executable, str(RAIZ / "scripts/generar_fixtures.py")])
+@tarea("demo")
+def demo():
+    """Recorre el guion D27 contra la API real (requiere `api` levantada e `import`)."""
+    correr([sys.executable, str(RAIZ / "scripts/demo_d27.py")])
 
 
 @tarea("bitacora")

@@ -29,7 +29,7 @@ const MOTIVOS: Record<string, string> = {
 };
 
 /** Códigos 409 al aceptar: la UI indica registrar «Rechazó» con observación (§10.9). */
-const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_OCUPADO'];
+const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_OCUPADO', 'LISTA_ESPERA_NO_ACTIVA'];
 
 @Component({
   selector: 'app-cupo',

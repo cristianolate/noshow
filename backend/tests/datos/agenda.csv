@@ -1,0 +1,8 @@
+cita_id,fecha_hora,duracion_min,profesional_id,box,especialidad,especialidad_codigo,tipo_consulta_codigo,paciente_id,tipo_identificador,estado
+CIT-1,2026-12-16T09:00,30,PROF-01,B1,Cardiología,3,2,PAC-001,7,atendida
+CIT-2,16-12-2026 09:30,30,PROF-01,B1,Cardiología,3,1,PAC-002,7,Llegó
+CIT-3,2026-12-16 09:15,30,PROF-02,B1,Cardiología,3,1,PAC-003,7,agendada
+CIT-4,2026-12-16 09:00,30,PROF-02,B1,Cardiología,3,1,PAC-004,7,cancelada
+CIT-5,2026-12-16 10:00,30,PROF-02,B2,Inventada,999,1,PAC-005,7,agendada
+CIT-6,2026-12-16 10:00,30,PROF-02,B2,Cardiologia general,3,1,PAC-006,7,No asistió
+CIT-7,2026-12-16 11:00,30,PROF-02,B2,Cardiología,3,1,PAC-007,7,desconocido

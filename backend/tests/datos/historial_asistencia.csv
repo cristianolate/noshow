@@ -1,0 +1,4 @@
+paciente_id,fecha,estado_final
+PAC-001,2026-06-16,asistio
+PAC-020,2026-06-17,No asistió
+PAC-020,2026-06-17,no_asistio

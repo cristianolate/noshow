@@ -15,7 +15,6 @@ import { routes } from './app/app.routes';
 import { errorInterceptor } from './app/core/error.interceptor';
 import { LOCALE_APP, registrarLocale } from './app/core/locale';
 import { usuarioInterceptor } from './app/core/usuario.interceptor';
-import { mockApiInterceptor } from './app/mock/mock-api.interceptor';
 
 registrarLocale();
 
@@ -24,8 +23,7 @@ bootstrapApplication(AppComponent, {
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     { provide: LOCALE_ID, useValue: LOCALE_APP },
     provideIonicAngular(),
-    // Simulador S1: responde /api/* en memoria si environment.useMock (se apaga en S2).
-    provideHttpClient(withInterceptors([usuarioInterceptor, errorInterceptor, mockApiInterceptor])),
+    provideHttpClient(withInterceptors([usuarioInterceptor, errorInterceptor])),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
   ],
 });
