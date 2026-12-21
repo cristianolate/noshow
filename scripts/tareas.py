@@ -118,8 +118,8 @@ def front():
 
 @tarea("test-front")
 def test_front():
-    """Corre las pruebas del frontend (ChromeHeadless, sin watch)."""
-    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", npm(), "test", "--", "--watch=false", "--browsers=ChromeHeadless"], FRONT)
+    """Corre las pruebas unitarias del frontend (Vitest vía `ng test --no-watch`, D30/D35)."""
+    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", npm(), "run", "test:unit"], FRONT)
 
 
 @tarea("build-front")
