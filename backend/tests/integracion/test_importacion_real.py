@@ -73,3 +73,23 @@ def test_duplicado_pac_206_informado_e_insertado(reporte, url):
 def test_cancelada_sin_cupo(reporte, url):
     assert _escalar(url, "SELECT count(*) FROM cupo") == 0
     assert _escalar(url, "SELECT count(*) FROM cita WHERE estado = 'cancelada'") == 5
+
+
+def test_fechas_con_agenda_reales(reporte, url):
+    """D33: la API de catálogos entrega 16, 17 y 18-12 con los datos reales."""
+    from fastapi.testclient import TestClient
+    from sqlalchemy.orm import sessionmaker
+
+    from app.db import get_db
+    from app.main import app
+
+    eng = create_engine(url)
+    sesion = sessionmaker(bind=eng)()
+    app.dependency_overrides[get_db] = lambda: sesion
+    try:
+        r = TestClient(app).get("/api/catalogos", headers={"X-Usuario-Id": "1"})
+    finally:
+        app.dependency_overrides.clear()
+        sesion.close()
+        eng.dispose()
+    assert r.json()["fechas_con_agenda"] == ["2026-12-16", "2026-12-17", "2026-12-18"]

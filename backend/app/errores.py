@@ -46,7 +46,7 @@ async def _validacion(_: Request, exc: RequestValidationError) -> JSONResponse:
 
 
 async def _http(_: Request, exc: StarletteHTTPException) -> JSONResponse:
-    codigo = "NO_ENCONTRADO" if exc.status_code == 404 else "ERROR_HTTP"
+    codigo = {404: "NO_ENCONTRADO", 405: "METODO_NO_PERMITIDO"}.get(exc.status_code, "ERROR_HTTP")
     return JSONResponse(status_code=exc.status_code, content=cuerpo_error(codigo, str(exc.detail)))
 
 

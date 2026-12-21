@@ -28,6 +28,19 @@ class Reloj:
             return real
         return (real + self.offset).astimezone(self.zona)
 
+    @property
+    def editable(self) -> bool:
+        return self.modo == "simulado"
+
+    def fijar(self, ahora: datetime) -> None:
+        """Hace que `ahora()` valga `ahora` en este instante y luego avance en tiempo real."""
+        self.offset = ahora - datetime.now(self.zona)
+
+    def reiniciar(self) -> datetime:
+        inicial = get_settings().reloj_inicial
+        self.fijar(inicial)
+        return inicial
+
 
 def guardar_offset(db: Session, ahora: datetime) -> float:
     """Persiste el offset para que `ahora` sea el instante dado (§9). No hace commit."""
