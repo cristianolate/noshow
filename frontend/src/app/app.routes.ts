@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import type { Routes } from '@angular/router';
 
+import { rolGuard } from './core/rol.guard';
 import { usuarioGuard } from './core/usuario.guard';
 import { UsuarioService } from './core/usuario.service';
 import { LayoutComponent } from './layout/layout.component';
@@ -32,6 +33,12 @@ export const routes: Routes = [
         path: 'historial',
         canActivate: [usuarioGuard],
         loadComponent: () => import('./historial/historial.page').then((m) => m.HistorialPage),
+      },
+      {
+        path: 'recordatorios',
+        canActivate: [rolGuard],
+        data: { roles: ['secretaria'] },
+        loadComponent: () => import('./recordatorios/recordatorios.page').then((m) => m.RecordatoriosPage),
       },
       {
         path: 'home',
