@@ -54,3 +54,17 @@ def registrar_manejadores(app: FastAPI) -> None:
     app.add_exception_handler(ErrorNegocio, _negocio)
     app.add_exception_handler(RequestValidationError, _validacion)
     app.add_exception_handler(StarletteHTTPException, _http)
+
+
+def traducir_integridad(exc: Exception) -> ErrorNegocio | None:
+    """Traduce violaciones de restricciones/triggers de la BD a `ErrorNegocio` (R5, R6).
+
+    Devuelve None si el error no corresponde a una regla conocida (el llamador lo relanza).
+    """
+    orig = getattr(exc, "orig", exc)
+    nombre = getattr(getattr(orig, "diag", None), "constraint_name", None)
+    if nombre == "cita_box_sin_solape":
+        return ErrorNegocio("BOX_OCUPADO", "El box ya está ocupado en ese horario.", 409)
+    if str(orig).startswith("OFERTA_INMUTABLE"):
+        return ErrorNegocio("OFERTA_INMUTABLE", "Las ofertas no se pueden borrar ni editar.", 409)
+    return None
