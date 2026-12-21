@@ -1,0 +1,354 @@
+import type { OnDestroy } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  AlertController,
+  IonButton,
+  IonChip,
+  IonContent,
+  IonItem,
+  IonItemDivider,
+  IonLabel,
+  IonList,
+  IonNote,
+  IonSearchbar,
+  IonSegment,
+  IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
+  IonSpinner,
+  ToastController,
+} from '@ionic/angular/standalone';
+
+import { ESTADOS_CITA, EstadoChipComponent, infoEstado } from '../compartido/estado-chip.component';
+import { fechaCl } from '../compartido/formato-fecha';
+import { KpiCardComponent } from '../compartido/kpi-card.component';
+import { RiesgoBadgeComponent } from '../compartido/riesgo-badge.component';
+import { ApiService } from '../core/api.service';
+import type { Agenda, AgruparPor, Catalogos, Cita, EstadoCita, GrupoAgenda, MotivoCancelacion } from '../core/modelos';
+import { RelojService } from '../core/reloj.service';
+import { UsuarioService } from '../core/usuario.service';
+
+import type { BotonAccion } from './acciones';
+import { avisoTrasTransicion, botonesAccion, horaCl } from './acciones';
+
+export const INTERVALO_AGENDA_MS = 60_000;
+
+@Component({
+  selector: 'app-agenda',
+  imports: [
+    IonContent,
+    IonList,
+    IonItem,
+    IonItemDivider,
+    IonLabel,
+    IonNote,
+    IonButton,
+    IonChip,
+    IonSelect,
+    IonSelectOption,
+    IonSegment,
+    IonSegmentButton,
+    IonSearchbar,
+    IonSpinner,
+    EstadoChipComponent,
+    RiesgoBadgeComponent,
+    KpiCardComponent,
+  ],
+  template: `
+    <ion-content class="ion-padding">
+      <div class="controles">
+        <ion-select
+          label="Fecha"
+          labelPlacement="floating"
+          fill="outline"
+          data-testid="selector-fecha"
+          [value]="fecha()"
+          (ionChange)="cambiarFecha($any($event).detail.value)"
+        >
+          @for (f of fechasDisponibles(); track f) {
+            <ion-select-option [value]="f">{{ fechaCl(f) }}</ion-select-option>
+          }
+        </ion-select>
+        <ion-select
+          label="Centro"
+          labelPlacement="floating"
+          fill="outline"
+          data-testid="selector-centro"
+          [value]="centro()"
+          (ionChange)="cambiarCentro($any($event).detail.value)"
+        >
+          @for (c of catalogos()?.centros ?? []; track c.centro_id) {
+            <ion-select-option [value]="c.centro_id">{{ c.nombre }}</ion-select-option>
+          }
+        </ion-select>
+        <ion-segment [value]="agruparPor()" (ionChange)="cambiarAgrupacion($any($event).detail.value)">
+          <ion-segment-button value="profesional">Por profesional</ion-segment-button>
+          <ion-segment-button value="box">Por box</ion-segment-button>
+        </ion-segment>
+        <ion-searchbar
+          placeholder="Buscar por paciente_id"
+          data-testid="buscador"
+          (ionInput)="busqueda.set(($any($event).detail.value ?? '').toString())"
+        ></ion-searchbar>
+      </div>
+
+      <div class="chips" data-testid="filtro-estados">
+        @for (e of estados; track e) {
+          <ion-chip
+            [outline]="!estadosActivos().has(e)"
+            [color]="info(e).color"
+            [attr.data-testid]="'filtro-' + e"
+            (click)="alternarEstado(e)"
+            >{{ info(e).etiqueta }}</ion-chip
+          >
+        }
+      </div>
+
+      @if (error()) {
+        <p data-testid="error">No se pudo cargar la agenda.</p>
+      } @else if (agenda() === null) {
+        <ion-spinner />
+      } @else {
+        <div class="resumen" data-testid="resumen">
+          <app-kpi-card titulo="Total de citas" [valor]="agenda()!.resumen.total" />
+          @for (e of estados; track e) {
+            <app-kpi-card [titulo]="info(e).etiqueta" [valor]="agenda()!.resumen.por_estado[e] ?? 0" />
+          }
+          <app-kpi-card titulo="Cupos abiertos" [valor]="agenda()!.resumen.cupos_abiertos" />
+          <app-kpi-card titulo="Pacientes en riesgo" [valor]="agenda()!.resumen.pacientes_en_riesgo" />
+        </div>
+
+        @if (agenda()!.resumen.total === 0) {
+          <p data-testid="agenda-vacia">
+            Este centro no tiene agenda cargada para esta fecha. Los datos de demostración solo incluyen agenda del
+            centro CEN-01; elige otro centro o fecha para ver citas.
+          </p>
+        } @else {
+          <ion-list>
+            @for (g of gruposFiltrados(); track g.clave) {
+              <ion-item-divider color="light" data-testid="grupo">
+                <ion-label>{{ g.etiqueta }}</ion-label>
+              </ion-item-divider>
+              @for (c of g.citas; track c.cita_id) {
+                <ion-item data-testid="cita" [attr.data-cita]="c.cita_id" lines="full">
+                  <ion-label>
+                    <h3>
+                      {{ hora(c.fecha_hora) }}–{{ hora(c.fecha_hora_fin) }} · {{ c.paciente.paciente_id }}
+                      <app-riesgo-badge [riesgo]="c.riesgo_inasistencia" />
+                      @if (c.origen === 'recuperada') {
+                        <ion-chip color="success" data-testid="recuperada">Recuperada</ion-chip>
+                      }
+                    </h3>
+                    <p [attr.title]="'N231 ' + c.especialidad.codigo">
+                      {{ c.especialidad.glosa }} · {{ agruparPor() === 'box' ? c.profesional_id : c.box }}
+                      @if (c.tipo_consulta) {
+                        · {{ c.tipo_consulta.glosa }}
+                      }
+                    </p>
+                  </ion-label>
+                  <app-estado-chip [estado]="c.estado" slot="end" />
+                  @if (c.cupo; as cupo) {
+                    <ion-chip slot="end" data-testid="chip-cupo" (click)="irACupo(cupo.cupo_id)"
+                      >Cupo: {{ cupo.estado }}</ion-chip
+                    >
+                  }
+                  @for (b of botones(c); track b.destino) {
+                    <ion-button
+                      slot="end"
+                      size="small"
+                      [color]="b.color"
+                      [attr.data-testid]="'accion-' + b.destino"
+                      (click)="accionar(c, b)"
+                      >{{ b.etiqueta }}</ion-button
+                    >
+                  }
+                </ion-item>
+              }
+            }
+          </ion-list>
+          @if (gruposFiltrados().length === 0) {
+            <ion-note>Ninguna cita coincide con los filtros.</ion-note>
+          }
+        }
+      }
+    </ion-content>
+  `,
+  styles: `
+    .controles,
+    .chips,
+    .resumen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .controles ion-select {
+      min-width: 200px;
+    }
+  `,
+})
+export class AgendaPage implements OnDestroy {
+  private readonly api = inject(ApiService);
+  private readonly router = inject(Router);
+  private readonly relojSvc = inject(RelojService);
+  private readonly usuarioSvc = inject(UsuarioService);
+  private readonly alertas = inject(AlertController);
+  private readonly toasts = inject(ToastController);
+  private temporizador: ReturnType<typeof setInterval> | null = null;
+
+  protected readonly estados = ESTADOS_CITA;
+  protected readonly info = infoEstado;
+  protected readonly fechaCl = fechaCl;
+  protected readonly hora = horaCl;
+
+  readonly catalogos = signal<Catalogos | null>(null);
+  readonly agenda = signal<Agenda | null>(null);
+  readonly error = signal(false);
+  readonly fecha = signal<string | null>(null);
+  readonly centro = signal<string | null>(null);
+  readonly agruparPor = signal<AgruparPor>('profesional');
+  readonly busqueda = signal('');
+  readonly estadosActivos = signal<ReadonlySet<EstadoCita>>(new Set());
+
+  /** `fechas_con_agenda` + fecha de referencia, sin repetidos (§11.4). */
+  readonly fechasDisponibles = computed(() => {
+    const ref = this.relojSvc.reloj()?.fecha_referencia;
+    const todas = new Set([...(this.catalogos()?.fechas_con_agenda ?? []), ...(ref ? [ref] : [])]);
+    return [...todas].sort();
+  });
+
+  readonly gruposFiltrados = computed<GrupoAgenda[]>(() => {
+    const q = this.busqueda().trim().toLowerCase();
+    const activos = this.estadosActivos();
+    return (this.agenda()?.grupos ?? [])
+      .map((g) => ({
+        ...g,
+        citas: g.citas.filter(
+          (c) =>
+            (activos.size === 0 || activos.has(c.estado)) &&
+            (q === '' || c.paciente.paciente_id.toLowerCase().includes(q)),
+        ),
+      }))
+      .filter((g) => g.citas.length > 0);
+  });
+
+  constructor() {
+    this.api.obtenerCatalogos().subscribe({
+      next: (cat) => {
+        this.catalogos.set(cat);
+        this.centro.set(this.usuarioSvc.usuarioActual()?.centro_id ?? cat.centros[0]?.centro_id ?? null);
+        this.fecha.set(this.relojSvc.reloj()?.fecha_referencia ?? cat.fechas_con_agenda[0] ?? null);
+        this.cargar();
+      },
+      error: () => this.error.set(true),
+    });
+    this.temporizador = setInterval(() => this.cargar(), INTERVALO_AGENDA_MS);
+  }
+
+  ngOnDestroy(): void {
+    if (this.temporizador) clearInterval(this.temporizador);
+  }
+
+  cargar(): void {
+    const fecha = this.fecha();
+    const centro = this.centro();
+    if (!fecha || !centro) return;
+    this.api.obtenerAgenda({ fecha, centro_id: centro, agrupar_por: this.agruparPor() }).subscribe({
+      next: (a) => {
+        this.agenda.set(a);
+        this.error.set(false);
+      },
+      error: () => this.error.set(true),
+    });
+  }
+
+  cambiarFecha(f: string): void {
+    this.fecha.set(f);
+    this.cargar();
+  }
+  cambiarCentro(c: string): void {
+    this.centro.set(c);
+    this.cargar();
+  }
+  cambiarAgrupacion(a: AgruparPor): void {
+    if (a === this.agruparPor()) return;
+    this.agruparPor.set(a);
+    this.cargar();
+  }
+  alternarEstado(e: EstadoCita): void {
+    const s = new Set(this.estadosActivos());
+    if (!s.delete(e)) s.add(e);
+    this.estadosActivos.set(s);
+  }
+
+  protected botones(c: Cita): BotonAccion[] {
+    return botonesAccion(c, this.relojSvc.reloj()?.ahora ?? null, this.usuarioSvc.usuarioActual()?.rol ?? null);
+  }
+
+  protected irACupo(id: number): void {
+    void this.router.navigateByUrl(`/cupos/${id}`);
+  }
+
+  async accionar(c: Cita, b: BotonAccion): Promise<void> {
+    if (b.destino !== 'cancelada') {
+      this.transicionar(c, { estado_destino: b.destino });
+      return;
+    }
+    const motivos = this.catalogos()?.motivos_cancelacion ?? [];
+    // Ionic no admite radios y textarea en una misma alerta: motivo primero, observación después.
+    const alertaMotivo = await this.alertas.create({
+      header: 'Cancelar cita',
+      subHeader: `${c.cita_id} · ${c.paciente.paciente_id}`,
+      inputs: motivos.map((m, i) => ({ type: 'radio' as const, label: m.etiqueta, value: m.valor, checked: i === 0 })),
+      buttons: [
+        { text: 'Volver', role: 'cancel' },
+        { text: 'Siguiente', role: 'confirm' },
+      ],
+    });
+    await alertaMotivo.present();
+    const r1 = await alertaMotivo.onDidDismiss();
+    if (r1.role !== 'confirm') return;
+    const motivo = (r1.data?.values ?? motivos[0]?.valor) as MotivoCancelacion;
+    const alertaObs = await this.alertas.create({
+      header: 'Observación (opcional)',
+      inputs: [{ type: 'textarea' as const, name: 'observacion', placeholder: 'Observación' }],
+      buttons: [
+        { text: 'Volver', role: 'cancel' },
+        { text: 'Cancelar cita', role: 'confirm' },
+      ],
+    });
+    await alertaObs.present();
+    const r2 = await alertaObs.onDidDismiss();
+    if (r2.role !== 'confirm') return;
+    const obs = (r2.data?.values as { observacion?: string } | undefined)?.observacion;
+    this.transicionar(c, {
+      estado_destino: 'cancelada',
+      motivo_cancelacion: motivo,
+      observacion: obs || null,
+    });
+  }
+
+  private transicionar(c: Cita, entrada: Parameters<ApiService['transicionarCita']>[1]): void {
+    this.api.transicionarCita(c.cita_id, entrada).subscribe({
+      next: (r) => {
+        this.cargar();
+        this.relojSvc.refrescar();
+        const aviso = avisoTrasTransicion(r);
+        if (aviso) void this.mostrarAviso(aviso);
+      },
+      error: () => this.cargar(),
+    });
+  }
+
+  private async mostrarAviso(aviso: NonNullable<ReturnType<typeof avisoTrasTransicion>>): Promise<void> {
+    const cupoId = aviso.cupoId;
+    const t = await this.toasts.create({
+      message: aviso.mensaje,
+      color: aviso.color,
+      duration: 8000,
+      buttons: cupoId === undefined ? [] : [{ text: 'Ver cupo', handler: () => this.irACupo(cupoId) }],
+    });
+    await t.present();
+  }
+}

@@ -19,10 +19,14 @@ export const routes: Routes = [
     component: LayoutComponent,
     children: [
       {
+        path: 'agenda',
+        loadComponent: () => import('./agenda/agenda.page').then((m) => m.AgendaPage),
+      },
+      {
         path: 'home',
         loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
       },
-      { path: '', redirectTo: 'home', pathMatch: 'full' },
+      { path: '', redirectTo: 'agenda', pathMatch: 'full' },
     ],
   },
   { path: '**', redirectTo: redirigirComodin },
