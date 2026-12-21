@@ -5,7 +5,12 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
 from app.config import get_settings
+
+CLAVE_OFFSET = "reloj_offset_segundos"
 
 
 class Reloj:
@@ -22,6 +27,26 @@ class Reloj:
         if self.modo == "real":
             return real
         return (real + self.offset).astimezone(self.zona)
+
+
+def guardar_offset(db: Session, ahora: datetime) -> float:
+    """Persiste el offset para que `ahora` sea el instante dado (§9). No hace commit."""
+    segundos = (ahora - datetime.now(ahora.tzinfo)).total_seconds()
+    db.execute(
+        text(
+            "INSERT INTO configuracion (clave, valor) VALUES (:k, :v) "
+            "ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor"
+        ),
+        {"k": CLAVE_OFFSET, "v": repr(segundos)},
+    )
+    return segundos
+
+
+def leer_offset(db: Session) -> timedelta | None:
+    valor = db.execute(
+        text("SELECT valor FROM configuracion WHERE clave = :k"), {"k": CLAVE_OFFSET}
+    ).scalar()
+    return None if valor is None else timedelta(seconds=float(valor))
 
 
 _reloj = Reloj()
