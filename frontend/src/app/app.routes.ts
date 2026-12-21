@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import type { Routes } from '@angular/router';
 
+import { usuarioGuard } from './core/usuario.guard';
 import { UsuarioService } from './core/usuario.service';
 import { LayoutComponent } from './layout/layout.component';
 
@@ -21,6 +22,11 @@ export const routes: Routes = [
       {
         path: 'agenda',
         loadComponent: () => import('./agenda/agenda.page').then((m) => m.AgendaPage),
+      },
+      {
+        path: 'cupos/:id',
+        canActivate: [usuarioGuard],
+        loadComponent: () => import('./cupo/cupo.page').then((m) => m.CupoPage),
       },
       {
         path: 'home',
