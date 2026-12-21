@@ -2,6 +2,7 @@ import type { OnInit } from '@angular/core';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import {
+  IonButton,
   IonButtons,
   IonContent,
   IonFooter,
@@ -30,6 +31,7 @@ import {
 
 import { RelojService } from '../core/reloj.service';
 import { UsuarioService } from '../core/usuario.service';
+import { TourService } from '../tour/tour.service';
 
 import { PIE_FIJO, opcionesMenu, type OpcionMenu } from './menu';
 import { RelojSistemaComponent } from './reloj-sistema.component';
@@ -42,6 +44,7 @@ import { RelojSistemaComponent } from './reloj-sistema.component';
   imports: [
     RouterLink,
     RouterLinkActive,
+    IonButton,
     IonButtons,
     IonContent,
     IonFooter,
@@ -64,6 +67,7 @@ export class LayoutComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly relojes = inject(RelojService);
   readonly usuario = inject(UsuarioService).usuarioActual;
+  private readonly tour = inject(TourService);
   readonly pie = PIE_FIJO;
 
   constructor() {
@@ -89,6 +93,11 @@ export class LayoutComponent implements OnInit {
   titulo(): string {
     const url = this.router.url;
     return this.opciones().find((o) => url.startsWith(o.ruta))?.titulo ?? 'noshow';
+  }
+
+  verTour(): void {
+    const u = this.usuario();
+    if (u) void this.tour.iniciar(u.rol);
   }
 
   rolTexto(): string {
