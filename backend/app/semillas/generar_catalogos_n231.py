@@ -37,7 +37,8 @@ def generar(dir_csv: Path = DIR_CSV) -> dict[str, list[dict[str, str]]]:
 
 def main() -> None:
     cat = generar()
-    SALIDA.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with open(SALIDA, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(cat, ensure_ascii=False, indent=2) + "\n")
     print(f"escrito {SALIDA} ({', '.join(f'{k}={len(v)}' for k, v in cat.items())})")
 
 
