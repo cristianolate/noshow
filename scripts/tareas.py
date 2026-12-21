@@ -1,0 +1,151 @@
+"""Ejecutor de tareas multiplataforma (reemplaza a `make` en Windows/Git Bash sin WSL).
+
+Uso:  python scripts/tareas.py <objetivo>      ·   python scripts/tareas.py ayuda
+Equivale a los objetivos de la spec §15.4, adaptados a PostgreSQL local (sin Docker).
+Los sprints completan o ajustan estos objetivos a medida que existe el código (issue S1-01 y S2-01).
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+BACK = RAIZ / "backend"
+FRONT = RAIZ / "frontend"
+WIN = os.name == "nt"
+VENV_PY = BACK / ".venv" / ("Scripts/python.exe" if WIN else "bin/python")
+
+
+def correr(cmd: list[str] | str, cwd: Path = RAIZ) -> None:
+    print(f"$ {cmd if isinstance(cmd, str) else ' '.join(cmd)}  (en {cwd.relative_to(RAIZ) if cwd != RAIZ else '.'})")
+    r = subprocess.run(cmd, cwd=cwd, shell=isinstance(cmd, str))
+    if r.returncode != 0:
+        sys.exit(r.returncode)
+
+
+def py() -> str:
+    if not VENV_PY.exists():
+        sys.exit("No existe backend/.venv: ejecuta primero `python scripts/tareas.py backend-install`")
+    return str(VENV_PY)
+
+
+def npm() -> str:
+    return shutil.which("npm.cmd" if WIN else "npm") or "npm"
+
+
+def env_bd() -> dict[str, str]:
+    """Lee POSTGRES_* desde .env (raíz) sin exponer valores en pantalla."""
+    valores = {}
+    archivo = RAIZ / ".env"
+    if archivo.exists():
+        for linea in archivo.read_text(encoding="utf-8").splitlines():
+            if "=" in linea and not linea.lstrip().startswith("#"):
+                k, v = linea.split("=", 1)
+                valores[k.strip()] = v.strip()
+    return valores
+
+
+TAREAS = {}
+
+
+def tarea(nombre: str):
+    def deco(f):
+        TAREAS[nombre] = f
+        return f
+    return deco
+
+
+@tarea("db-crear")
+def db_crear():
+    """Crea las BD noshow y noshow_test y la extensión btree_gist en PostgreSQL local (usa psql)."""
+    e = env_bd()
+    usuario, bd = e.get("POSTGRES_USER", "noshow"), e.get("POSTGRES_DB", "noshow")
+    entorno = {**os.environ, "PGPASSWORD": e.get("POSTGRES_ADMIN_PASSWORD", os.environ.get("PGPASSWORD", ""))}
+    admin = e.get("POSTGRES_ADMIN_USER", "postgres")
+    for nombre in (bd, f"{bd}_test"):
+        subprocess.run(["psql", "-U", admin, "-h", "localhost", "-c", f"CREATE DATABASE {nombre} OWNER {usuario};"], env=entorno)
+        subprocess.run(["psql", "-U", admin, "-h", "localhost", "-d", nombre, "-c", "CREATE EXTENSION IF NOT EXISTS btree_gist;"], env=entorno)
+
+
+@tarea("backend-install")
+def backend_install():
+    """Crea backend/.venv e instala el backend con extras dev."""
+    if not VENV_PY.exists():
+        correr([sys.executable, "-m", "venv", ".venv"], BACK)
+    correr([str(VENV_PY), "-m", "pip", "install", "-e", ".[dev]"], BACK)
+
+
+@tarea("migrate")
+def migrate():
+    correr([py(), "-m", "alembic", "upgrade", "head"], BACK)
+
+
+@tarea("import")
+def importar():
+    correr([py(), "-m", "app.cli", "importar", "--dir", "../data", "--reset"], BACK)
+
+
+@tarea("api")
+def api():
+    correr([py(), "-m", "uvicorn", "app.main:app", "--reload", "--port", "8000"], BACK)
+
+
+@tarea("test")
+def test():
+    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", py(), "-m", "pytest", "-m", "not rendimiento", "--cov=app"], BACK)
+
+
+@tarea("test-perf")
+def test_perf():
+    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", py(), "-m", "pytest", "-m", "rendimiento"], BACK)
+
+
+@tarea("front-install")
+def front_install():
+    correr([npm(), "ci"], FRONT)
+
+
+@tarea("front")
+def front():
+    correr([npm(), "start"], FRONT)
+
+
+@tarea("test-front")
+def test_front():
+    correr([sys.executable, str(RAIZ / "scripts/resumen_pruebas.py"), "--", npm(), "test", "--", "--watch=false", "--browsers=ChromeHeadless"], FRONT)
+
+
+@tarea("build-front")
+def build_front():
+    correr([npm(), "run", "build"], FRONT)
+
+
+@tarea("lint")
+def lint():
+    if VENV_PY.exists():
+        correr([py(), "-m", "ruff", "check", "."], BACK)
+        correr([py(), "-m", "ruff", "format", "--check", "."], BACK)
+    if (FRONT / "package.json").exists():
+        correr([npm(), "run", "lint", "--if-present"], FRONT)
+
+
+@tarea("bitacora")
+def bitacora():
+    correr([sys.executable, str(RAIZ / "scripts/bitacora.py")])
+
+
+@tarea("ayuda")
+def ayuda():
+    for nombre, f in TAREAS.items():
+        print(f"  {nombre:16} {(f.__doc__ or '').strip()}")
+
+
+if __name__ == "__main__":
+    objetivo = sys.argv[1] if len(sys.argv) > 1 else "ayuda"
+    if objetivo not in TAREAS:
+        sys.exit(f"Objetivo desconocido: {objetivo}. Usa `python scripts/tareas.py ayuda`.")
+    TAREAS[objetivo]()
