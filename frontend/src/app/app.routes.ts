@@ -29,6 +29,11 @@ export const routes: Routes = [
         loadComponent: () => import('./cupo/cupo.page').then((m) => m.CupoPage),
       },
       {
+        path: 'historial',
+        canActivate: [usuarioGuard],
+        loadComponent: () => import('./historial/historial.page').then((m) => m.HistorialPage),
+      },
+      {
         path: 'home',
         loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
       },
