@@ -1,0 +1,30 @@
+name: Tarea de sprint
+description: Issue de implementación (normalmente lo crea scripts/gh_issues.py)
+title: "[SN-NN] "
+labels: ["tipo:feature"]
+body:
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+    validations: { required: true }
+  - type: input
+    id: spec
+    attributes:
+      label: Secciones de la especificación
+      placeholder: "§10.4, §11.4"
+    validations: { required: true }
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      value: "- [ ] "
+    validations: { required: true }
+  - type: textarea
+    id: pruebas
+    attributes:
+      label: Pruebas esperadas
+  - type: textarea
+    id: fuera
+    attributes:
+      label: Fuera de alcance

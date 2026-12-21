@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "anthropic.claude-code",
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "angular.ng-template",
+    "dbaeumer.vscode-eslint",
+    "github.vscode-pull-request-github"
+  ]
+}

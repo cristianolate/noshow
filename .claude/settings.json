@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)",
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git switch:*)", "Bash(git checkout:*)",
+      "Bash(git branch:*)", "Bash(git pull:*)", "Bash(git push:*)", "Bash(git fetch:*)",
+      "Bash(git ls-files:*)", "Bash(git grep:*)",
+      "Bash(gh issue:*)", "Bash(gh pr create:*)", "Bash(gh pr view:*)", "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)", "Bash(gh label:*)", "Bash(gh api repos/cristianolate/noshow/milestones:*)",
+      "Bash(gh auth status:*)", "Bash(gh run list:*)", "Bash(gh run view:*)",
+      "Bash(python scripts/*)", "Bash(python -m app.cli:*)", "Bash(python -m pytest:*)",
+      "Bash(pytest:*)", "Bash(ruff:*)", "Bash(alembic:*)", "Bash(pip install:*)",
+      "Bash(npm ci:*)", "Bash(npm install:*)", "Bash(npm run:*)", "Bash(npm test:*)", "Bash(npm start:*)",
+      "Bash(npx ng:*)", "Bash(npx ionic:*)", "Bash(npx eslint:*)",
+      "Bash(psql:*)", "Bash(ls:*)", "Bash(pwd)", "Bash(which:*)", "Bash(node --version)", "Bash(python --version)",
+      "Skill(sprint-issues)", "Skill(sprint-implementar)", "Skill(issue-implementar)",
+      "Skill(revisar)", "Skill(verificar)", "Skill(documentar)", "Skill(sprint-cerrar)", "Skill(registrar-correccion)"
+    ],
+    "ask": [
+      "Bash(git reset:*)", "Bash(git rebase:*)", "Bash(git stash:*)",
+      "Bash(npm uninstall:*)", "Bash(pip uninstall:*)", "Bash(dropdb:*)", "Bash(createdb:*)"
+    ],
+    "deny": [
+      "Read(./node_modules/**)", "Read(./frontend/node_modules/**)", "Read(./frontend/www/**)",
+      "Read(./frontend/.angular/**)", "Read(./backend/.venv/**)", "Read(./**/package-lock.json)",
+      "Read(./.env)", "Read(./.env.prod)", "Read(./backend/.env)",
+      "Edit(./data/**)", "Write(./data/**)", "Edit(./ESPECIFICACION.md)",
+      "Bash(gh pr merge:*)", "Bash(gh repo delete:*)", "Bash(git push --force:*)", "Bash(git push -f:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/contexto_sesion.py\"", "timeout": 10 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/registrar_prompt.py\"", "timeout": 10 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [ { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardia.py\"", "timeout": 10 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/registrar_cambio.py\"", "timeout": 10 },
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/formatear.py\"", "timeout": 30 }
+        ] }
+    ]
+  },
+  "env": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1"
+  }
+}
