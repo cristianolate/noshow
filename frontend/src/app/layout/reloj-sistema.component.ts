@@ -25,8 +25,8 @@ import { formatearReloj } from './formato-reloj';
     @if (reloj(); as r) {
       <span class="reloj-texto" data-testid="reloj-texto">{{ texto() }}</span>
       @if (r.editable) {
-        <ion-button fill="clear" size="small" data-testid="cambiar-hora" (click)="abrir()">
-          <ion-icon slot="icon-only" name="time-outline" aria-label="Cambiar hora"></ion-icon>
+        <ion-button fill="clear" size="small" data-testid="cambiar-hora" aria-label="Cambiar hora" (click)="abrir()">
+          <ion-icon slot="icon-only" name="time-outline" aria-hidden="true"></ion-icon>
         </ion-button>
         <ion-modal [isOpen]="abierto()" (didDismiss)="abierto.set(false)">
           <ng-template>

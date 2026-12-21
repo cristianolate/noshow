@@ -36,3 +36,16 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Responsive (≥ 768 px): tablas con desplazamiento horizontal en pantallas angostas */
+table,
+ion-grid {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 767px) {
+  .usuario {
+    display: none;
+  }
+}
