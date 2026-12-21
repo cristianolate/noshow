@@ -2,14 +2,14 @@
 
 <!-- Este archivo lo lee el hook SessionStart: mantenlo CORTO (≤ 25 líneas). -->
 
-- Sprint: 2 — Backend, estándares de salud e integración
-- Rama: sprint-2-backend (desde `main` con el PR #19 fusionado)
-- Fase: sprint cerrado (PR #36 abierto; lo revisa y fusiona el usuario)
-- Issue en curso: — (último terminado: #35 S2-16)
-- Issues: 16/16 con commit y evidencia (#20–#35; abiertos en GitHub hasta el PR, según VERIFICACION.md; `docs/sprints/sprint-2/issues.json`)
-- Informe: `docs/sprints/sprint-2/INFORME.md`
-- Plan: `docs/sprints/sprint-2/PLAN.md`
-- Decisiones nuevas: D51–D93 (H2, H3, H5–H9 y H11 decididos)
+- Sprint: Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3
+- Rama: mejora-ui (desde `main` con el PR #36 fusionado)
+- Fase: implementación
+- Issue en curso: #38 UI-1 (siguiente según dependencias: UI-1 → UI-2 → UI-3/UI-4 → UI-5/UI-6/UI-7 → UI-8)
+- Issues: 0/8 (#38–#45; `docs/sprints/mejora-ui/issues.json`)
+- Plan: `docs/sprints/mejora-ui/PLAN.md`
+- Decisiones nuevas: desde D95 (D94 = puerto configurable, PR #37 abierto)
+- E2E: Playwright con API mockeada (`page.route` + fixtures), proyectos de 390, 820 y 1440 px
 - Bloqueos / preguntas abiertas: ninguno
-- Pendientes heredados del S1: recorrido en navegador real (se cubre en S2-15 con la API real)
-- Próximo paso: el usuario revisa y fusiona el PR #36; luego `/clear` y `/sprint-planificar 3` en modo Plan con Opus. Antes, decidir los hallazgos medios y bajos de REVISION.md. Nota: puerto 8000 ocupado localmente por Manager.exe
+- Pendientes heredados: 7 medios y 6 bajos de `docs/sprints/sprint-2/REVISION.md` sin decidir; recorrido en navegador real
+- Próximo paso: implementar UI-1 (`/issue-implementar 38`). Al terminar el sprint: `/revisar`, `/verificar`, `/documentar`, PR a `main`. Puerto: `export NOSHOW_API_PORT=8001` (8000 ocupado por Manager.exe)
