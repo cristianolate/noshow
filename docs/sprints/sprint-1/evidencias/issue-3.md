@@ -21,4 +21,4 @@
 D35 (Vitest) y D36 (sin Capacitor, cdk, ESLint 10).
 
 ## Commits
-Ver `git log` de la rama (feat(frontend): proyecto Ionic standalone, Refs #3).
+8a49e84 feat(frontend): proyecto Ionic Angular standalone con versiones fijadas (Refs #3)
