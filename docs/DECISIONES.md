@@ -19,3 +19,12 @@ D1–D25: ver `docs/spec/19-registro-de-decisiones-y-supuestos.md` (vigentes sal
 <!-- /sprint-planificar y la implementación agregan filas aquí: | D26 | … | … | sprint-1 | AAAA-MM-DD | -->
 | # | Decisión | Justificación | Origen | Fecha |
 |---|---|---|---|---|
+| D26 | `RELOJ_INICIAL = 2026-12-16T12:00:00-03:00` en el simulador y en el backend (el LEEME prevalece sobre el 08:00 de §9) | A las 08:00 las citas del 16-12 entre 09:00 y 11:30 estarían «atendidas» en el futuro (H1) | sprint-1 / usuario | 2026-12-21 |
+| D27 | Guion de demo §14.7 corregido: reloj 16-12 12:00 → cancelar CIT-0068 (17-12 10:00, Cardiología) → libera → PAC-022 rechaza → PAC-014 acepta → REC visible; paso 6: reloj 17-12 09:31 → cancelar CIT-0069 → no libera; paso 8: PAC-052 en CIT-0049 | CIT-0017/0018 ya están `atendida` (H4); coincide con CA1–CA3 de `ejemplos_aceptacion.json` | sprint-1 / usuario | 2026-12-21 |
+| D28 | La API simulada del frontend replica en memoria el flujo de demo completo (R1, R2, R3/R4 con motivo, R5, R7, recordatorios, panel, auditoría propia); no es la implementación oficial de las reglas y se retira en S2 | Frontend antes que backend (H12); permite recorrer CA1–CA5 y el tour sin backend | sprint-1 / usuario | 2026-12-21 |
+| D29 | Versiones fijadas sin `^`: `@ionic/angular` 8.8.x, Angular 21.x, `ng2-charts` 10.x, `chart.js` 4.x, `driver.js` 1.4.x | La spec pide Ionic 8 (npm `latest` ya es 9.1); ng2-charts 11 exige Angular 22 | sprint-1 / usuario | 2026-12-21 |
+| D30 | Runner de pruebas del frontend: el que genere la plantilla de Ionic (lo esperado es Karma + Jasmine con ChromeHeadless); si trae Vitest, se ajusta `test-front` en `scripts/tareas.py` | §4.3 / §14.6 | sprint-1 / usuario | 2026-12-21 |
+| D31 | CEN-02 se mantiene sin agenda; la UI muestra un estado vacío explicativo | Demuestra el filtro por centro R4.3 (H10) | sprint-1 | 2026-12-21 |
+| D32 | Fixtures del simulador generados por `scripts/generar_fixtures.py` (solo stdlib) desde `data/` hacia `frontend/src/app/mock/fixtures.json` (versionado), con glosas oficiales N231 por código | Fuente única de datos; anticipa H8 | sprint-1 | 2026-12-21 |
+| D33 | `fechas_con_agenda` = fechas reales de `agenda.csv` (16, 17 y 18-12), no el ejemplo 15–17 de §10.3 | LEEME: citas del 16 al 18-12 | sprint-1 | 2026-12-21 |
+| D34 | H7 se decide en S2; en S1 `modelos.ts` declara `cancelaciones_sin_registro?` como opcional y el panel lo muestra solo si viene | Evita fijar un contrato aún abierto | sprint-1 | 2026-12-21 |

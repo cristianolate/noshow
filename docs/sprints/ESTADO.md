@@ -3,9 +3,10 @@
 <!-- Este archivo lo lee el hook SessionStart: mantenlo CORTO (≤ 25 líneas). -->
 
 - Sprint: 1 — Frontend
-- Rama: sprint-1-frontend (por crear)
-- Fase: planificación (pendiente `/sprint-planificar 1`)
+- Rama: sprint-1-frontend
+- Fase: implementación (issues #2–#18 creados)
 - Issue en curso: —
-- Issues: 0 cerrados / 0 totales
-- Bloqueos / preguntas abiertas: H1, H4, H10, H12 por confirmar en la planificación
-- Próximo paso: modo Plan + Opus → `/sprint-planificar 1`
+- Issues: 0 cerrados / 17 planificados (`docs/sprints/sprint-1/issues.json`)
+- Decisiones nuevas: D26–D34 (H1, H4, H10, H12 decididos)
+- Bloqueos / preguntas abiertas: ninguno
+- Próximo paso: `/clear` → `/sprint-implementar 1`
