@@ -14,3 +14,5 @@ D76, D77, D78 (en `docs/DECISIONES.md`).
 
 ## Para S2-09
 Declarar `GET /api/ofertas` y `/api/ofertas/export.csv` sin chocar con `/api/ofertas/{oferta_id:int}` (el convertidor `int` ya lo evita).
+
+Resumen para cierre: Cupos, candidatos R4, ofertas y respuestas R5 con `REC-` y prueba de propiedad del orden; 234 pruebas en verde y cobertura total 94  0.000000e+00n esa corrida.

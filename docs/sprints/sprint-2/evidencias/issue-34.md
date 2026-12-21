@@ -19,3 +19,5 @@ D89, D90 (en `docs/DECISIONES.md`).
 
 ## Commits
 320c842
+
+Resumen para cierre: Simulador retirado (D61), prueba de contrato (D62) y guion D27 automatizado en `scripts/demo_d27.py`: 14/14 pasos OK contra la API real. El recorrido en navegador queda pendiente.

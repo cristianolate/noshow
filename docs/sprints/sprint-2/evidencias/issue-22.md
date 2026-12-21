@@ -14,3 +14,5 @@ La parte «DELETE /api/ofertas/{id} → 405» queda para S2-08.
 
 ## Decisiones
 D69, D70.
+
+Resumen para cierre: Migración 0001 con el DDL de §7, triggers append-only y modelos ORM; `upgrade` y `downgrade` limpios y 60 pruebas en verde, incluidas box R6 e inmutabilidad de ofertas.

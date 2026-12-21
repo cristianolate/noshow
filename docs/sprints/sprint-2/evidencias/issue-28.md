@@ -14,3 +14,5 @@ Fallaban (404/405) antes de implementar. Después: 7 de historial OK; suite comp
 
 ## Decisiones
 D79 (en `docs/DECISIONES.md`).
+
+Resumen para cierre: Historial de ofertas paginado y CSV con BOM, `;` y neutralización de fórmulas (D63); las 7 pruebas nuevas fallaban antes de implementar.

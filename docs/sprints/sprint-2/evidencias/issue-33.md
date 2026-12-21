@@ -15,3 +15,5 @@
 
 ## Decisiones
 - D88 (agregada a `docs/DECISIONES.md`).
+
+Resumen para cierre: Lista de espera de 5.000 personas con p95 de 64,4 ms en la medición del issue (53,2 ms en la verificación final), sin Seq Scan sobre `lista_espera`.

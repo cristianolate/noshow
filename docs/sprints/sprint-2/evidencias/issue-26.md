@@ -11,3 +11,5 @@
 
 ## Decisiones
 D75 (en `docs/DECISIONES.md`).
+
+Resumen para cierre: Agenda, historial y transiciones R1 con bloqueo de fila y cancelación con cupo R2; la agenda usa 4 consultas SQL y el flujo deja 3 filas de historial (D65).

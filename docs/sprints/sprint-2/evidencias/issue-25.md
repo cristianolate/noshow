@@ -11,3 +11,5 @@ Seguridad por cabecera `X-Usuario-Id` (401 `USUARIO_REQUERIDO`/`USUARIO_INVALIDO
 
 ## Decisiones
 D74 (en `docs/DECISIONES.md`).
+
+Resumen para cierre: Seguridad por cabecera con matriz declarativa, formato de error único y rutas de usuarios, catálogos y reloj; 175 pruebas en verde en esa corrida.

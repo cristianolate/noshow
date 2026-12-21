@@ -15,3 +15,5 @@ Sin N+1: el conteo es idéntico con 3 y 15 filas en los 6 endpoints. Topes: 8 / 
 
 ## Archivos
 `backend/tests/integracion/test_consultas_n1.py`, `scripts/tareas.py`, `docs/DECISIONES.md`, `docs/sprints/ESTADO.md`.
+
+Resumen para cierre: Cobertura de dominio y servicios por encima del 85 % (97 % en la medición del issue) y prueba de N+1 en 6 endpoints sin hallazgos; el umbral corre en `tareas.py test` (D91).

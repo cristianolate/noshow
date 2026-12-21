@@ -11,3 +11,5 @@ D73.
 
 ## Commits
 Ver `git log` (feat(dominio): ..., Refs #24).
+
+Resumen para cierre: Dominio puro de R1, R2, R3 y R7 sin BD, con 144 pruebas en verde (36 combinaciones de estados y los 4 casos de motivo). Las pruebas se escribieron junto con el código.

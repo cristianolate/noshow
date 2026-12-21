@@ -13,3 +13,5 @@
 
 ## Decisiones
 D84 (en `docs/DECISIONES.md`).
+
+Resumen para cierre: Auditoría con un evento por request en transacción separada (D60) y `GET /api/auditoria` solo para la jefa; 269 pruebas en verde en esa corrida.

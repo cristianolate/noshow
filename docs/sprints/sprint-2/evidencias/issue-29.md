@@ -11,3 +11,5 @@ Aceptación: 13 passed; suite completa (sin rendimiento): 249 passed. `ruff chec
 
 ## Decisiones
 D80.
+
+Resumen para cierre: Pruebas de `ejemplos_aceptacion.json` (CA1–CA5 y ejemplos CIT-0068 y CIT-0088) sin skips; 13 pasan en aceptación y no hizo falta cambiar la app.

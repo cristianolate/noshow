@@ -16,3 +16,5 @@ D85, D86, D87 (`docs/DECISIONES.md`).
 
 ## Commits
 66b7728
+
+Resumen para cierre: Fachada FHIR R4 de solo lectura con 11 tipos de recurso validados con `fhir.resources.R4B`; 24 pruebas FHIR en verde, incluida la coherencia D56.

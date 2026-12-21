@@ -6,17 +6,19 @@ _Generado por `scripts/bitacora.py`. No editar a mano._
 
 | Sprint | Solicitudes | Comandos `/` | Ediciones de Claude | Archivos distintos |
 |---|---|---|---|---|
-| 1 — Frontend | 27 | 6 | 6 | 6 |
+| 1 — Frontend | 29 | 8 | 11 | 11 |
+| 2 — Backend, estándares de salud e integración | 25 | 5 | 3 | 3 |
 
 ## Commits
 
-- Asistidos por Claude (trailer Co-Authored-By): **29**
-- Hechos por el usuario (correcciones o cambios manuales): **2**
+- Asistidos por Claude (trailer Co-Authored-By): **55**
+- Hechos por el usuario (correcciones o cambios manuales): **3**
 
 ### Commits del usuario
 
 | Fecha | Hash | Autor | Asunto |
 |---|---|---|---|
+| 2026-12-21 06:25 | `782c55c` | Cristian OLATE | Merge pull request #19 from cristianolate/sprint-1-frontend |
 | 2026-12-21 02:59 | `d632b65` | Cristian OLATE | Merge pull request #1 from cristianolate/configuracion-inicial |
 | 2026-12-21 00:47 | `98ae932` | Cristian OLATE | Initial commit |
 
@@ -55,3 +57,30 @@ Ver `docs/proceso/CORRECCIONES.md`.
 | 2026-12-21T05:54 | 1 — Frontend | sprint-1-frontend | auto | /verificar 1 |
 | 2026-12-21T05:56 | 1 — Frontend | sprint-1-frontend | auto | <agent-message from="ad28b0a5f5758f8ab"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
 | 2026-12-21T06:15 | 1 — Frontend | sprint-1-frontend | auto | /documentar 1 |
+| 2026-12-21T06:19 | 1 — Frontend | sprint-1-frontend | auto | /sprint-cerrar 1 |
+| 2026-12-21T06:26 | 1 — Frontend | sprint-1-frontend | plan | /sprint-planificar 2 |
+| 2026-12-21T06:35 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /sprint-issues 2 |
+| 2026-12-21T06:37 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /sprint-implementar 2 |
+| 2026-12-21T06:41 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a81ca6ed5d7631025"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T06:44 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a0cb9cde5dd4a0332"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T06:48 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a41183f23ad3bd385"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T06:52 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a1164382002ee4732"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T06:53 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a0606015372ddf7f1"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T06:56 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a70be27cb971a257d"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T06:59 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a94d9e78c2b7854a8"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:04 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a07d088e97f750e2f"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:07 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a23b4fc95073ab178"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:08 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="ad6528c3469af8e4e"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:12 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a3cd31b937002e175"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:16 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a5b4755f6463c1b7a"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:24 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a20f9e4887727f7b0"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:27 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a0049f80247a88662"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:31 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="acee05dac05c6eae8"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:36 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="a48afeb41f0ccac5b"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:37 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /revisar 2 |
+| 2026-12-21T07:41 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="ae0cfb09916187541"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:41 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <task-notification> <task-id>ae0cfb09916187541</task-id> <tool-use-id>toolu_01J1nFK9iGmfvABBUZNUA5p8</tool-use-id> <output-file>C:\Users\crist\AppData\Local\Tem… |
+| 2026-12-21T07:42 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <task-notification> <task-id>ae0cfb09916187541</task-id> <output-file>C:\Users\crist\AppData\Local\Temp\claude\bae564c176918a90\5b2b90d0-6712-4958-abf3-05c915a5… |
+| 2026-12-21T07:45 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /verificar 2 |
+| 2026-12-21T07:50 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="aadff7275c83fea54"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-21T07:59 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /documentar 2 |

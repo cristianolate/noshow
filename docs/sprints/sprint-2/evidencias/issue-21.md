@@ -20,3 +20,5 @@ D68 (y D51–D54, D58 aplicadas).
 
 ## Commits
 Ver `git log` (Refs #21).
+
+Resumen para cierre: Verificación §6.2 sin valores ambiguos, mapeo de columnas único y normalización con semillas N231 (76 especialidades, 346 comunas) generadas desde `data/codigos_n231/`. No hubo que detenerse.

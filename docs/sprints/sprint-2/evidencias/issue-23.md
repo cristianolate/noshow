@@ -14,3 +14,5 @@ D71, D72.
 
 ## Commits
 Ver `git log` (feat(importador): importador §6.5, CLI y reloj inicial, Refs #23).
+
+Resumen para cierre: Importador §6.5 con CLI Typer y reloj inicial; los datos reales quedan con 153 citas, 2 centros y 3 usuarios, y el duplicado de PAC-206 queda informado e insertado.

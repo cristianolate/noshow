@@ -17,3 +17,5 @@ D66, D67 (en `docs/DECISIONES.md`).
 
 ## Commits
 Ver `git log` (Refs #20).
+
+Resumen para cierre: Andamiaje FastAPI con PostgreSQL local, `db-crear` con las 3 BD y `/api/salud` en verde (5 pruebas). En este equipo la API se verificó en el puerto 8011 porque el 8000 lo ocupa otro servicio.

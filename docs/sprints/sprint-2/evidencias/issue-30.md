@@ -14,3 +14,5 @@
 
 ## Decisiones
 D81, D82, D83 (en `docs/DECISIONES.md`).
+
+Resumen para cierre: Recordatorios §13 y panel §12 con `cancelaciones_sin_registro` (D55) y riesgo por paciente sin N+1; 263 pruebas en verde en esa corrida.
