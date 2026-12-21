@@ -1,8 +1,19 @@
+import { inject } from '@angular/core';
 import type { Routes } from '@angular/router';
 
+import { UsuarioService } from './core/usuario.service';
 import { LayoutComponent } from './layout/layout.component';
 
+/** Destino de la ruta `**`: `/agenda` con usuario o `/seleccionar-usuario` sin él (§11.1). */
+export function redirigirComodin(): string {
+  return inject(UsuarioService).usuarioActual() ? '/agenda' : '/seleccionar-usuario';
+}
+
 export const routes: Routes = [
+  {
+    path: 'seleccionar-usuario',
+    loadComponent: () => import('./seleccionar-usuario/seleccionar-usuario.page').then((m) => m.SeleccionarUsuarioPage),
+  },
   {
     path: '',
     component: LayoutComponent,
@@ -14,4 +25,5 @@ export const routes: Routes = [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],
   },
+  { path: '**', redirectTo: redirigirComodin },
 ];
