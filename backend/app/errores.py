@@ -9,6 +9,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.fhir.outcome import ErrorFhir, desde_http, desde_negocio, respuesta_error
+
 
 class ErrorNegocio(Exception):
     def __init__(
@@ -29,13 +31,21 @@ def cuerpo_error(codigo: str, mensaje: str, detalle: Any = None) -> dict[str, An
     return {"error": {"codigo": codigo, "mensaje": mensaje, "detalle": detalle or {}}}
 
 
-async def _negocio(_: Request, exc: ErrorNegocio) -> JSONResponse:
+def _es_fhir(request: Request) -> bool:
+    return request.url.path.startswith("/api/fhir")
+
+
+async def _negocio(request: Request, exc: ErrorNegocio) -> JSONResponse:
+    if _es_fhir(request):
+        return desde_negocio(exc.status, exc.codigo, exc.mensaje)
     return JSONResponse(
         status_code=exc.status, content=cuerpo_error(exc.codigo, exc.mensaje, exc.detalle)
     )
 
 
-async def _validacion(_: Request, exc: RequestValidationError) -> JSONResponse:
+async def _validacion(request: Request, exc: RequestValidationError) -> JSONResponse:
+    if _es_fhir(request):
+        return respuesta_error(400, "invalid", "Los parámetros de la solicitud no son válidos.")
     errores = [
         {"campo": ".".join(str(x) for x in e["loc"]), "mensaje": e["msg"]} for e in exc.errors()
     ]
@@ -45,12 +55,19 @@ async def _validacion(_: Request, exc: RequestValidationError) -> JSONResponse:
     )
 
 
-async def _http(_: Request, exc: StarletteHTTPException) -> JSONResponse:
+async def _http(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+    if _es_fhir(request):
+        return desde_http(exc.status_code, str(exc.detail))
     codigo = {404: "NO_ENCONTRADO", 405: "METODO_NO_PERMITIDO"}.get(exc.status_code, "ERROR_HTTP")
     return JSONResponse(status_code=exc.status_code, content=cuerpo_error(codigo, str(exc.detail)))
 
 
+async def _fhir(_: Request, exc: ErrorFhir) -> JSONResponse:
+    return respuesta_error(exc.status, exc.codigo, exc.diagnostico)
+
+
 def registrar_manejadores(app: FastAPI) -> None:
+    app.add_exception_handler(ErrorFhir, _fhir)
     app.add_exception_handler(ErrorNegocio, _negocio)
     app.add_exception_handler(RequestValidationError, _validacion)
     app.add_exception_handler(StarletteHTTPException, _http)

@@ -8,7 +8,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import rutas_agenda, rutas_auditoria, rutas_cupos, rutas_panel, rutas_sistema
+from app.api import (
+    rutas_agenda,
+    rutas_auditoria,
+    rutas_cupos,
+    rutas_fhir,
+    rutas_panel,
+    rutas_sistema,
+)
 from app.config import get_settings
 from app.db import SessionLocal, get_db
 from app.errores import registrar_manejadores
@@ -45,6 +52,7 @@ def crear_app() -> FastAPI:
     app.include_router(rutas_cupos.router)
     app.include_router(rutas_panel.router)
     app.include_router(rutas_auditoria.router)
+    app.include_router(rutas_fhir.router)
     return app
 
 
