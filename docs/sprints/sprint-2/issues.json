@@ -1,0 +1,275 @@
+{
+  "sprint": 2,
+  "nombre": "Backend",
+  "milestone": "Sprint 2 — Backend",
+  "rama": "sprint-2-backend",
+  "issues": [
+    {
+      "clave": "S2-01",
+      "titulo": "Andamiaje del backend FastAPI con PostgreSQL local",
+      "cuerpo": "## Contexto\nCrear `backend/` con la estructura de §5.2: `pyproject.toml` con dependencias fijadas (`==`), `app/config.py` (pydantic-settings, lee el `.env` de la raíz), `db.py` (engine síncrono psycopg 3, `SessionLocal`, `get_db`), `reloj.py` (clase `Reloj` y `get_reloj`; en este issue solo la base), `errores.py` (`ErrorNegocio` y manejadores con el formato único §10.1), `main.py` y `GET /api/salud`. Configurar ruff, pytest y un `conftest.py` base. Ajustar `scripts/tareas.py`: `db-crear` crea `noshow`, `noshow_test` y `noshow_test_importacion` (D59) con `btree_gist`. Entorno Windows + Git Bash, sin Docker (H11, K3).\n\n## Secciones de spec\n- §4.1–4.2\n- §5.1–5.2\n- §9 (base del reloj)\n- §10.1 (formato de error)\n- §15 (vía `scripts/tareas.py`)\n- D59, D64\n\n## Criterios de aceptación\n- [ ] `python scripts/tareas.py backend-install` crea `backend/.venv` e instala con extras dev en Git Bash\n- [ ] `python scripts/tareas.py db-crear` crea las 3 BD con `btree_gist` sin imprimir contraseñas\n- [ ] `python scripts/tareas.py api` levanta uvicorn en el puerto 8000\n- [ ] `GET /api/salud` → `{\"estado\":\"ok\",\"bd\":\"ok\"}`; si la BD no responde, `bd` lo indica\n- [ ] `RELOJ_INICIAL` por defecto `2026-12-16T12:00:00-03:00` (D26/D64); `tzdata` fijado\n- [ ] `ruff check` y `ruff format --check` sin errores; `python scripts/tareas.py lint` pasa\n- [ ] Dependencias: FastAPI, uvicorn[standard], SQLAlchemy 2, psycopg[binary] 3, Alembic, pydantic-settings, Typer, tzdata, fhir.resources, pytest, pytest-cov, httpx, ruff (versiones exactas)\n\n## Pruebas esperadas\n- `tests/integracion/test_salud.py` (TestClient contra `noshow_test`)\n- Ejecución manual de los comandos de `tareas.py` (evidencia)\n\n## Fuera de alcance\nModelos, migraciones y rutas de negocio (S2-03 en adelante). Docker local. Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "devops",
+        "tipo:chore",
+        "prioridad:alta"
+      ],
+      "depende_de": [],
+      "tamano": "M",
+      "numero": 20
+    },
+    {
+      "clave": "S2-02",
+      "titulo": "⛔ Verificación de datos §6.2, mapeo de columnas y semillas N231",
+      "cuerpo": "## Contexto\nPunto de verificación §6.2, ya resuelto en la planificación: D51 (todas las citas son de CEN-01, según el LEEME), D52 (`asistio` es válido solo en el historial), D53 (glosa oficial N231 por código y advertencia si el nombre del CSV difiere; «Salud mental» = 48 Psiquiatría Adulto), D54 (el historial no se deduplica). Se escriben `app/importador/mapeo_columnas.py` (el ÚNICO lugar con nombres de columna de los CSV; columnas reales en `docs/HALLAZGOS.md`) y `normalizacion.py` (§6.4), y se genera una vez `app/semillas/catalogos_n231.json` desde `data/codigos_n231/*.csv` (D58: `;`, UTF-8 con BOM, códigos como texto). Se agrega `app/semillas/usuarios.json` (§10.2: Carolina Muñoz CEN-01, Javiera Soto CEN-02, Patricia Rojas jefa con centro NULL). Si aparece un valor que no se puede mapear sin ambigüedad: DETENERSE y preguntar.\n\n## Secciones de spec\n- §6.1–6.4\n- §10.2 (semilla de usuarios)\n- `data/LEEME.txt`\n- H2, H3, H8, H9; D51–D54, D58\n\n## Criterios de aceptación\n- [ ] `mapeo_columnas.py` cubre los 4 CSV de datos y el formato `Código;Valor` de N231; ningún otro módulo usa nombres de columna\n- [ ] `normalizacion.py`: fechas ISO, `AAAA-MM-DD HH:MM` y `dd-mm-aaaa`, localizadas en America/Santiago; estados con variantes (`llegó`, `no asistió`, `no-asistio`…); prioridad sin importar mayúsculas ni tildes; IDs recortados\n- [ ] `asistio` se acepta en el historial y se rechaza como estado de cita (D52)\n- [ ] `catalogos_n231.json` con especialidad, tipo_consulta, tipo_identificador, región y comuna (con `region_codigo`); contiene los códigos 3, 12, 18, 30, 48 y 53, las comunas 13123 y 13120, y la región 13\n- [ ] Script reproducible que genera el JSON (solo stdlib), documentado en el docstring\n- [ ] Resultado de la verificación §6.2 anotado en la evidencia del issue (para el README de S3)\n\n## Pruebas esperadas\n- `tests/unit/test_normalizacion.py`\n- `tests/unit/test_semillas.py` (forma y códigos presentes, ceros a la izquierda preservados)\n\n## Fuera de alcance\nInserción en la BD (S2-04). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "bd",
+        "tipo:decision",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-01"
+      ],
+      "tamano": "M",
+      "numero": 21
+    },
+    {
+      "clave": "S2-03",
+      "titulo": "Migración 0001 (esquema §7) y modelos ORM",
+      "cuerpo": "## Contexto\nAlembic con `0001_esquema_inicial.py` que produce exactamente el DDL de §7: `btree_gist`, catálogos, maestros, `cita` con la exclusión `cita_box_sin_solape` (R6), `historial_estado_cita`, `lista_espera` con `prioridad_orden` generada e `idx_lista_espera_orden`, `cupo`, `oferta` con triggers de inmutabilidad (UPDATE, DELETE y TRUNCATE), `historial_asistencia`, `recordatorio`, `evento_auditoria` y `configuracion`. Triggers append-only análogos en `historial_estado_cita` y `evento_auditoria`. `downgrade` elimina todo (lo necesita `importar --reset`). Modelos SQLAlchemy 2.0 con `Mapped[]`, un archivo por agregado en `app/modelos/`. Fixtures de pruebas (D59): `alembic upgrade head` una vez por sesión, semilla de usuarios y catálogos con commit, y cada prueba en un SAVEPOINT con rollback; fábricas `crear_centro`, `crear_cita`, `crear_entrada_lista`, `crear_historial`.\n\n## Secciones de spec\n- §7\n- §8.5 (punto 4, inmutabilidad)\n- §8.6 (R6)\n- §14.1\n- D15, D59\n\n## Criterios de aceptación\n- [ ] `python scripts/tareas.py migrate` aplica 0001 sobre una BD vacía; `alembic downgrade base` deja la BD limpia y se puede volver a subir\n- [ ] Índices, uniques parciales, CHECKs y la secuencia `seq_cita_recuperada` según §7\n- [ ] DELETE, UPDATE indebido y TRUNCATE sobre `oferta` fallan con `OFERTA_INMUTABLE`; UPDATE de pendiente a respuesta final funciona\n- [ ] UPDATE, DELETE y TRUNCATE fallan sobre `historial_estado_cita` y `evento_auditoria`\n- [ ] R6: cita solapada en el mismo box y centro rechazada; adyacente permitida; otro centro permitido; solape con cita `cancelada` permitido\n- [ ] Utilidad que traduce la violación de `cita_box_sin_solape` a `ErrorNegocio('BOX_OCUPADO', 409)`\n- [ ] `conftest.py` con fixtures de BD, `reloj_fijo` y fábricas\n\n## Pruebas esperadas\n- `tests/integracion/test_inmutabilidad_ofertas.py` (la parte de la ruta DELETE → 405 se completa en S2-08)\n- `tests/integracion/test_box.py`\n- `tests/integracion/test_append_only.py`\n\n## Fuera de alcance\nServicios y rutas. Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "bd",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-01"
+      ],
+      "tamano": "L",
+      "numero": 22
+    },
+    {
+      "clave": "S2-04",
+      "titulo": "Importador §6.5, CLI Typer y reloj inicial",
+      "cuerpo": "## Contexto\n`app/importador/importar.py` en el orden de §6.5: catálogos → centros → pacientes (`tipo_identificador` desde agenda y lista de espera; NULL si solo aparecen en el historial) → profesionales (derivados de la agenda, CEN-01 según D51) → citas (tal cual, `origen='importada'`, `fecha_hora_fin` calculada; las violaciones de R6 se rechazan) → lista de espera → historial (sin deduplicar, D54) → usuarios semilla → reloj inicial (offset para que `ahora` = `RELOJ_INICIAL`). Las filas inválidas se omiten y se reportan; el importador nunca aborta por una fila. Reporte en `data/reporte_importacion.json` (D64, ignorado por git) con advertencias de glosa (D53) y de duplicados (D54). CLI `app/cli.py`: `importar --dir --reset`, `reloj --fijar <ISO>`, `reloj --reiniciar`. Sin `--reset` y con datos ya importados: error explicativo, sin cambios.\n\n## Secciones de spec\n- §6.3–6.5\n- §9\n- D13, D14, D26, D51–D54, D58, D59, D64\n\n## Criterios de aceptación\n- [ ] `python scripts/tareas.py import` importa `data/` en la BD `noshow` y deja el reloj en 16-12-2026 12:00\n- [ ] Las citas `cancelada` importadas no generan cupo (D13)\n- [ ] Una especialidad inexistente en el catálogo se rechaza y se reporta; si el nombre difiere del oficial, advertencia (D53)\n- [ ] El reporte JSON tiene el formato de §6.5 (`leidas`, `insertadas`, `rechazadas[{fila, motivo}]`) más `advertencias`\n- [ ] Reimportar sin `--reset` falla sin modificar datos; con `--reset` hace `downgrade base` y `upgrade head`\n- [ ] Datos reales: 153 citas, 2 centros, 3 usuarios; el duplicado de PAC-206 queda informado e insertado\n\n## Pruebas esperadas\n- `tests/integracion/test_importador.py` con CSV mínimos en `tests/datos/`\n- `tests/integracion/test_importacion_real.py` con `@pytest.mark.datos_reales` contra `noshow_test_importacion` (D59)\n\n## Fuera de alcance\nRutas HTTP del reloj (S2-06). `sembrar-rendimiento` (S2-14). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "bd",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-02",
+        "S2-03"
+      ],
+      "tamano": "L",
+      "numero": 23
+    },
+    {
+      "clave": "S2-05",
+      "titulo": "Dominio puro: estados R1, liberación R2, orden R3 con motivo y ventana R7",
+      "cuerpo": "## Contexto\nReglas sin BD en `app/dominio/`: `estados.py` (`TRANSICIONES`, `ESTADOS_OCUPANTES`, `validar_transicion`, `acciones_permitidas`), `liberacion.py` (`libera_cupo`, 60 min exactos liberan), `lista_espera.py` (`clave_orden` y el texto «motivo» determinista de §8.4, con las frases para p = 1 y p > 1 y la nota de riesgo) y `riesgo.py` (ventana inclusiva [ref − 90, ref], deduplicación por día, umbral ≥ 2). Puede avanzar en paralelo con S2-02 y S2-03.\n\n## Secciones de spec\n- §8.1\n- §8.2\n- §8.3–8.4 (clave de orden y texto motivo)\n- §8.7\n- §14.2\n- D1–D4, D10\n\n## Criterios de aceptación\n- [ ] Exactamente las 7 transiciones de `TRANSICIONES` son válidas; las otras 29 lanzan `TRANSICION_INVALIDA` (409) con detalle `{estado_actual, estado_solicitado, permitidos}`\n- [ ] `libera_cupo`: 60 min → libera; 59 min 59 s → `MENOS_DE_60_MIN`; después de la hora → no; `no_asistio` → `NO_ASISTIO_NO_LIBERA`; otros destinos → `(False, None)`\n- [ ] `clave_orden`: CA1 → PAC-022, PAC-014, PAC-031; Baja después de Media aunque sea más antigua; desempate por `paciente_id`\n- [ ] Texto motivo: única persona, prioridad distinta, misma prioridad con otra fecha, empate total; frases simétricas para p > 1; nota de riesgo\n- [ ] Ventana R7 para 16-12: [17-09, 16-12]; el 17-09 cuenta y el 16-09 no; un evento duplicado el mismo día cuenta 1\n\n## Pruebas esperadas\n- `tests/unit/test_estados.py` (parametrizado, 36 casos)\n- `tests/unit/test_liberacion.py`\n- `tests/unit/test_orden_lista_espera.py`\n- `tests/unit/test_riesgo_ventana.py`\n\n## Fuera de alcance\nConsultas SQL de candidatos y de riesgo en lote (S2-07, S2-08). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "pruebas",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-01"
+      ],
+      "tamano": "M",
+      "numero": 24
+    },
+    {
+      "clave": "S2-06",
+      "titulo": "Seguridad por cabecera, errores §10.1, usuarios, catálogos y reloj",
+      "cuerpo": "## Contexto\n`app/seguridad.py`: dependencia del usuario actual por `X-Usuario-Id` (401 `USUARIO_REQUERIDO`/`USUARIO_INVALIDO`) y verificación de rol (403 `ROL_NO_AUTORIZADO`) según las matrices de §10.2 y §10.12, aplicada en el backend (cierra el riesgo R4 de la revisión del S1). Manejadores de error: `ErrorNegocio`, 404 `NO_ENCONTRADO` y 422 envuelto como `VALIDACION`. Rutas `GET /api/usuarios`, `GET /api/catalogos` (centros con región y comuna, especialidades, estados, motivos de cancelación y `fechas_con_agenda` desde la BD, D33) y reloj: GET, PUT y `POST /reiniciar`, con `RELOJ_NO_EDITABLE` en modo `real`. `Reloj` completo: modo simulado con offset en `configuracion`.\n\n## Secciones de spec\n- §9\n- §10.1–10.3\n- §10.12 (matriz ampliada)\n- §22.8 P2\n- D26, D33\n\n## Criterios de aceptación\n- [ ] Sin cabecera → 401 `USUARIO_REQUERIDO`; id inexistente o inactivo → 401 `USUARIO_INVALIDO`; `/api/salud` y `/api/usuarios` no exigen cabecera\n- [ ] Matriz de permisos aplicada con un mecanismo declarativo reutilizable por los routers siguientes\n- [ ] Todos los errores (negocio, 404, 405, 422) usan `{\"error\": {codigo, mensaje, detalle}}`\n- [ ] `GET /api/catalogos` con la forma de §10.3; `fechas_con_agenda` = 16, 17 y 18-12 con los datos reales\n- [ ] Reloj: el PUT fija `ahora`, que luego avanza en tiempo real; reiniciar vuelve a `RELOJ_INICIAL`; en modo `real` el PUT → 409 `RELOJ_NO_EDITABLE`\n\n## Pruebas esperadas\n- `tests/integracion/test_seguridad.py` (matriz parametrizada)\n- `tests/integracion/test_reloj.py`\n- `tests/integracion/test_catalogos.py`\n\n## Fuera de alcance\nAuditoría (S2-12). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-03"
+      ],
+      "tamano": "M",
+      "numero": 25
+    },
+    {
+      "clave": "S2-07",
+      "titulo": "Agenda, citas, transiciones R1 y cancelación con cupo R2 (HU1/HU2)",
+      "cuerpo": "## Contexto\nServicios `agenda.py`, `citas.py` y `riesgo.py` con sus rutas. `GET /api/agenda` (valores por defecto de §10.4, agrupación por profesional o por box, resumen, riesgo en lote con una consulta, `acciones_permitidas` y `cupo`). `GET /api/citas/{id}`, `/historial` y `POST /transiciones` con `SELECT … FOR UPDATE`, historial en cada transición, y cancelación con motivo (por defecto `sin_informacion`), `cancelada_en` y creación del cupo en la misma transacción cuando R2 libera. Llamar a `expirar_vencidos()` al inicio de la agenda (se implementa aquí como función de servicio y la completa S2-08).\n\n## Secciones de spec\n- §8.1\n- §8.2\n- §8.7\n- §10.4\n- §10.5\n- §14.3–14.4 (CA3, CA4, CA5)\n- D1, D16\n\n## Criterios de aceptación\n- [ ] La agenda incluye todos los estados, ordenada por `fecha_hora` y luego `cita_id`; agrupa por profesional o por box\n- [ ] Riesgo en lote: ≤ 5 consultas SQL por request de agenda (contador de eventos SQLAlchemy)\n- [ ] Flujo agendada → confirmada → llego → atendida vía API con 3 filas de historial: una por transición; las citas importadas no tienen fila de creación (D65; §14.3 dice 4)\n- [ ] Transición inválida → 409 `TRANSICION_INVALIDA` con detalle y sin fila en el historial; `agendada → llego` → 409; jefa → 403\n- [ ] Cancelar a ≥ 60 min crea un cupo `disponible` con los datos copiados; a 30 min, `cupo_liberado=false` y `motivo_no_liberado='MENOS_DE_60_MIN'`; `no_asistio` → `NO_ASISTIO_NO_LIBERA`\n- [ ] CA5: PAC-052 aparece en riesgo en la agenda del 16-12\n\n## Pruebas esperadas\n- `tests/integracion/test_agenda.py`\n- `tests/integracion/test_api_transiciones.py`\n- `tests/integracion/test_cancelacion_cupo.py`\n- `tests/aceptacion/test_criterios_aceptacion.py`: `test_ca3`, `test_ca4`, `test_ca5`\n\n## Fuera de alcance\nOfertas (S2-08), recordatorios y panel (S2-11). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-04",
+        "S2-05",
+        "S2-06"
+      ],
+      "tamano": "L",
+      "numero": 26
+    },
+    {
+      "clave": "S2-08",
+      "titulo": "Cupos, candidatos R4, ofrecer, responder y expirar (R5)",
+      "cuerpo": "## Contexto\nServicios `cupos.py` y `ofertas.py`. Consulta de candidatos de §8.4 (elegibles, `total_elegibles`, excluidos con `motivo_exclusion`, texto motivo desde `dominio/lista_espera.py`, riesgo en lote). `expirar_vencidos(ahora)` completo, invocado donde indica §8.5. Ofrecer al primer elegible con `FOR UPDATE` sobre el cupo; responder con la siguiente oferta automática (CA2), o aceptación con revalidación de R4(4) y R6 y creación de la cita `REC-{nextval:06d}` en estado `confirmada`. D57: si `ofrecer` encuentra el cupo abierto con `ahora >= fecha_hora`, lo expira en esa misma llamada y responde `CUPO_VENCIDO`; si ya estaba `expirado` o `recuperado`, `CUPO_NO_DISPONIBLE`. Sin rutas DELETE ni PUT de ofertas.\n\n## Secciones de spec\n- §8.3–8.6\n- §10.6–10.9\n- §14.3 (candidatos, flujo de ofertas, inmutabilidad)\n- §14.4 (CA1, CA2)\n- D5–D9, D57\n\n## Criterios de aceptación\n- [ ] R4: excluye otra especialidad, otro centro, entrada `asignada`, cita solapada en cualquier centro, ya ofrecido en el cupo y oferta pendiente en un cupo simultáneo; no excluye una cita adyacente\n- [ ] `incluir_excluidos=true` lista los excluidos por 4, 5 y 6 con su motivo\n- [ ] Ofrecer → oferta pendiente y cupo `ofreciendo`; sin elegibles → 200 con `oferta: null` y cupo `sin_candidatos`; con una pendiente → 409 `OFERTA_PENDIENTE_EXISTENTE`\n- [ ] `rechaza` y `no_contesta` crean la siguiente oferta en la misma transacción; el último rechazo deja el cupo `sin_candidatos`\n- [ ] `acepta`: cita `REC-000001` `confirmada` con historial `NULL → confirmada`, lista `asignada` y cupo `recuperado`; si falla la revalidación → 409 `PACIENTE_CON_CITA_A_ESA_HORA` o `BOX_OCUPADO` y la oferta sigue pendiente\n- [ ] Responder dos veces → 409 `OFERTA_YA_RESPONDIDA`; `DELETE /api/ofertas/{id}` → 405\n- [ ] D57: `CUPO_VENCIDO` y `CUPO_NO_DISPONIBLE` según el caso\n- [ ] Prueba de propiedad: el orden SQL coincide con `sorted(key=clave_orden)` sobre datos aleatorios con semilla fija\n\n## Pruebas esperadas\n- `tests/integracion/test_candidatos.py`\n- `tests/integracion/test_flujo_ofertas.py`\n- `tests/integracion/test_inmutabilidad_ofertas.py` (ruta DELETE → 405)\n- `tests/aceptacion/test_criterios_aceptacion.py`: `test_ca1`, `test_ca2`\n\n## Fuera de alcance\nHistorial paginado y CSV (S2-09). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-07"
+      ],
+      "tamano": "L",
+      "numero": 27
+    },
+    {
+      "clave": "S2-09",
+      "titulo": "Historial de ofertas paginado y exportación CSV (HU5)",
+      "cuerpo": "## Contexto\n`GET /api/ofertas` con los filtros de §10.10 (fechas sobre la fecha local de `ofrecida_en`), orden `ofrecida_en DESC, oferta_id DESC`, paginación y `cupo` anidado. `GET /api/ofertas/export.csv`: mismos filtros, sin paginación, UTF-8 con BOM, separador `;` y las 18 columnas en orden. D63: anteponer `'` a los valores que empiecen con `=`, `+`, `-` o `@` (pendiente de la REVISION del S1).\n\n## Secciones de spec\n- §10.10\n- D45 (BOM en el frontend)\n- D63\n\n## Criterios de aceptación\n- [ ] Filtros desde/hasta, centro, especialidad, respuesta y paciente combinables; `total` correcto\n- [ ] El CSV empieza con BOM, usa `;`, trae el encabezado exacto de 18 columnas y no carga relaciones con N+1\n- [ ] Una observación `=SUMA(A1)` se exporta como `'=SUMA(A1)`\n- [ ] La ruta `export.csv` no queda capturada por `/api/ofertas/{id}`\n\n## Pruebas esperadas\n- `tests/integracion/test_historial_ofertas.py`\n\n## Fuera de alcance\nDespliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-08"
+      ],
+      "tamano": "S",
+      "numero": 28
+    },
+    {
+      "clave": "S2-10",
+      "titulo": "Pruebas sobre data/ejemplos_aceptacion.json (sin skips)",
+      "cuerpo": "## Contexto\n`tests/aceptacion/test_ejemplos_json.py` carga `data/ejemplos_aceptacion.json` y ejecuta cada caso contra la API con un adaptador: CA1 (orden), CA2 (siguiente oferta y 2 ofertas registradas), CA3 (cancelación 17-12 09:30 de una cita de las 10:00 → sin cupo), CA4 (atendida → no_asistio rechazado), CA5 (PAC-052 en riesgo) y `ejemplos_adicionales_con_los_archivos` sobre los datos reales importados (CIT-0068 → PAC-022 y PAC-014, sin PAC-070; CIT-0088 → PAC-061, porque PAC-060 tiene CIT-0086 a la misma hora). Ningún caso puede omitirse ni marcarse skip.\n\n## Secciones de spec\n- §14.4 (`test_ejemplos_json.py`)\n- D27\n\n## Criterios de aceptación\n- [ ] Un test por caso (parametrizado por clave del JSON), todos en verde\n- [ ] Si falta el archivo o aparece una clave sin adaptador, el test falla con un mensaje explícito\n- [ ] Los ejemplos adicionales usan los datos reales importados (fixture que importa `data/` en una BD de prueba)\n\n## Pruebas esperadas\n- `tests/aceptacion/test_ejemplos_json.py`\n\n## Fuera de alcance\nDespliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "pruebas",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-08"
+      ],
+      "tamano": "M",
+      "numero": 29
+    },
+    {
+      "clave": "S2-11",
+      "titulo": "Recordatorios priorizados y panel de la jefa (§12, §13)",
+      "cuerpo": "## Contexto\nServicios `recordatorios.py` y `panel.py`. `GET/POST /api/recordatorios` según §13: solo citas `agendada`; orden por riesgo, inasistencias, hora y `cita_id`; `confirma` transiciona con el servicio de R1. `GET /api/panel/resumen` y `/serie-diaria` según §12, con D55: `cancelaciones_tardias` cuenta solo las cancelaciones con `cancelada_en` que no generaron cupo, y el nuevo KPI `cancelaciones_sin_registro` (importadas sin `cancelada_en`) no suma a horas ni minutos perdidos ni a `causas_perdida`. `GET /api/pacientes/{id}/riesgo`. Ambos llaman a `expirar_vencidos()` donde corresponde.\n\n## Secciones de spec\n- §10.11\n- §12\n- §13\n- D46, D55\n\n## Criterios de aceptación\n- [ ] Recordatorios: fecha por defecto = día siguiente a la de referencia; motivo con el texto de §13; `ultimo_recordatorio` presente\n- [ ] `confirma` sobre una `agendada` → `confirmada` con historial; sobre otro estado registra el recordatorio sin transicionar\n- [ ] Panel: escenario armado a mano con valores exactos para cada KPI de §12 más `cancelaciones_sin_registro`; tasas null si el divisor es 0\n- [ ] `serie-diaria` devuelve una fila por día del rango, con ceros\n- [ ] Permisos: secretaria → 403 en el panel; jefa → 403 al registrar un recordatorio\n- [ ] Riesgo en lote sin N+1\n\n## Pruebas esperadas\n- `tests/integracion/test_recordatorios.py`\n- `tests/integracion/test_panel.py`\n\n## Fuera de alcance\nCambios de UI (S2-15 ajusta `modelos.ts`). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-08"
+      ],
+      "tamano": "L",
+      "numero": 30
+    },
+    {
+      "clave": "S2-12",
+      "titulo": "Auditoría: middleware en transacción separada y /api/auditoria",
+      "cuerpo": "## Contexto\n`middleware_auditoria.py` registra un evento por request a `/api/*` (también los errores) salvo las exclusiones de §22.7. Usa un `EscritorAuditoria` inyectable (D60): en producción, sesión propia (transacción separada); en pruebas, un SAVEPOINT propio de la conexión de la prueba. Mapeo de acción e interacción, resultado (0/4/8), ruta como plantilla sin query string, IP, `momento_sistema` del reloj y `registrado_en` en hora real (D25). Los servicios agregan entidades en `request.state.entidades_auditoria` (cada `Patient` expuesto y la `Appointment`/`Slot`/`Task` modificada; máx. 500 con `entidades_truncadas`). `GET /api/auditoria` (solo jefa) con filtros y `paciente_id` vía `entidades @> …`.\n\n## Secciones de spec\n- §10.12\n- §22.7\n- §22.8 (P3, P6)\n- D25, D60\n\n## Criterios de aceptación\n- [ ] Exactamente 1 evento por request no excluido; 0 para salud, reloj GET, usuarios y catálogos\n- [ ] CA4 rechazada → evento con `resultado=4` y `accion='U'`\n- [ ] El evento de la agenda lista los `Patient` expuestos\n- [ ] `ruta` nunca contiene query string ni el cuerpo\n- [ ] El evento queda registrado aunque el caso de uso haga rollback\n- [ ] `registrado_en` es la hora real aunque el reloj esté simulado\n- [ ] `/api/auditoria`: secretaria → 403; filtros y paginación; orden `registrado_en DESC`\n\n## Pruebas esperadas\n- `tests/integracion/test_auditoria.py`\n\n## Fuera de alcance\n`AuditEvent` FHIR (S2-13). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "auditoria",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-08"
+      ],
+      "tamano": "M",
+      "numero": 31
+    },
+    {
+      "clave": "S2-13",
+      "titulo": "Fachada HL7 FHIR R4 de solo lectura",
+      "cuerpo": "## Contexto\n`app/fhir/`: `sistemas.py` (URIs de §22.4.1), `mapeos.py` (tablas de estados de cita, cupo, oferta y prioridad), `convertidores.py` (Organization, Location, Practitioner, PractitionerRole, Schedule, Patient, Appointment, Slot, ServiceRequest, Task, AuditEvent), `capability.py` y `outcome.py`; rutas `/api/fhir/*` según §22.5 con validación de parámetros (los desconocidos → 400 `not-supported`), Bundle searchset paginado, `application/fhir+json` y 405/406 con OperationOutcome. `AuditEvent` solo para jefa. D56: `test_fhir_coherencia` espera 2 `Task`. Validación de recursos con `fhir.resources.R4B` (`model_validate`).\n\n## Secciones de spec\n- §22.2–22.5\n- §14.4 bis (FHIR)\n- D21–D24, D56\n\n## Criterios de aceptación\n- [ ] Cada estado interno tiene exactamente un mapeo; si falta uno, el test falla\n- [ ] Cada tipo de recurso generado con datos de prueba valida con `fhir.resources.R4B`; invariantes de Appointment (start/end salvo `cancelled`; `cancelationReason` solo en `cancelled`)\n- [ ] `/api/fhir/metadata` con `fhirVersion` 4.0.1 y los recursos y búsquedas de §22.5\n- [ ] Búsquedas: Bundle `searchset` con `total`, `link` self/next, `fullUrl` absoluto y `search.mode=match`; `_count` (default 50, máx. 200) y `_offset`\n- [ ] 404 / 400 / 403 / 405 / 406 devuelven OperationOutcome con `diagnostics` en español\n- [ ] Tras CA2 + aceptación: Slot `busy`, 2 Task (rejected, completed) con `focus` al Slot, nueva Appointment con `slot` y `basedOn`; la Appointment de PAC-052 del 16-12 coincide con `/api/agenda`\n\n## Pruebas esperadas\n- `tests/fhir/test_mapeos_fhir.py`\n- `tests/fhir/test_recursos_fhir_validos.py`\n- `tests/fhir/test_api_fhir.py`\n- `tests/fhir/test_fhir_coherencia.py`\n\n## Fuera de alcance\n`fhir-validate` con Java y `meta.profile` de CL Core (S3, H13/H14). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "fhir",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-11",
+        "S2-12"
+      ],
+      "tamano": "L",
+      "numero": 32
+    },
+    {
+      "clave": "S2-14",
+      "titulo": "Rendimiento: lista de espera de 5.000 personas",
+      "cuerpo": "## Contexto\nCLI `sembrar-rendimiento --n 5000` y `tests/rendimiento/test_lista_5000.py` (`@pytest.mark.rendimiento`): 5.000 entradas activas en una especialidad y centro (semilla fija), 5.000 citas distribuidas y 1 cupo; 50 llamadas a candidatos con `limite=20` y medición del p95; `ANALYZE` y luego `EXPLAIN`, que debe mostrar un Index Scan sobre `idx_lista_espera_orden` sin Seq Scan sobre `lista_espera`; orden SQL == `clave_orden`. El valor medido se anota en la evidencia (para el README §20).\n\n## Secciones de spec\n- §14.5\n- §20\n\n## Criterios de aceptación\n- [ ] p95 < 150 ms en el equipo local (valor anotado)\n- [ ] El plan usa `idx_lista_espera_orden` sin Seq Scan sobre `lista_espera`\n- [ ] `python scripts/tareas.py test-perf` corre solo estas pruebas\n- [ ] Las pruebas de rendimiento no se ejecutan en `test`\n\n## Pruebas esperadas\n- `tests/rendimiento/test_lista_5000.py`\n\n## Fuera de alcance\nParticionamiento (solo se menciona en el README). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "bd",
+        "pruebas",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S2-08"
+      ],
+      "tamano": "M",
+      "numero": 33
+    },
+    {
+      "clave": "S2-15",
+      "titulo": "Integración: retirar el simulador, prueba de contrato y demo contra la API real",
+      "cuerpo": "## Contexto\nD61: eliminar `frontend/src/app/mock/` (simulador, interceptor, reloj simulado y `fixtures.json`), `scripts/generar_fixtures.py`, la tarea `fixtures` de `tareas.py` y `useMock` de los environments; ajustar `main.ts` y las pruebas front que dependan de él (`locale.spec.ts`) usando `HttpTestingController`. Ajustar `modelos.ts` a la API real (`cancelaciones_sin_registro` según D55). D62: `tests/contrato/test_contrato_frontend.py` lee las interfaces de `modelos.ts` con expresiones regulares y compara campos y opcionalidad con `app.openapi()` mediante una tabla interfaz→esquema. Recorrer el guion D27 con `api` + `front` y documentarlo con evidencia (capturas o registro). Opcional: mensajes específicos para `OFERTA_PENDIENTE_EXISTENTE` y `CUPO_NO_DISPONIBLE` (R7 de la revisión del S1).\n\n## Secciones de spec\n- §5.1 (proxy de desarrollo)\n- §11\n- §14.6\n- §14.7 con D27\n- D28, D37, D55, D61, D62\n\n## Criterios de aceptación\n- [ ] No quedan referencias a `mock/`, `useMock` ni `generar_fixtures` en el repo\n- [ ] `python scripts/tareas.py test-front` y `build-front` en verde, sin warnings de presupuesto\n- [ ] `test_contrato_frontend` en verde; si se agrega un campo en un lado y no en el otro, falla con el nombre del campo\n- [ ] Guion D27 recorrido de extremo a extremo contra la API real (Carolina → cancelar CIT-0068 → PAC-022 rechaza → PAC-014 acepta → REC visible; reloj 17-12 09:31 → CIT-0069 no libera; CA4; PAC-052; recordatorios 17-12; Patricia → panel y auditoría)\n- [ ] El tour (D49) funciona con la API real\n\n## Pruebas esperadas\n- `backend/tests/contrato/test_contrato_frontend.py`\n- Pruebas unitarias del frontend actualizadas\n- Evidencia manual del guion D27\n\n## Fuera de alcance\nDespliegue y build de producción servido por Caddy (S3). Despliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "frontend",
+        "backend",
+        "pruebas",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S2-09",
+        "S2-10",
+        "S2-11",
+        "S2-12",
+        "S2-13"
+      ],
+      "tamano": "L",
+      "numero": 34
+    },
+    {
+      "clave": "S2-16",
+      "titulo": "Cobertura ≥ 85 % en dominio y servicios y revisión de N+1",
+      "cuerpo": "## Contexto\nMedir la cobertura con `python scripts/tareas.py test` (`--cov=app`) y completar pruebas hasta ≥ 85 % en `app/dominio` y `app/servicios`. Verificar con un contador de consultas que no haya N+1 en agenda, candidatos, recordatorios, panel, historial de ofertas y `GET /api/fhir/Appointment`. Configurar `fail_under` para esos paquetes.\n\n## Secciones de spec\n- §14.1\n- §20 (sin N+1)\n\n## Criterios de aceptación\n- [ ] Informe de cobertura ≥ 85 % en `app/dominio` y `app/servicios`, adjunto en la evidencia\n- [ ] Un límite de consultas por endpoint, probado en los 6 endpoints listados\n- [ ] Hallazgos corregidos, o registrados en `docs/DECISIONES.md` si se aceptan\n\n## Pruebas esperadas\n- `tests/integracion/test_consultas_n1.py`\n\n## Fuera de alcance\nDespliegue, CI/CD, README final, `fhir-validate` y CL Core (Sprint 3).\n\nPlan: `docs/sprints/sprint-2/PLAN.md`",
+      "etiquetas": [
+        "sprint-2",
+        "backend",
+        "pruebas",
+        "tipo:chore"
+      ],
+      "depende_de": [
+        "S2-15"
+      ],
+      "tamano": "S",
+      "numero": 35
+    }
+  ]
+}

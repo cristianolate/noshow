@@ -2,13 +2,13 @@
 
 <!-- Este archivo lo lee el hook SessionStart: mantenlo CORTO (≤ 25 líneas). -->
 
-- Sprint: 1 — Frontend
-- Rama: sprint-1-frontend
-- Fase: sprint 1 cerrado (issues #2–#18 cerrados; PR #19 abierto)
-- Issue en curso: — (último: #18 S1-17 listo)
-- Issues: 17 listos (#2–#18) / 17 planificados (`docs/sprints/sprint-1/issues.json`)
-- Informe: `docs/sprints/sprint-1/INFORME.md`
-- Decisiones nuevas: D26–D50 (H1, H4, H10, H12 decididos)
+- Sprint: 2 — Backend, estándares de salud e integración
+- Rama: sprint-2-backend (desde `main` con el PR #19 fusionado)
+- Fase: implementación
+- Issue en curso: —
+- Issues: 0/16 cerrados (#20–#35, milestone del Sprint 2; `docs/sprints/sprint-2/issues.json`)
+- Plan: `docs/sprints/sprint-2/PLAN.md`
+- Decisiones nuevas: D51–D65 (H2, H3, H5–H9 y H11 decididos)
 - Bloqueos / preguntas abiertas: ninguno
-- Pendientes: recorrido en navegador real (tour, 768 px, demo D27 en la UI); aprobar D43 y D47 en el PR
-- Próximo paso: el usuario revisa y fusiona el PR #19; luego `/clear` y `/sprint-planificar 2` en modo Plan con Opus
+- Pendientes heredados del S1: recorrido en navegador real (se cubre en S2-15 con la API real)
+- Próximo paso: `/clear` y `/sprint-implementar 2`
