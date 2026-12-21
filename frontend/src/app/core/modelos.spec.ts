@@ -14,7 +14,7 @@ describe('contratos modelos.ts (§10)', () => {
     expect(e.error.codigo).toBe('TRANSICION_INVALIDA');
   });
 
-  it('cancelaciones_sin_registro es opcional en los KPI (D34)', () => {
+  it('cancelaciones_sin_registro es un KPI obligatorio (D55)', () => {
     const k: KpisPanel = {
       citas_programadas: 150,
       citas_recuperadas: 4,
@@ -22,6 +22,7 @@ describe('contratos modelos.ts (§10)', () => {
       cancelaciones: 12,
       cancelaciones_con_cupo: 7,
       cancelaciones_tardias: 5,
+      cancelaciones_sin_registro: 3,
       no_asistio: 14,
       cupos_liberados: 7,
       cupos_recuperados: 4,
@@ -32,7 +33,7 @@ describe('contratos modelos.ts (§10)', () => {
       minutos_perdidos: 630,
       tasa_perdida: 0.14,
     };
-    expect(k.cancelaciones_sin_registro).toBeUndefined();
+    expect(k.cancelaciones_sin_registro).toBe(3);
   });
 
   it('transición sin liberar cupo (§10.5)', () => {

@@ -1,6 +1,6 @@
 /**
  * Contratos de la API (spec §10, §12, §13). Nombres de campos idénticos al backend.
- * Compartido por el simulador (S1) y los servicios. Fechas y horas viajan como ISO 8601 (string).
+ * Compartido por los servicios; validado contra `app.openapi()` (D62). Fechas y horas viajan como ISO 8601 (string).
  */
 
 // ---------- Tipos literales ----------
@@ -326,8 +326,8 @@ export interface KpisPanel {
   cancelaciones: number;
   cancelaciones_con_cupo: number;
   cancelaciones_tardias: number;
-  /** Opcional (D34): H7 se decide en S2; el panel lo muestra solo si viene. */
-  cancelaciones_sin_registro?: number;
+  /** D55: canceladas importadas sin `cancelada_en` ni cupo. */
+  cancelaciones_sin_registro: number;
   no_asistio: number;
   cupos_liberados: number;
   cupos_recuperados: number;

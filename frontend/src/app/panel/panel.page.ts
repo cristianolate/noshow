@@ -67,9 +67,7 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
           <app-kpi-card titulo="Tasa de recuperación" [valor]="pct(r.kpis.tasa_recuperacion)" />
           <app-kpi-card titulo="Horas perdidas" [valor]="r.kpis.horas_perdidas" />
           <app-kpi-card titulo="Tasa de pérdida" [valor]="pct(r.kpis.tasa_perdida)" [detalle]="lineaBase" />
-          @if (r.kpis.cancelaciones_sin_registro !== undefined) {
-            <app-kpi-card titulo="Cancelaciones sin registro" [valor]="r.kpis.cancelaciones_sin_registro" />
-          }
+          <app-kpi-card titulo="Cancelaciones sin registro" [valor]="r.kpis.cancelaciones_sin_registro" />
         </div>
 
         <h2>Cupos por día</h2>

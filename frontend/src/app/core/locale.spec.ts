@@ -24,8 +24,7 @@ describe('locale es-CL', () => {
     expect(pipe.transform(new Date(2026, 11, 16), 'MMMM')).toBe('diciembre');
   });
 
-  it('environment de desarrollo usa mock y /api', () => {
-    expect(environment.useMock).toBe(true);
+  it('environment de desarrollo apunta a /api', () => {
     expect(environment.apiBaseUrl).toBe('/api');
   });
 });

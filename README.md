@@ -18,14 +18,14 @@ Todos los comandos se ejecutan desde la raíz del repositorio en Git Bash:
 |---|---|
 | `python scripts/tareas.py ayuda` | Lista los objetivos disponibles |
 | `python scripts/tareas.py front-install` | Instala dependencias del frontend (`npm ci`) |
-| `python scripts/tareas.py front` | Levanta el frontend en http://localhost:8100 con la API simulada (no requiere backend) |
+| `python scripts/tareas.py front` | Levanta el frontend en http://localhost:8100 (proxy de `/api` a la API en http://localhost:8000; requiere `python scripts/tareas.py api`) |
+| `python scripts/tareas.py demo` | Recorre el guion D27 contra la API real (`api` levantada e `import` hecho) |
 | `python scripts/tareas.py test-front` | Corre las pruebas unitarias (Vitest, `ng test --no-watch`) |
 | `python scripts/tareas.py build-front` | Compila el frontend para producción |
-| `python scripts/tareas.py fixtures` | Regenera `frontend/src/app/mock/fixtures.json` desde `data/` (solo stdlib) |
 
 Lint del frontend: `npm --prefix frontend run lint` (ESLint, tipos e2e y Prettier).
 
-El proxy de `npm start` envía `/api` a http://localhost:8000. El backend real llega en el Sprint 2; hasta entonces `useMock` queda en `true` en desarrollo.
+El proxy de `npm start` envía `/api` a http://localhost:8000. El simulador del Sprint 1 fue retirado (D61): el frontend siempre usa la API real.
 
 ## Decisiones
 

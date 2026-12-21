@@ -158,10 +158,10 @@ def lint():
         correr([npm(), "run", "lint", "--if-present"], FRONT)
 
 
-@tarea("fixtures")
-def fixtures():
-    """Regenera frontend/src/app/mock/fixtures.json desde data/ (solo stdlib)."""
-    correr([sys.executable, str(RAIZ / "scripts/generar_fixtures.py")])
+@tarea("demo")
+def demo():
+    """Recorre el guion D27 contra la API real (requiere `api` levantada e `import`)."""
+    correr([sys.executable, str(RAIZ / "scripts/demo_d27.py")])
 
 
 @tarea("bitacora")
