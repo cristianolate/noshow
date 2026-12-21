@@ -43,6 +43,13 @@ Estado: `abierto` → `decidido (D-n)`.
 | H13 | Afirmaciones normativas posteriores al corte de conocimiento del modelo (Ley 21.855 que posterga la 21.719; versión de CL Core 2.0.0 en ballot). | Verificar con fuentes oficiales antes de escribirlas en el README (Sprint 3); si no se pueden verificar, redactar con cautela. |
 | H14 | `make fhir-validate` requiere Java 17 y descarga del validador HL7. | Opcional; si no hay Java en Windows, ejecutarlo en CI (GitHub Actions) en Sprint 3. |
 
+## Desviaciones de la spec detectadas en el Sprint 1 (para aprobación en el PR)
+
+| # | Hallazgo | Evidencia | Propuesta | Sprint | Estado |
+|---|---|---|---|---|---|
+| H15 | **Agenda se aparta de §11.4.** La spec pide `ion-datetime` en popover y un único `ion-alert` con radio + observación. Se implementó `ion-select` con `fechas_con_agenda` + fecha de referencia (el `ion-datetime` no restringe bien a una lista) y dos `ion-alert` encadenados (radio de motivos y luego textarea), porque Ionic no mezcla radios y textarea en un alert. | `docs/DECISIONES.md` D43; `frontend/src/app/agenda/agenda.page.ts` | Aprobar la desviación en el PR o pedir el cambio a `ion-datetime`. | S1 | pendiente de aprobación en el PR (D43) |
+| H16 | **Ruta del historial.** §12 nombra la ruta `/ofertas`; el frontend usa `/historial` y el enlace «Ver historial completo» del panel apunta a ella. | `docs/DECISIONES.md` D47; `frontend/src/app/app.routes.ts` | Aprobar `/historial` o renombrar la ruta a `/ofertas`. | S1 | pendiente de aprobación en el PR (D47) |
+
 ## Datos útiles para pruebas (calculados del dataset real, ventana R7 = 17-09 a 16-12)
 
 - Pacientes en riesgo (≥ 2 inasistencias): PAC-002, PAC-052, PAC-105, PAC-142, PAC-164, PAC-181, PAC-184, PAC-209, PAC-212, PAC-239, PAC-240.
