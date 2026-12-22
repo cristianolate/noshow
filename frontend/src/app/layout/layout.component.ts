@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import {
   IonButton,
@@ -116,6 +116,14 @@ export class LayoutComponent implements OnInit {
     const url = this.router.url;
     const o = this.opciones().find((x) => url.startsWith(x.ruta));
     return o?.tituloPagina ?? o?.titulo ?? 'No-Show';
+  }
+
+  private readonly popover = viewChild(IonPopover);
+
+  /** Cierra el popover antes de iniciar el tour, para que no tape el resaltado. */
+  async verTourMovil(): Promise<void> {
+    await this.popover()?.dismiss();
+    this.verTour();
   }
 
   verTour(): void {

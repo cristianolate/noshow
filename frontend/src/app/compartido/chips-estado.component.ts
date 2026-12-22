@@ -36,7 +36,7 @@ import { ESTADOS_CITA, infoEstado } from './estado-chip.component';
     }
     ion-chip {
       cursor: pointer;
-      min-height: 32px;
+      min-height: 44px;
     }
   `,
 })

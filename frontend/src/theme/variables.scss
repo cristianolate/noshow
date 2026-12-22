@@ -102,7 +102,7 @@ ion-select::part(container) {
   min-height: 56px;
 }
 
-ion-button:hover {
+ion-button:not([fill='clear']):not([fill='outline']) {
   --background-hover: var(--app-primary-hover);
 }
 

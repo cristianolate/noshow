@@ -12,20 +12,20 @@ Limitación: Agenda, Panel y Auditoría se revisaron por búsqueda de patrones, 
 ## Medio
 | # | Archivo | Hallazgo | Estado |
 |---|---|---|---|
-| M1 | `compartido/chips-estado.component.ts` | `ion-chip` de 32 px, bajo el objetivo táctil de 44 px. | pendiente de decisión |
-| M2 | `layout/layout.component.html` (popover) | «Ver tour» no cierra el popover antes de iniciar el tour. | pendiente de decisión |
-| M3 | `compartido/barra-filtros.component.ts` | El listener `matchMedia` nunca se quita (fuga). | pendiente de decisión |
-| M4 | `compartido/barra-filtros.component.ts` | El modal móvil no tiene `aria-labelledby`; el tour no encuentra los controles de filtros con el modal cerrado. | pendiente de decisión |
-| M5 | `theme/variables.scss` | `ion-button:hover` pinta fondo morado también en botones `clear` y `outline` (contraste). | pendiente de decisión |
+| M1 | `compartido/chips-estado.component.ts` | `ion-chip` de 32 px, bajo el objetivo táctil de 44 px. | corregido (fix(ui): hallazgos medios y bajos) |
+| M2 | `layout/layout.component.html` (popover) | «Ver tour» no cierra el popover antes de iniciar el tour. | corregido (fix(ui): hallazgos medios y bajos) |
+| M3 | `compartido/barra-filtros.component.ts` | El listener `matchMedia` nunca se quita (fuga). | corregido (fix(ui): hallazgos medios y bajos) |
+| M4 | `compartido/barra-filtros.component.ts` | El modal móvil no tiene `aria-labelledby`; el tour no encuentra los controles de filtros con el modal cerrado. | corregido (fix(ui): hallazgos medios y bajos) |
+| M5 | `theme/variables.scss` | `ion-button:hover` pinta fondo morado también en botones `clear` y `outline` (contraste). | corregido (fix(ui): hallazgos medios y bajos) |
 
 ## Bajo
 | # | Archivo | Hallazgo | Estado |
 |---|---|---|---|
-| B1 | `compartido/tooltip.component.ts` | Variables inexistentes (`--app-radius`, `--app-shadow`, `--app-text`) y colores fijos. | pendiente de decisión |
-| B2 | `layout/layout.component.scss` | `--app-fuente-titulo` no existe (es `--app-font-titulo`). | pendiente de decisión |
-| B3 | `compartido/tooltip.directive.ts` | Sin `aria-describedby`; no se actualiza si el texto cambia con el tooltip visible. | pendiente de decisión |
-| B4 | `layout/layout.component.scss` | Las transiciones de 600 ms no respetan `prefers-reduced-motion`. | pendiente de decisión |
-| B5 | `layout/layout.component.ts` | Íconos importados y sin uso (`chevronBack/Forward`, `menu`). | pendiente de decisión |
+| B1 | `compartido/tooltip.component.ts` | Variables inexistentes (`--app-radius`, `--app-shadow`, `--app-text`) y colores fijos. | corregido (fix(ui): hallazgos medios y bajos) |
+| B2 | `layout/layout.component.scss` | `--app-fuente-titulo` no existe (es `--app-font-titulo`). | corregido (fix(ui): hallazgos medios y bajos) |
+| B3 | `compartido/tooltip.directive.ts` | Sin `aria-describedby`; no se actualiza si el texto cambia con el tooltip visible. | diferido (pasa al INFORME) |
+| B4 | `layout/layout.component.scss` | Las transiciones de 600 ms no respetan `prefers-reduced-motion`. | corregido (fix(ui): hallazgos medios y bajos) |
+| B5 | `layout/layout.component.ts` | Íconos importados y sin uso (`chevronBack/Forward`, `menu`). | diferido (pasa al INFORME) |
 
 ## Notas
 - La eliminación de `src/app/mock/*` y de `useMock` no figura en `DECISIONES.md`; conviene registrarla.

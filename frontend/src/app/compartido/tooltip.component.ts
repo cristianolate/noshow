@@ -11,13 +11,13 @@ import { Component, input } from '@angular/core';
         z-index: 20000;
         max-width: 240px;
         padding: 6px 10px;
-        border-radius: var(--app-radius, 8px);
-        background: var(--app-text, #1f2933);
-        color: #fff;
+        border-radius: var(--app-radio);
+        background: var(--ion-text-color);
+        color: var(--ion-background-color);
         font-size: 0.8125rem;
         line-height: 1.3;
         pointer-events: none;
-        box-shadow: var(--app-shadow, 0 2px 8px rgba(0, 0, 0, 0.25));
+        box-shadow: var(--app-sombra);
       }
     `,
   ],

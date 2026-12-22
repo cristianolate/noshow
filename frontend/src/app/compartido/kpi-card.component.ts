@@ -91,7 +91,7 @@ import {
       color: var(--ion-color-medium-shade, #5c5c5c);
     }
     .kpi-valor {
-      font-family: var(--app-fuente-titulo, inherit);
+      font-family: var(--app-font-titulo);
       font-size: 1.9rem;
       line-height: 1.15;
       color: var(--ion-text-color);

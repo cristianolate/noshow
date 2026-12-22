@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, output, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { IonButton, IonModal } from '@ionic/angular/standalone';
 
 const CONSULTA_MOVIL = '(max-width: 767px)';
@@ -24,10 +24,10 @@ const CONSULTA_MOVIL = '(max-width: 767px)';
           >
         }
       </div>
-      <ion-modal [isOpen]="abierto()" (didDismiss)="abierto.set(false)">
+      <ion-modal [isOpen]="abierto()" aria-labelledby="titulo-filtros" (didDismiss)="abierto.set(false)">
         <ng-template>
           <div class="modal-filtros" data-testid="modal-filtros">
-            <h2>Filtros</h2>
+            <h2 id="titulo-filtros">Filtros</h2>
             <div class="campos">
               <ng-container *ngTemplateOutlet="contenido" />
             </div>
@@ -94,6 +94,7 @@ export class BarraFiltrosComponent {
       const mq = window.matchMedia(CONSULTA_MOVIL);
       const alCambiar = (e: MediaQueryListEvent): void => this.movil.set(e.matches);
       mq.addEventListener?.('change', alCambiar);
+      inject(DestroyRef).onDestroy(() => mq.removeEventListener?.('change', alCambiar));
     }
   }
 

@@ -75,4 +75,27 @@ describe('tema (§23)', () => {
     const fuera = scss.replace(/@media \(min-width: 768px\) \{[\s\S]*?\n\}\n/g, '');
     expect(fuera).not.toMatch(/ion-split-pane\.colapsado/);
   });
+
+  it('el hover morado solo aplica a botones sólidos (contraste en clear/outline)', () => {
+    expect(variables).not.toMatch(/ion-button:hover\s*\{/);
+    expect(variables).toMatch(/ion-button:not\(\[fill='clear'\]\):not\(\[fill='outline'\]\)/);
+  });
+
+  it('respeta prefers-reduced-motion', () => {
+    expect(global).toMatch(/prefers-reduced-motion:\s*reduce/);
+  });
+
+  it('los componentes usan solo variables de tema definidas', () => {
+    for (const ruta of [
+      'src/app/compartido/tooltip.component.ts',
+      'src/app/compartido/kpi-card.component.ts',
+      'src/app/layout/layout.component.scss',
+    ]) {
+      expect(leer(ruta)).not.toMatch(/--app-(fuente-titulo|radius|shadow|text)\b/);
+    }
+  });
+
+  it('los chips de estado cumplen el objetivo táctil de 44 px', () => {
+    expect(leer('src/app/compartido/chips-estado.component.ts')).toMatch(/min-height:\s*44px/);
+  });
 });

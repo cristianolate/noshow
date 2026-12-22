@@ -93,3 +93,12 @@ table.tabla-datos td {
     color: var(--ion-color-medium-shade, #5c5c5c);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
