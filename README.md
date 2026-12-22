@@ -30,17 +30,14 @@ Todos los comandos se ejecutan desde la raíz del repositorio en Git Bash:
 | `python scripts/tareas.py front-install` | Instala dependencias del frontend (`npm ci`) |
 | `python scripts/tareas.py front` | Levanta el frontend en http://localhost:8100 (proxy de `/api` a la API en http://localhost:$NOSHOW_API_PORT (8000 por defecto); requiere `python scripts/tareas.py api`) |
 | `python scripts/tareas.py demo` | Recorre el guion D27 contra la API real (`api` levantada e `import` hecho) |
+| `python scripts/tareas.py fhir-validate` | Valida un recurso de cada tipo contra FHIR 4.0.1 con el validador oficial de HL7; requiere Java 17 y la API levantada. Resultado en `build/fhir/resultado.md` (D117) |
 | `python scripts/tareas.py test-front` | Corre las pruebas unitarias (Vitest, `ng test --no-watch`) |
 | `python scripts/tareas.py build-front` | Compila el frontend para producción |
 | `npm --prefix frontend run test:e2e` | Pruebas E2E con Playwright en 390, 820 y 1440 px, con la API mockeada (no necesita backend ni BD). Primera vez: `cd frontend && npx playwright install chromium` (`docs/sprints/mejora-ui/evidencias/issue-45.md`) |
 
 Orden de la primera ejecución: `backend-install` → `db-crear` → `migrate` → `import` → `api`. `db-crear` necesita PostgreSQL local y `POSTGRES_PASSWORD` en el `.env` de la raíz, que no se versiona (D66).
 
-La CLI `sembrar-rendimiento --n 5000` de `app/cli.py` no tiene objetivo en `tareas.py`; su comando exacto queda pendiente de verificar. Si otro servicio ocupa el puerto 8000, uvicorn falla con WinError 10013: define `NOSHOW_API_PORT` (ocurrió en el equipo de desarrollo, `docs/sprints/sprint-2/evidencias/issue-20.md`).
-
-Lint del frontend: `npm --prefix frontend run lint` (ESLint, tipos e2e y Prettier).
-
-Orden de la primera ejecución: `backend-install` → `db-crear` → `migrate` → `import` → `api`. `db-crear` necesita PostgreSQL local y `POSTGRES_PASSWORD` en el `.env` de la raíz, que no se versiona (D66). Lint del frontend: `npm --prefix frontend run lint`.
+La CLI `sembrar-rendimiento --n 5000` de `app/cli.py` no tiene objetivo en `tareas.py`; su comando está en la subsección Rendimiento. Si otro servicio ocupa el puerto 8000, uvicorn falla con WinError 10013: define `NOSHOW_API_PORT` (ocurrió en el equipo de desarrollo, `docs/sprints/sprint-2/evidencias/issue-20.md`).
 
 El puerto de la API se configura con `NOSHOW_API_PORT` (D94); si otro servicio ocupa el 8000, uvicorn falla con WinError 10013. El proxy de `npm start` lee la misma variable. El simulador del Sprint 1 fue retirado (D61): el frontend siempre usa la API real.
 
@@ -50,7 +47,7 @@ El puerto de la API se configura con `NOSHOW_API_PORT` (D94); si otro servicio o
 
 ### Prod-like y CI (D112)
 
-No hay Docker local, así que el «prod-like» se valida en CI (`.github/workflows/ci.yml`): jobs `backend` (ruff y pytest sin rendimiento, cobertura mínima 85 %), `frontend` (lint, pruebas y build), `humo-compose` (levanta `docker-compose.prod.yml` y prueba `/api/salud`) y `fhir-validate` (Java 17). El despliegue a producción es por SSH al fusionar en `main` (`.github/workflows/deploy.yml`, D109 y D116). El `Makefile` es delgado y delega en `scripts/tareas.py` (`make test`, `make lint`, etc.).
+No hay Docker local, así que el «prod-like» se valida en CI (`.github/workflows/ci.yml`): jobs `backend` (ruff y pytest sin rendimiento, cobertura mínima 85 %), `frontend` (lint, pruebas y build), `humo-compose` (levanta `docker-compose.prod.yml` y prueba `/api/salud`) y `fhir-validate` (Java 17). El despliegue a producción es por SSH al fusionar en `main` (`.github/workflows/deploy.yml`, D109 y D116). El `Makefile` es delgado y delega en `scripts/tareas.py` (`make test`, `make lint`, etc.). En Git Bash conviene usar `python scripts/tareas.py <objetivo>`; que `make` esté instalado en el equipo de desarrollo es pendiente de verificar.
 
 Versiones usadas al escribir esto: Python 3.11.0, Node.js v24.14.1.
 
@@ -130,7 +127,7 @@ Mejora UI (D95–D104, `docs/sprints/mejora-ui/INFORME.md`):
 
 Las decisiones D1–D25 están en `docs/spec/19-registro-de-decisiones-y-supuestos.md`.
 
-Sprint 3 (D108–D118, despliegue y documentación):
+Sprint 3 (D108–D125, despliegue y documentación):
 
 - **D108:** el sitio público no tiene protección delante (cierra D93 como riesgo aceptado, solo datos ficticios).
 - **D109, D110, D116:** CD por SSH con llave dedicada; la imagen del backend se construye en la VM y el frontend en Actions, nunca en la e2-micro.
@@ -139,6 +136,9 @@ Sprint 3 (D108–D118, despliegue y documentación):
 - **D113 y D115:** rol de aplicación sin superusuario creado en `deploy/initdb/`; `setup-vm.sh` y respaldo con cron.
 - **D114 y D117:** CI en un solo workflow; `fhir-validate` con el validador oficial de HL7 (Java 17 solo en CI y opcional en local).
 - **D118:** despliegue real en `noshow-ucchristus` con presupuesto en CLP.
+- **D119:** README reordenado según §17, con números medidos el 22-12-2026.
+- **D120:** demo verificada 14/14 pasos en la URL pública. El script muta la BD de producción; el reinicio es reimportar con `--reset`.
+- **D121 a D125 (revisión del Sprint 3):** límite de tasa por IP (600 por minuto) y tope de 1 MB en Caddy; humo del CD con `--resolve` hacia la IP; `ip_origen` con `--proxy-headers`; tope de rango sobre el rango efectivo; URL de BD armada por partes; llave del CD con `restrict`. Detalle en `docs/DECISIONES.md`.
 
 Las 25 decisiones de la spec (D1–D25, §19) están en `docs/spec/19-registro-de-decisiones-y-supuestos.md`; las principales: D1 cadena lineal estricta (sin `agendada → llego`), D2 exactamente 60 min libera, D3 desempate por `paciente_id`, D4 el riesgo no altera el orden, D5 se ofrece siempre al primero, D9 la cita recuperada nace `confirmada`, D15 ofertas e historial inmutables en BD, D18 e2-micro con Docker Compose en lugar de Cloud Run, D21 FHIR como fachada de solo lectura, D22 lista de espera como `ServiceRequest`, D23 oferta como `Task`, D25 auditoría con hora real. Las respuestas a la verificación de datos §6.2 son D51–D55 (arriba).
 
@@ -183,6 +183,9 @@ Recortes del Sprint 3 (`docs/sprints/sprint-3/`):
 - Sin Docker local ni `make full` (D112); el «prod-like» solo se valida en CI.
 - Sin conformidad con CL Core declarada: `meta.profile` solo con el validador oficial en cero errores (D24, D117).
 - Medios y bajos de la revisión S2 no incluidos en D111 (por ejemplo, el reloj editable por ambos roles y el reloj en memoria con un solo worker) siguen diferidos; B3 y B5 de Mejora UI también.
+- Bajos de la revisión S3 diferidos (`docs/sprints/sprint-3/REVISION.md`): `/api/docs` y `/api/openapi.json` públicos, y Swagger bloqueado por la CSP; respaldos sin copia externa; `rsync` y huella de la llave GPG sin verificar en `setup-vm.sh`; `validator_cli.jar` sin checksum; Actions e imágenes sin fijar por SHA o versión; sin `HEALTHCHECK` en el backend; CD sin `environment` protegido ni espera al CI.
+- `fhir-validate` con el IG de CL Core (`FHIR_IG`) no se ejecutó en esta entrega.
+- Acciones manuales pendientes: proteger `main` con los checks `backend`, `frontend` y `humo-compose`, y capturas de la SPA y de la demo para el PR.
 
 ## 7 bis. Estándares de salud
 
@@ -330,19 +333,27 @@ Validación de Mejora UI (`docs/sprints/mejora-ui/`):
 - Verificación: lint sin errores, build sin warnings de presupuesto, 150/150 pruebas unitarias y 39/39 E2E en tres anchos (`docs/sprints/mejora-ui/VERIFICACION.md`).
 - Errores de la IA detectados: dos altos de la UI-3 (rail de 72 px bajo 768 px y zoom bloqueado, WCAG 1.4.4), corregidos; Auditoría con 31 px de desborde a 820 px, corregido; el issue #41 se escribió con sus pruebas sin fase roja.
 - Correcciones del usuario: 5 registradas en la bitácora (menú colapsable e íconos, tooltip, menú que no se expandía, orden de issues y aprobación de corregir medios y bajos). Ninguna quedó en `docs/proceso/CORRECCIONES.md`.
-- Registro incompleto: `docs/proceso/cambios.jsonl` tiene 2 ediciones de Claude en la rama, frente a 219 archivos cambiados (causa pendiente de verificar).
+- Registro incompleto: la bitácora cuenta 13 ediciones de Claude en esta rama y el registro subestima los cambios (causa pendiente de verificar).
 
-Sprint 3 (documentación, despliegue en GCP y CI/CD) se generó con el mismo ciclo en la rama `sprint-3-docs-deploy`, con un issue por subagente `implementador`. Los comandos de `gcloud` del despliegue los ejecutó Claude a pedido y con aprobación explícita del usuario, un paso a la vez (D118).
+Sprint 3 (documentación, despliegue en GCP y CI/CD) se generó con el mismo ciclo en la rama `sprint-3-docs-deploy`, con un issue por subagente `implementador`. Modelos por fase según `.claude/`: planificación en Opus; `sprint-issues`, implementación, revisión y verificación en Sonnet; documentación en Haiku. El modelo efectivo por solicitud no queda registrado. Los comandos de `gcloud` del despliegue los ejecutó Claude a pedido y con aprobación explícita del usuario, un paso a la vez (D118).
 
-Datos del proceso (`docs/proceso/BITACORA.md`, generada por `scripts/bitacora.py`; el recuento del Sprint 3 se incorpora al ejecutar `/documentar` al cerrar el sprint):
+Validación del Sprint 3 (`docs/sprints/sprint-3/`):
+
+- Revisión: 0 críticos, 1 alto, 6 medios y 6 bajos. Se corrigieron el alto y los 6 medios; quedan diferidos los 6 bajos (`REVISION.md`).
+- Verificación: 344 pruebas de backend (más 2 de rendimiento, p95 de 45,9 ms) y 151 de frontend, sin fallas; cobertura 93 %; CI en verde en el commit `55c073d`. Quedan abiertas la protección de `main` y el cierre de los issues #49 a #58 (`VERIFICACION.md`).
+- Errores de la IA detectados y corregidos: Caddyfile con sintaxis inválida, formato pendiente y BD de CI en UTC (CI); secretos SSH interpolados en el CD (alto); humo del CD con la IP frente al certificado; `X-Forwarded-For` no confiado, así que `ip_origen` no servía; tope de rango incompleto; contraseña de BD sin codificar; y el supuesto de que CL Core 2.0.0 estaba vigente (la publicada es 1.9.3). Detalle en `docs/sprints/sprint-3/INFORME.md`.
+- Correcciones del usuario: ninguna en `docs/proceso/CORRECCIONES.md`. Sus decisiones (aprobación de cada comando de `gcloud`, reimportación de la demo y aceptación de la verificación con fallas abiertas) están en `docs/proceso/prompts.jsonl`.
+
+Datos del proceso (`docs/proceso/BITACORA.md`, generada por `scripts/bitacora.py` el 22-12-2026):
 
 | Sprint | Solicitudes | Comandos `/` | Ediciones de Claude | Archivos distintos |
 |---|---|---|---|---|
 | 1 — Frontend | 29 | 8 | 11 | 11 |
 | 2 — Backend, estándares e integración | 29 | 6 | 15 | 6 |
-| Mejora UI | 26 | 11 | 2 | 2 |
+| 3 — Documentación, despliegue en GCP y CI/CD | 33 | 5 | 4 | 4 |
+| Mejora UI | 32 | 12 | 13 | 5 |
 
-- Commits asistidos por Claude (trailer `Co-Authored-By`): 74. Commits del usuario: 4, todos fusiones de PR o el commit inicial; ninguna corrección de código registrada.
+- Commits asistidos por Claude (trailer `Co-Authored-By`): 108. Commits del usuario: 10, todos fusiones o el commit inicial; ninguna corrección de código registrada.
 - Qué se revisó a mano: las decisiones de datos §6.2 (D51–D55), el guion de demo (D27), la fusión de cada PR y la ejecución de cada comando de despliegue.
 - Pruebas que fallaban antes de implementar: se exigió en cada issue; dos casos sin fase roja quedaron declarados (issues #24, #29 y #41).
 - Verificación contra `ejemplos_aceptacion.json`: `backend/tests/aceptacion/test_ejemplos_json.py`.

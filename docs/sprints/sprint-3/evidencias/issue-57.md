@@ -15,3 +15,5 @@ D119.
 ## Pendiente
 - `docs/proceso/BITACORA.md` no incluye aún el Sprint 3 (se regenera en `/documentar`).
 - Los comandos de `demo`, `lint`, `test` del README no se re-ejecutaron en esta sesión (solo `test-perf` y los `curl`).
+
+Resumen para cierre: README reordenado según §17, con datos medidos (p95 de 32,5 ms) y curl a /api/fhir/* contra la URL pública. Queda pendiente la revisión del usuario.

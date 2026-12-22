@@ -7,3 +7,5 @@
 **Pruebas:** `test_despliegue.py` (verificación estática) 5 passed; ruff OK; `docker compose -f docker-compose.prod.yml --env-file .env.prod.example config -q` válido localmente. Build de imagen y humo real quedan para CI (S3-03).
 
 **Decisiones:** D113 (rol de aplicación vía initdb).
+
+Resumen para cierre: Contenedores de producción listos (Dockerfile multi-etapa, compose, Caddyfile e initdb con rol NOSUPERUSER). El CI corrigió la sintaxis del Caddyfile antes de que el compose arrancara.

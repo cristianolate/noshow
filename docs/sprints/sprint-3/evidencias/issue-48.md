@@ -5,3 +5,5 @@
 - Pruebas: no aplica (tarea administrativa).
 - Decisiones: ninguna nueva.
 - Commits: ver historial de la rama (Refs #48).
+
+Resumen para cierre: Se cerraron #40, #44 y #45 con enlace a su evidencia de Mejora UI y la rama del sprint quedó con #46 y #47. #48 figura cerrado en GitHub.

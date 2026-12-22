@@ -31,3 +31,5 @@ D120.
 - Capturas o GIF para el PR del sprint: este agente no tiene navegador en la sesión; adjuntar a mano (o grabar el tour guiado en la URL pública).
 - La BD de producción quedó mutada por la demo (CIT-0068/0069 canceladas, REC-000001). Para dejarla limpia: reimportar con `--reset` (`deploy/DESPLIEGUE.md` §6.3, requiere `gcloud`).
 - La prueba es manual (el issue pide recorrido con evidencia); no se ejecutó la suite local en esta sesión (solo se tocó documentación).
+
+Resumen para cierre: Guion de demo §14.7 recorrido en 14/14 pasos contra la URL pública, y matriz de trazabilidad en docs/TRAZABILIDAD.md. Faltan las capturas para el PR y reimportar la BD de producción.

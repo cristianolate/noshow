@@ -20,3 +20,5 @@ Ninguna nueva (D108 aplicada).
 
 ## Commits
 Ver `git log` (docs(readme) Refs #56).
+
+Resumen para cierre: Verificación normativa con fuentes oficiales: Ley 21.668 y Ley 21.855 confirmadas, CL Core publicada 1.9.3 (2.0.0 en ballot), y curl -I confirma 308 y cabeceras P8. Checklist P1 a P10 en el README.
