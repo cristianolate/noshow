@@ -10,3 +10,5 @@
 
 ## Decisiones
 - D115 (ver `docs/DECISIONES.md`).
+
+Resumen para cierre: setup-vm.sh y DESPLIEGUE.md listos y ejecutados en la VM noshow-vm, con usuario deploy sin sudo y respaldo diario a las 03:30 con 7 copias.

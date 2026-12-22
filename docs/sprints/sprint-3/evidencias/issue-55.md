@@ -26,3 +26,5 @@ centros 2/2 · agenda 153/153 · lista_espera 40/40 · historial_asistencia 396/
 
 ## Decisiones
 D118. Pendiente tras fusionar: en la VM pasar el clon a `main`.
+
+Resumen para cierre: Despliegue en GCP ejecutado con aprobación paso a paso: /api/salud responde ok y el CD corrió en verde tras la fusión de #59. Falta la captura de la SPA.

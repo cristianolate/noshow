@@ -18,3 +18,5 @@ Sin nuevas; aplica D111.
 
 ## Commits
 Ver `git log` (Refs #49).
+
+Resumen para cierre: Se aplicaron el tope de 366 días al rango del panel, el límite de 500 caracteres en observacion y importar con --reporte; la revisión extendió el tope a un solo extremo (D123). Pendiente de cierre en GitHub.

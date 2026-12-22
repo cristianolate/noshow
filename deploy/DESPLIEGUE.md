@@ -99,6 +99,8 @@ cat ~/.ssh/noshow_cd.pub     # se usa en el paso 4 como CD_PUBKEY
 
 La privada (`~/.ssh/noshow_cd`) va al secreto `VM_SSH_KEY` de GitHub (paso 9). Nunca se versiona.
 
+**Restricción y riesgo residual (D125).** `setup-vm.sh` registra la llave con la opción `restrict` de `authorized_keys` (sin pty, sin reenvío de agente, X11 ni puertos). No se usa `command=` porque el CD ejecuta varios comandos y `rsync`, y un script forzado los rompería. El riesgo residual es que `deploy` pertenece al grupo `docker`, lo que equivale a root en la VM: quien obtenga la llave del CD puede ejecutar contenedores privilegiados. Mitigaciones: llave dedicada, secreto solo en GitHub, rotación (ver «Rotación de la llave SSH del CD») y VM con datos ficticios (D108). En una VM ya creada, agrega `restrict ` al inicio de la línea de `~/.ssh/authorized_keys` de `deploy`.
+
 ## 4. Preparar la VM con `setup-vm.sh`
 
 El script es idempotente: instala Docker y el plugin compose, crea swap de 2 GB, el usuario `deploy` (sin sudo, grupo `docker`, con la llave del CD en `authorized_keys`), clona el repositorio en `/home/deploy/noshow` y deja un cron diario de `pg_dump` (conserva 7, permisos 600).
@@ -144,7 +146,7 @@ ls -l .env.prod
 '"
 ```
 
-Las contraseñas quedan solo en la VM. Si prefieres definirlas tú, copia `.env.prod.example` a `.env.prod` y edita los valores `CAMBIAR_*` con `nano`.
+Las contraseñas quedan solo en la VM. La app arma la URL de la BD por partes y codifica la contraseña (D124), así que puede llevar cualquier carácter; el respaldo lee solo `POSTGRES_USER` y `POSTGRES_DB` de `.env.prod`, sin ejecutarlo. Si prefieres definirlas tú, copia `.env.prod.example` a `.env.prod` y edita los valores `CAMBIAR_*` con `nano`.
 
 ## 6. Primer despliegue manual
 

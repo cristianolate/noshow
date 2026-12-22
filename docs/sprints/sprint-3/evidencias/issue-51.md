@@ -14,3 +14,5 @@
 **Ejecución verde:** https://github.com/cristianolate/noshow/actions/runs/51013510314 (backend, frontend y humo-compose en success).
 
 **Hallazgos corregidos por el CI:** `ruff format` pendiente en 2 archivos; BD de CI en UTC rompía 2 pruebas (se fija `PGTZ=America/Santiago`); el `Caddyfile` de S3-02 tenía sintaxis inválida en `handle /api/*` (una línea) y Caddy no arrancaba. El humo ahora corre `alembic upgrade head` antes del `curl`.
+
+Resumen para cierre: CI de GitHub Actions con jobs backend, frontend y humo-compose en verde (run 51013510314); `VERIFICACION.md` registra además las ejecuciones verdes de `b719b07` y `e6e03a9`.

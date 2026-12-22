@@ -16,4 +16,5 @@ COPY alembic ./alembic
 COPY app ./app
 USER noshow
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+# Detrás de Caddy (única entrada, red privada del compose): confiar en X-Forwarded-For para ip_origen (§22.7).
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "*"]

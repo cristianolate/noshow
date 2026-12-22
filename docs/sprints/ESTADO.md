@@ -4,13 +4,13 @@
 
 - Sprint: 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`)
 - Rama: sprint-3-docs-deploy (desde `main` con #46 y #47 fusionados)
-- Fase: implementación
-- Issue en curso: S3-07 #55 (VM desplegada y verificada; faltan secretos CD, fusión de prueba y URL en README)
-- Issues: 7/11 (#48–#58 = S3-00 a S3-10; `docs/sprints/sprint-3/issues.json`); S3-00 a S3-06 listos
+- Fase: Sprint 3 cerrado (PR #60 abierto, sin fusionar; issues #48–#58 cerrados)
+- Issue en curso: ninguno. S3-00 a S3-10 con evidencia (#48–#58); en GitHub solo #48 está cerrado. Falta cerrar #49–#58 en `/sprint-cerrar`
+- Issues: 11/11 con evidencia (`docs/sprints/sprint-3/issues.json`); S3-07 #55 con captura de la SPA pendiente
 - Plan: `docs/sprints/sprint-3/PLAN.md`
-- Decisiones nuevas: D108–D118 (sitio sin protección, CD por SSH, imagen en la VM, endurecimiento, Makefile delgado); siguiente D119
+- Decisiones nuevas: D108–D125 (sitio sin protección, CD por SSH, imagen en la VM, endurecimiento, Makefile delgado; correcciones de la revisión S3: D121–D125); siguiente D126
 - Recursos GCP: creados 2026-12-22 (D118). URL: https://34-122-210-49.sslip.io · VM `noshow-vm` · IP `noshow-ip` · presupuesto 1.000 CLP. El clon de la VM sigue la rama del sprint: tras fusionar, `git checkout main` en la VM. Revertir el comentario de `gcloud` en `.claude/hooks/guardia.py` al terminar
 - Puerto local: `export NOSHOW_API_PORT=8001` (D94; el 8000 lo ocupa otro programa)
 - Bloqueos / preguntas abiertas: ninguno
 - Pendientes heredados: B3 y B5 de Mejora UI (diferidos); medios/bajos de la revisión S2 no incluidos en D111 → README «Qué dejé fuera»
-- Próximo paso: usuario carga secretos de GitHub (DESPLIEGUE §9); luego cerrar S3-07 y `/sprint-implementar 3 S3-08`
+- Próximo paso: el usuario revisa y fusiona el PR #60; luego en la VM `git checkout main`, proteger main, revertir bloqueo gcloud de guardia.py; después `/clear` y `/sprint-planificar <siguiente>` en modo Plan con Opus

@@ -75,6 +75,15 @@ def test_workflow_cd():
     assert "curl -fsS" in t
 
 
+def test_workflow_cd_no_interpola_secretos_en_run():
+    """Revisión S3: los secretos van por `env:` del paso, nunca dentro del script `run`."""
+    import re
+
+    t = _txt(".github/workflows/deploy.yml")
+    for bloque in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", t):
+        assert "${{" not in bloque, bloque
+
+
 def test_makefile_delgado_delega_en_tareas():
     """S3-06 / D112: cada objetivo del Makefile existe en tareas.py y se delega allí."""
     import re
@@ -92,3 +101,39 @@ def test_ci_tiene_job_fhir_con_java17():
     t = _txt(".github/workflows/ci.yml")
     assert "fhir-validate:" in t and 'java-version: "17"' in t
     assert "upload-artifact" in t and "build/fhir" in t
+
+
+def test_humo_cd_funciona_con_ip_o_dominio():
+    """Revisión S3 (medio): con VM_HOST=IP el certificado sslip.io exige el dominio (D121)."""
+    t = _txt(".github/workflows/deploy.yml")
+    assert "sslip.io" in t and "--resolve" in t
+    assert "https://$VM_HOST/api/salud" not in t
+    assert "https://$DOMINIO_HUMO/api/salud" in t
+
+
+def test_dockerfile_confia_en_x_forwarded_for_de_caddy():
+    """Revisión S3 (medio): sin esto, ip_origen de la auditoría sería la IP interna de Caddy."""
+    t = _txt("backend/Dockerfile")
+    assert "--proxy-headers" in t and "--forwarded-allow-ips" in t
+
+
+def test_compose_no_interpola_la_contrasena_en_una_url():
+    """D124: la contraseña no entra cruda en una URL; la app la codifica."""
+    t = _txt("docker-compose.prod.yml")
+    assert "DATABASE_URL" not in t and "DB_PASSWORD: ${APP_DB_PASSWORD}" in t
+
+
+def test_respaldo_no_hace_source_de_env_prod():
+    t = _txt("deploy/setup-vm.sh")
+    assert ". ./.env.prod" not in t and "source .env.prod" not in t
+    assert "leer_var POSTGRES_USER" in t
+
+
+def test_limite_de_tasa_y_tope_de_cuerpo_d121():
+    assert "RATE_LIMIT_POR_MIN" in _txt("docker-compose.prod.yml")
+    assert "max_size" in _txt("deploy/Caddyfile")
+
+
+def test_llave_del_cd_restringida_d125():
+    assert "restrict" in _txt("deploy/setup-vm.sh")
+    assert "grupo `docker`" in _txt("deploy/DESPLIEGUE.md")

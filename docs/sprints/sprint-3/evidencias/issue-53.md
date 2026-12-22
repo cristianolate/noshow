@@ -11,3 +11,5 @@
 
 ## Decisiones
 - D116 (ver `docs/DECISIONES.md`).
+
+Resumen para cierre: CD por SSH al fusionar en main: el run 51028945149 (fusión de #59) terminó en success. La revisión corrigió el manejo de secretos y el humo con la IP (D116, D122).

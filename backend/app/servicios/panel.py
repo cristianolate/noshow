@@ -8,7 +8,10 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from app.errores import ErrorNegocio
 from app.servicios.cupos import expirar_vencidos
+
+MAX_DIAS_RANGO = 366  # D111: evita iterar rangos sin tope en serie_diaria
 
 FECHA_CITA = "(c.fecha_hora AT TIME ZONE 'America/Santiago')::date"
 FECHA_CUPO = "(k.fecha_hora AT TIME ZONE 'America/Santiago')::date"
@@ -119,8 +122,17 @@ def _rango(
     if desde is None or hasta is None:
         minimo, maximo = db.execute(_SQL_RANGO, p).one()
         hoy = ahora.date()
+        acotado = desde is not None or hasta is not None
         desde = desde or minimo or hoy
         hasta = hasta or maximo or hoy
+        # D111/D123: con un solo extremo el rango efectivo también está acotado.
+        if acotado and (hasta - desde).days + 1 > MAX_DIAS_RANGO:
+            raise ErrorNegocio(
+                "VALIDACION",
+                f"El rango del panel no puede superar {MAX_DIAS_RANGO} días.",
+                422,
+                {"errores": [{"campo": "query.desde", "mensaje": "Rango superior a 366 días."}]},
+            )
     return desde, hasta
 
 

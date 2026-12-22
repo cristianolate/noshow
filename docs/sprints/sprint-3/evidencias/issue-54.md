@@ -18,3 +18,5 @@ D117 (en `docs/DECISIONES.md`).
 
 ## Commits
 Ver `git log` (feat(fhir) Refs #54).
+
+Resumen para cierre: fhir-validate disponible en tareas.py y como job de CI con Java 17. El resultado local tiene 3 errores en extensiones propias, documentados como brecha frente a CL Core.

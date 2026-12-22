@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -17,10 +17,11 @@ from app.reloj import Reloj, get_reloj
 from app.seguridad import permiso
 from app.servicios import panel as srv_panel
 from app.servicios import recordatorios as srv_rec
+from app.servicios.panel import MAX_DIAS_RANGO
 
 router = APIRouter(prefix="/api", tags=["panel"])
 
-MAX_DIAS_RANGO = 366  # D111: evita iterar rangos sin tope en serie_diaria
+Filtro = Annotated[str | None, Query(max_length=64)]  # D111: filtros acotados
 
 
 def _validar_rango(desde: date | None, hasta: date | None) -> None:
@@ -45,8 +46,8 @@ def resumen(
     reloj: Annotated[Reloj, Depends(get_reloj)],
     desde: date | None = None,
     hasta: date | None = None,
-    centro_id: str | None = None,
-    especialidad_codigo: str | None = None,
+    centro_id: Filtro = None,
+    especialidad_codigo: Filtro = None,
 ) -> dict[str, Any]:
     _validar_rango(desde, hasta)
     return srv_panel.resumen(db, reloj.ahora(), desde, hasta, centro_id, especialidad_codigo)
@@ -58,8 +59,8 @@ def serie_diaria(
     reloj: Annotated[Reloj, Depends(get_reloj)],
     desde: date | None = None,
     hasta: date | None = None,
-    centro_id: str | None = None,
-    especialidad_codigo: str | None = None,
+    centro_id: Filtro = None,
+    especialidad_codigo: Filtro = None,
 ) -> list[dict[str, Any]]:
     _validar_rango(desde, hasta)
     return srv_panel.serie_diaria(db, reloj.ahora(), desde, hasta, centro_id, especialidad_codigo)
@@ -80,7 +81,7 @@ def listar_recordatorios(
     db: Annotated[Session, Depends(get_db)],
     reloj: Annotated[Reloj, Depends(get_reloj)],
     fecha: date | None = None,
-    centro_id: str | None = None,
+    centro_id: Filtro = None,
 ) -> list[dict[str, Any]]:
     return srv_rec.listar(db, reloj.ahora(), fecha, centro_id)
 
