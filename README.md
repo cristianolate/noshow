@@ -8,7 +8,7 @@ Herramienta web para la agenda ambulatoria: registra los estados de las citas, r
 
 > **Datos 100 % ficticios.** Fecha de referencia: 16-12-2026 (reloj simulado, zona America/Santiago). Ver la sección 10.
 
-Para trabajar en el proyecto con Claude Code, ver [`README-KIT.md`](README-KIT.md). Estado del trabajo: `docs/sprints/ESTADO.md`.
+Para trabajar en el proyecto con Claude Code, ver [`README-KIT.md`](README-KIT.md). Estado del trabajo: `docs/sprints/ESTADO.md` (Sprint 3 fusionado en `main` por el PR #60).
 
 ## 2. Cómo ejecutar
 
@@ -185,7 +185,7 @@ Recortes del Sprint 3 (`docs/sprints/sprint-3/`):
 - Medios y bajos de la revisión S2 no incluidos en D111 (por ejemplo, el reloj editable por ambos roles y el reloj en memoria con un solo worker) siguen diferidos; B3 y B5 de Mejora UI también.
 - Bajos de la revisión S3 diferidos (`docs/sprints/sprint-3/REVISION.md`): `/api/docs` y `/api/openapi.json` públicos, y Swagger bloqueado por la CSP; respaldos sin copia externa; `rsync` y huella de la llave GPG sin verificar en `setup-vm.sh`; `validator_cli.jar` sin checksum; Actions e imágenes sin fijar por SHA o versión; sin `HEALTHCHECK` en el backend; CD sin `environment` protegido ni espera al CI.
 - `fhir-validate` con el IG de CL Core (`FHIR_IG`) no se ejecutó en esta entrega.
-- Acciones manuales pendientes: proteger `main` con los checks `backend`, `frontend` y `humo-compose`, y capturas de la SPA y de la demo para el PR.
+- El PR #60 se fusionó en `main` el 22-12-2026 y los issues están cerrados. Acciones manuales pendientes (verificado con `gh` el 22-12-2026): `main` sigue sin protección de rama (checks `backend`, `frontend` y `humo-compose`), la VM debe pasar a `main` (`git checkout main`) y faltan capturas de la SPA y de la demo.
 
 ## 7 bis. Estándares de salud
 
