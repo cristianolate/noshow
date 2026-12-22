@@ -161,6 +161,7 @@ Recortes del Sprint 2 (`docs/sprints/sprint-2/INFORME.md`):
 - Mensajes específicos para `OFERTA_PENDIENTE_EXISTENTE` y `CUPO_NO_DISPONIBLE` (D90, opcionales).
 - Hallazgos medios y bajos de la revisión sin decisión del usuario (`docs/sprints/sprint-2/REVISION.md`), entre ellos el reloj editable por ambos roles y el reloj en memoria con un solo worker.
 - Riesgo aceptado: identidad solo por cabecera `X-Usuario-Id` (D93).
+- Sin autenticación real en producción (D108): `/api/usuarios`, `PUT /api/sistema/reloj` y `/api/fhir/*` son públicos. Mitigación mínima: límite de tasa por IP en la aplicación (600 solicitudes por minuto, D121) y tope de 1 MB al cuerpo en Caddy; no hay límite a nivel de red ni WAF.
 
 Recortes de Mejora UI (`docs/sprints/mejora-ui/INFORME.md`):
 

@@ -127,3 +127,8 @@ def test_respaldo_no_hace_source_de_env_prod():
     t = _txt("deploy/setup-vm.sh")
     assert ". ./.env.prod" not in t and "source .env.prod" not in t
     assert "leer_var POSTGRES_USER" in t
+
+
+def test_limite_de_tasa_y_tope_de_cuerpo_d121():
+    assert "RATE_LIMIT_POR_MIN" in _txt("docker-compose.prod.yml")
+    assert "max_size" in _txt("deploy/Caddyfile")

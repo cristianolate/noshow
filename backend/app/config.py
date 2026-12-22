@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     data_dir: str = "../data"
     cors_origins: str = "http://localhost:8100,http://localhost:4200"
     log_level: str = "INFO"
+    rate_limit_por_min: int = 0  # D121: 0 = sin límite (desarrollo y pruebas)
     # D124: en producción la URL se arma por partes para codificar la contraseña (@ : / # %).
     db_user: str | None = None
     db_password: str | None = None

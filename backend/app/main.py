@@ -19,6 +19,7 @@ from app.api import (
 from app.config import get_settings
 from app.db import SessionLocal, get_db
 from app.errores import registrar_manejadores
+from app.limite_tasa import LimiteTasa
 from app.middleware_auditoria import MiddlewareAuditoria
 from app.reloj import get_reloj, leer_offset
 
@@ -46,6 +47,7 @@ def crear_app() -> FastAPI:
         CORSMiddleware, allow_origins=s.cors_lista, allow_methods=["*"], allow_headers=["*"]
     )
     app.add_middleware(MiddlewareAuditoria)
+    app.add_middleware(LimiteTasa, maximo=s.rate_limit_por_min)  # D121 (capa más externa)
     registrar_manejadores(app)
     app.include_router(rutas_sistema.router)
     app.include_router(rutas_agenda.router)

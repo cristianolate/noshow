@@ -35,6 +35,7 @@ services:
       DB_NAME: ${POSTGRES_DB}
       CORS_ORIGINS: ${CORS_ORIGINS}
       DATA_DIR: /data
+      RATE_LIMIT_POR_MIN: 600  # D121: por IP; holgado para la demo y demo_d27.py
     volumes:
       - ./data:/data:ro
     mem_limit: 300m
