@@ -4,7 +4,7 @@
 
 - Sprint: 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`)
 - Rama: sprint-3-docs-deploy (desde `main` con #46 y #47 fusionados)
-- Fase: cierre (informe `docs/sprints/sprint-3/INFORME.md` y bitácora regenerados el 22-12-2026 con `/documentar 3`; pendiente el PR y `/sprint-cerrar 3`)
+- Fase: Sprint 3 cerrado (PR #60 abierto, sin fusionar; issues #48–#58 cerrados)
 - Issue en curso: ninguno. S3-00 a S3-10 con evidencia (#48–#58); en GitHub solo #48 está cerrado. Falta cerrar #49–#58 en `/sprint-cerrar`
 - Issues: 11/11 con evidencia (`docs/sprints/sprint-3/issues.json`); S3-07 #55 con captura de la SPA pendiente
 - Plan: `docs/sprints/sprint-3/PLAN.md`
@@ -13,4 +13,4 @@
 - Puerto local: `export NOSHOW_API_PORT=8001` (D94; el 8000 lo ocupa otro programa)
 - Bloqueos / preguntas abiertas: ninguno
 - Pendientes heredados: B3 y B5 de Mejora UI (diferidos); medios/bajos de la revisión S2 no incluidos en D111 → README «Qué dejé fuera»
-- Próximo paso: PR nuevo de `sprint-3-docs-deploy` a `main` (lo fusiona el usuario) y `/sprint-cerrar 3`; tras fusionar: `git checkout main` en la VM, revertir bloqueo gcloud de guardia.py, proteger main a mano y reimportar la demo con `--reset` (pendiente de verificar)
+- Próximo paso: el usuario revisa y fusiona el PR #60; luego en la VM `git checkout main`, proteger main, revertir bloqueo gcloud de guardia.py; después `/clear` y `/sprint-planificar <siguiente>` en modo Plan con Opus
