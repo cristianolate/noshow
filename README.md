@@ -42,6 +42,36 @@ El proxy de `npm start` envía `/api` a http://localhost:$NOSHOW_API_PORT (8000 
 
 Puerto en el equipo de desarrollo (Mejora UI): el 8000 lo ocupaba otro servicio (`WinError 10013`). El cambio local a 8001 en `scripts/tareas.py`, `frontend/proxy.conf.json` y `frontend/angular.json` **no está commiteado** en la rama, y la variable `NOSHOW_API_PORT` no existe en el código. Pendiente de decidir (D94 pendiente de verificar).
 
+## Estándares y normativa (verificación H13)
+
+Verificado el 22-12-2026 con fuentes oficiales o de la institución emisora. Esto es documentación del diseño, **no asesoría legal**.
+
+| Afirmación | Fuente | Estado |
+|---|---|---|
+| Ley 21.668 (interoperabilidad de fichas clínicas, modifica la Ley 20.584) publicada en el Diario Oficial el 28-05-2024 | [Diario Oficial, ed. 43.861](https://www.diariooficial.interior.gob.cl/publicaciones/2024/05/28/43861/01/2498407.pdf) · [BCN](https://www.bcn.cl/leychile/navegar?idLey=21668) · [MINSAL](https://www.minsal.cl/ley-de-interoperabilidad-de-fichas-clinicas-fue-publicada-en-el-diario-oficial/) | Verificada. El plazo de adopción (18 meses según un resumen de la ACHS) no se verificó en el texto oficial: no se afirma aquí |
+| Ley 21.855 publicada el 23-11-2026; la Ley 21.719 (datos personales) entra en vigencia el 15-10-2027 en lugar del 01-12-2026 | [Diario Oficial 23-11-2026](https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf) · [Garrigues](https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica) | Verificada (el proyecto original proponía el 01-12-2027; rige lo promulgado). Los comentaristas coinciden en que no cambian los principios ni las obligaciones |
+| La Ley 19.628 sigue vigente hasta esa fecha | Consecuencia de lo anterior | Verificada por inferencia; confirmar en BCN antes de citarla como definitiva |
+| CL Core (HL7 Chile): versión **publicada vigente 1.9.3** (trial-use, FHIR R4 4.0.1, 2025-06-02); la **2.0.0 sigue en ballot** (build continuo) | [hl7chile.cl/fhir/ig/clcore](https://hl7chile.cl/fhir/ig/clcore/) · [build.fhir.org](https://build.fhir.org/ig/HL7Chile/clcore_ig/ImplementationGuide-hl7.fhir.cl.clcore.html) | Verificada; la spec hablaba de 2.0.0 en ballot. La fachada FHIR **no** declara conformidad con CL Core (§22.6) |
+
+La app no es una ficha clínica (Ley 20.584) y no registra información clínica; por eso el Decreto 41/2012 queda fuera de alcance.
+
+## Privacidad y seguridad (checklist §22.8)
+
+Sitio público: https://34-122-210-49.sslip.io
+
+| # | Control | Evidencia |
+|---|---|---|
+| P1 | Minimización | Solo datos ficticios del enunciado; sin nombres, RUN ni datos clínicos. La observación muestra «No registrar información clínica» (`frontend/src`); contrato de datos en `backend/tests/contrato/test_contrato_frontend.py` |
+| P2 | Control de acceso por rol | Matriz aplicada en el backend: `backend/tests/integracion/test_api_transiciones.py` y `backend/tests/fhir/test_api_fhir.py` (403). **Excepción D108:** el sitio público no tiene protección delante: cualquiera puede cambiar el reloj o los datos de la demo. Reinicio: `deploy/DESPLIEGUE.md` (reimportar). Datos 100 % ficticios |
+| P3 | Trazabilidad | `evento_auditoria`, `historial_estado_cita` y `oferta` append-only por trigger (`backend/alembic/versions/0001_esquema_inicial.py`); `backend/tests/integracion/test_auditoria.py` |
+| P4 | Cifrado en tránsito | `curl -I http://34-122-210-49.sslip.io/` responde `308 Permanent Redirect` a `https://`; `curl -I https://…/` responde `200` con `Strict-Transport-Security: max-age=31536000` (`deploy/Caddyfile`) |
+| P5 | Cifrado en reposo | Disco persistente de GCP (cifrado por defecto); respaldos `pg_dump` con permisos `600` (`deploy/setup-vm.sh`) |
+| P6 | Sin datos personales en URLs ni logs | La auditoría guarda la ruta sin query string (`test_auditoria.py`); `paciente_id` son seudónimos ficticios |
+| P7 | Secretos | `.env.prod` fuera de git (`.gitignore`) y con `600`; solo `.env.prod.example` versionado (`backend/tests/test_despliegue.py`) |
+| P8 | Cabeceras de seguridad | Verificado con `curl -I https://34-122-210-49.sslip.io/`: `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Content-Security-Policy: default-src 'self'; …; frame-ancestors 'none'` |
+| P9 | BD no expuesta | `docker-compose.prod.yml`: `db` sin `ports` y con `mem_limit`; solo Caddy publica 80/443. Rol de aplicación `NOSUPERUSER` (`deploy/initdb/`) |
+| P10 | Limitación declarada | Sin autenticación real (fuera de alcance). Un uso con datos reales exigiría autenticación fuerte (OAuth2/OIDC o SMART on FHIR), consentimiento y evaluación de impacto |
+
 ## Decisiones
 
 Registro completo en `docs/DECISIONES.md`: K1–K5 (proceso del kit), D26–D50 (Sprint 1), D51–D93 (Sprint 2) y D95–D104 (Mejora UI). Las principales del frontend:

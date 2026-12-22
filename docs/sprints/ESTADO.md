@@ -5,8 +5,8 @@
 - Sprint: 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`)
 - Rama: sprint-3-docs-deploy (desde `main` con #46 y #47 fusionados)
 - Fase: implementación
-- Issue en curso: S3-07 #55 (VM desplegada y verificada; faltan secretos CD, fusión de prueba y URL en README)
-- Issues: 7/11 (#48–#58 = S3-00 a S3-10; `docs/sprints/sprint-3/issues.json`); S3-00 a S3-06 listos
+- Issue en curso: S3-07 #55 (S3-08 #56 hecho) (VM desplegada y verificada; faltan secretos CD, fusión de prueba y URL en README)
+- Issues: 8/11 (#48–#58 = S3-00 a S3-10; `docs/sprints/sprint-3/issues.json`); S3-00 a S3-06 y S3-08 listos
 - Plan: `docs/sprints/sprint-3/PLAN.md`
 - Decisiones nuevas: D108–D118 (sitio sin protección, CD por SSH, imagen en la VM, endurecimiento, Makefile delgado); siguiente D119
 - Recursos GCP: creados 2026-12-22 (D118). URL: https://34-122-210-49.sslip.io · VM `noshow-vm` · IP `noshow-ip` · presupuesto 1.000 CLP. El clon de la VM sigue la rama del sprint: tras fusionar, `git checkout main` en la VM. Revertir el comentario de `gcloud` en `.claude/hooks/guardia.py` al terminar
