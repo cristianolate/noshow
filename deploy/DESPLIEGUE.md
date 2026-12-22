@@ -1,6 +1,6 @@
 # Despliegue en GCP (capa más económica)
 
-Procedimiento de la spec §16.3 para el proyecto existente `noshow-ucchristus`. Quien ejecuta los comandos es el usuario; Claude no ejecuta `gcloud`. Todo se corre desde Git Bash (o Cloud Shell) en tu equipo, salvo lo marcado «En la VM».
+Procedimiento de la spec §16.3 para el proyecto existente `noshow-ucchristus`. Quien ejecuta los comandos es el usuario; en el despliegue real de S3-07 los ejecutó Claude con aprobación explícita paso a paso (D118). Todo se corre desde Git Bash (o Cloud Shell) en tu equipo, salvo lo marcado «En la VM».
 
 Resultado: `https://<ip-con-guiones>.sslip.io` con PostgreSQL 15, backend y Caddy (TLS automático) en una VM e2-micro. Datos 100 % ficticios.
 
@@ -31,10 +31,12 @@ Si algo cambió, detente y avisa antes de seguir.
 ```bash
 gcloud billing accounts list
 export CUENTA_FACTURACION=<ID_DE_LA_LISTA_ANTERIOR>
+# Si el proyecto activo de gcloud no es noshow-ucchristus, agrega --billing-project=$PROYECTO
+# y habilita antes: gcloud services enable billingbudgets.googleapis.com --project=$PROYECTO
 gcloud billing budgets create \
   --billing-account=$CUENTA_FACTURACION \
   --display-name="noshow-alerta-1usd" \
-  --budget-amount=1USD \
+  --budget-amount=1000CLP \   # la cuenta factura en CLP (≈ USD 1); con 1USD falla «invalid argument»
   --filter-projects=projects/$PROYECTO \
   --threshold-rule=percent=0.5 \
   --threshold-rule=percent=1.0
@@ -103,7 +105,7 @@ El script es idempotente: instala Docker y el plugin compose, crea swap de 2 GB,
 
 ```bash
 export CD_PUBKEY="$(cat ~/.ssh/noshow_cd.pub)"
-gcloud compute ssh noshow-vm --zone=$ZONA --project=$PROYECTO --command="sudo apt-get update -y && sudo apt-get install -y git && sudo rm -rf /tmp/noshow-setup && git clone --depth 1 https://github.com/cristianolate/noshow.git /tmp/noshow-setup"
+gcloud compute ssh noshow-vm --zone=$ZONA --project=$PROYECTO --command="sudo apt-get update -y && sudo apt-get install -y git && sudo rm -rf /tmp/noshow-setup && git clone --depth 1 --branch main https://github.com/cristianolate/noshow.git /tmp/noshow-setup"
 gcloud compute ssh noshow-vm --zone=$ZONA --project=$PROYECTO --command="sudo CD_PUBKEY='$CD_PUBKEY' bash /tmp/noshow-setup/deploy/setup-vm.sh"
 ```
 
@@ -114,6 +116,8 @@ gcloud compute ssh noshow-vm --zone=$ZONA --project=$PROYECTO --command="sudo -u
 ```
 
 Debe verse Docker sin errores, `/swapfile` de 2G, la línea de cron y `deploy` sin el grupo `sudo`.
+
+> Mientras el sprint no esté fusionado, `deploy/` y `docker-compose.prod.yml` solo existen en `sprint-3-docs-deploy`: usa `--branch sprint-3-docs-deploy` en el clon de `/tmp` y, tras `setup-vm.sh`, `sudo -u deploy git -C /home/deploy/noshow checkout -B sprint-3-docs-deploy origin/sprint-3-docs-deploy`. Después de fusionar, vuelve a `main` (`git checkout main && git pull --ff-only`) para que el CD funcione (D118).
 
 > Si el repositorio es privado, el clon HTTPS fallará: usa un token de solo lectura en `REPO_URL` o haz público el repositorio.
 
@@ -156,6 +160,8 @@ cd ..
 gcloud compute scp --recurse frontend/www/* deploy@noshow-vm:/home/deploy/noshow/frontend/www/ \
   --zone=$ZONA --project=$PROYECTO
 ```
+
+En Windows/Git Bash `pscp` no copia directorios y convierte rutas `/tmp/...`. Camino probado: `tar -czf www.tgz -C frontend/www .`, `gcloud compute scp www.tgz noshow-vm:www.tgz`, y en la VM `sudo tar -xzf ~/www.tgz -C /home/deploy/noshow/frontend/www && sudo chown -R deploy:deploy /home/deploy/noshow/frontend/www`.
 
 Si `gcloud compute scp` no puede entrar como `deploy`, copia con tu usuario de gcloud a `/tmp/www` y mueve con `sudo cp -r /tmp/www/* /home/deploy/noshow/frontend/www/ && sudo chown -R deploy:deploy /home/deploy/noshow/frontend/www`.
 
