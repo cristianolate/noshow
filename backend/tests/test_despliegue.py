@@ -132,3 +132,8 @@ def test_respaldo_no_hace_source_de_env_prod():
 def test_limite_de_tasa_y_tope_de_cuerpo_d121():
     assert "RATE_LIMIT_POR_MIN" in _txt("docker-compose.prod.yml")
     assert "max_size" in _txt("deploy/Caddyfile")
+
+
+def test_llave_del_cd_restringida_d125():
+    assert "restrict" in _txt("deploy/setup-vm.sh")
+    assert "grupo `docker`" in _txt("deploy/DESPLIEGUE.md")

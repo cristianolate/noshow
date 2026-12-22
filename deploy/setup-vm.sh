@@ -56,7 +56,11 @@ install -d -m 700 -o "${DEPLOY_USER}" -g "${DEPLOY_USER}" "/home/${DEPLOY_USER}/
 AK="/home/${DEPLOY_USER}/.ssh/authorized_keys"
 touch "${AK}"
 if [ -n "${CD_PUBKEY}" ]; then
-  grep -qxF "${CD_PUBKEY}" "${AK}" || echo "${CD_PUBKEY}" >> "${AK}"
+  # D125: `restrict` desactiva pty, reenvíos (agente, X11, puertos) y ~/.ssh/rc; el CD solo usa
+  # comandos y rsync, así que no necesita `command=` (rompería rsync). Riesgo residual: docker ≈ root.
+  LINEA_CD="restrict ${CD_PUBKEY#restrict }"
+  grep -qxF "${LINEA_CD}" "${AK}" || { grep -vxF "${CD_PUBKEY}" "${AK}" > "${AK}.nuevo" || true; \
+    cat "${AK}.nuevo" > "${AK}"; rm -f "${AK}.nuevo"; echo "${LINEA_CD}" >> "${AK}"; }
 else
   echo "    (sin CD_PUBKEY: agrega la llave pública del CD a ${AK} después)"
 fi
