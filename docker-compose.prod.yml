@@ -28,7 +28,11 @@ services:
         condition: service_healthy
     environment:
       CLOCK_MODE: simulado
-      DATABASE_URL: postgresql+psycopg://${APP_DB_USER}:${APP_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      # D124: la app arma la URL y codifica la contraseña (config.py)
+      DB_USER: ${APP_DB_USER}
+      DB_PASSWORD: ${APP_DB_PASSWORD}
+      DB_HOST: db
+      DB_NAME: ${POSTGRES_DB}
       CORS_ORIGINS: ${CORS_ORIGINS}
       DATA_DIR: /data
     volumes:

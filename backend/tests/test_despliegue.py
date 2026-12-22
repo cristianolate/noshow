@@ -115,3 +115,15 @@ def test_dockerfile_confia_en_x_forwarded_for_de_caddy():
     """Revisión S3 (medio): sin esto, ip_origen de la auditoría sería la IP interna de Caddy."""
     t = _txt("backend/Dockerfile")
     assert "--proxy-headers" in t and "--forwarded-allow-ips" in t
+
+
+def test_compose_no_interpola_la_contrasena_en_una_url():
+    """D124: la contraseña no entra cruda en una URL; la app la codifica."""
+    t = _txt("docker-compose.prod.yml")
+    assert "DATABASE_URL" not in t and "DB_PASSWORD: ${APP_DB_PASSWORD}" in t
+
+
+def test_respaldo_no_hace_source_de_env_prod():
+    t = _txt("deploy/setup-vm.sh")
+    assert ". ./.env.prod" not in t and "source .env.prod" not in t
+    assert "leer_var POSTGRES_USER" in t

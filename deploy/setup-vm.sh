@@ -79,7 +79,10 @@ cat > /usr/local/bin/noshow-respaldo.sh <<SCRIPT
 set -euo pipefail
 umask 077
 cd "${APP_DIR}"
-set -a; . ./.env.prod; set +a
+# D124: no se hace `source` de .env.prod (valores con $, espacios o comillas); se leen solo 2 variables.
+leer_var() { sed -n "s/^\$1=//p" .env.prod | head -n 1; }
+POSTGRES_USER="\$(leer_var POSTGRES_USER)"
+POSTGRES_DB="\$(leer_var POSTGRES_DB)"
 archivo="${BACKUP_DIR}/noshow-\$(date +%F).sql.gz"
 docker compose -f docker-compose.prod.yml --env-file .env.prod exec -T db \\
   pg_dump -U "\${POSTGRES_USER}" "\${POSTGRES_DB}" | gzip > "\${archivo}.tmp"

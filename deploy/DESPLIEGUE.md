@@ -144,7 +144,7 @@ ls -l .env.prod
 '"
 ```
 
-Las contraseñas quedan solo en la VM. Si prefieres definirlas tú, copia `.env.prod.example` a `.env.prod` y edita los valores `CAMBIAR_*` con `nano`.
+Las contraseñas quedan solo en la VM. La app arma la URL de la BD por partes y codifica la contraseña (D124), así que puede llevar cualquier carácter; el respaldo lee solo `POSTGRES_USER` y `POSTGRES_DB` de `.env.prod`, sin ejecutarlo. Si prefieres definirlas tú, copia `.env.prod.example` a `.env.prod` y edita los valores `CAMBIAR_*` con `nano`.
 
 ## 6. Primer despliegue manual
 
