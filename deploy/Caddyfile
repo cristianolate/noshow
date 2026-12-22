@@ -8,7 +8,9 @@
     Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
     -Server
   }
-  handle /api/* { reverse_proxy backend:8000 }
+  handle /api/* {
+    reverse_proxy backend:8000
+  }
   handle {
     root * /srv
     try_files {path} /index.html

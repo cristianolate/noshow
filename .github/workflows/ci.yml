@@ -107,6 +107,13 @@ jobs:
         run: |
           mkdir -p frontend/www
           docker compose -f docker-compose.prod.yml up -d --build
+      - name: Migrar la BD
+        run: |
+          for i in $(seq 1 10); do
+            docker compose -f docker-compose.prod.yml exec -T backend alembic upgrade head && exit 0
+            sleep 3
+          done
+          exit 1
       - name: /api/salud responde 200
         run: |
           for i in $(seq 1 30); do
