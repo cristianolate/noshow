@@ -35,3 +35,32 @@ const OPCIONES: OpcionMenu[] = [
 export function opcionesMenu(rol: RolUsuario): OpcionMenu[] {
   return OPCIONES.filter((o) => o.roles.includes(rol));
 }
+
+export const CLAVE_MENU = 'noshow.menu';
+/** Desde este ancho el menú parte expandido; entre 768 y 991 px parte solo con íconos (§23). */
+export const ANCHO_MENU_EXPANDIDO = 992;
+
+/** Lee la preferencia del menú; `null` si no hay o `localStorage` falla. */
+export function leerPreferenciaMenu(): 'colapsado' | 'expandido' | null {
+  try {
+    const v = localStorage.getItem(CLAVE_MENU);
+    return v === 'colapsado' || v === 'expandido' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarPreferenciaMenu(estado: 'colapsado' | 'expandido'): void {
+  try {
+    localStorage.setItem(CLAVE_MENU, estado);
+  } catch {
+    /* sin almacenamiento: el menú sigue funcionando, solo no se recuerda */
+  }
+}
+
+/** Estado inicial: la preferencia guardada o, si no hay, según el ancho de la ventana. */
+export function menuColapsadoInicial(ancho: number = globalThis.innerWidth ?? ANCHO_MENU_EXPANDIDO): boolean {
+  const pref = leerPreferenciaMenu();
+  if (pref) return pref === 'colapsado';
+  return ancho < ANCHO_MENU_EXPANDIDO;
+}

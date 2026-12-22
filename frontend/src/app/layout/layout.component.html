@@ -27,6 +27,22 @@
         }
       </ion-list>
     </ion-content>
+    <ion-footer>
+      <ion-toolbar>
+        <ion-button
+          class="alternar-menu"
+          fill="clear"
+          data-testid="alternar-menu-lateral"
+          [appTooltip]="colapsado() ? 'Expandir menú' : 'Colapsar menú'"
+          posicion="derecha"
+          [attr.aria-label]="colapsado() ? 'Expandir menú' : 'Colapsar menú'"
+          [attr.aria-expanded]="!colapsado()"
+          (click)="alternarMenu()"
+        >
+          <ion-icon slot="icon-only" src="assets/icon/panel-lateral.svg"></ion-icon>
+        </ion-button>
+      </ion-toolbar>
+    </ion-footer>
   </ion-menu>
 
   <div id="principal" class="principal">
@@ -34,23 +50,13 @@
       <ion-toolbar>
         <ion-buttons slot="start">
           <ion-menu-button data-testid="abrir-menu" aria-label="Abrir menú"></ion-menu-button>
-          <ion-button
-            class="alternar-menu"
-            fill="clear"
-            data-testid="alternar-menu-lateral"
-            [appTooltip]="colapsado() ? 'Expandir menú' : 'Contraer menú'"
-            [attr.aria-label]="colapsado() ? 'Expandir menú' : 'Contraer menú'"
-            [attr.aria-expanded]="!colapsado()"
-            (click)="alternarMenu()"
-          >
-            <ion-icon slot="icon-only" src="assets/icon/panel-lateral.svg"></ion-icon>
-          </ion-button>
         </ion-buttons>
         <ion-title>{{ titulo() }}</ion-title>
         <ion-buttons slot="end">
-          <app-reloj-sistema></app-reloj-sistema>
-          @if (usuario()) {
+          <span class="solo-escritorio"><app-reloj-sistema></app-reloj-sistema></span>
+          @if (usuario(); as u) {
             <ion-button
+              class="solo-escritorio"
               data-testid="ver-tour"
               fill="outline"
               size="small"
@@ -60,9 +66,29 @@
             >
               <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
             </ion-button>
-          }
-          @if (usuario(); as u) {
-            <span class="usuario" data-testid="usuario">{{ u.nombre }} · {{ rolTexto() }}</span>
+            <span class="usuario solo-escritorio" data-testid="usuario">{{ u.nombre }} · {{ rolTexto() }}</span>
+            <ion-button
+              class="solo-movil"
+              id="avatar-usuario"
+              data-testid="avatar-usuario"
+              fill="clear"
+              [attr.aria-label]="'Usuario: ' + u.nombre"
+            >
+              <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+            </ion-button>
+            <ion-popover trigger="avatar-usuario" triggerAction="click" data-testid="popover-usuario">
+              <ng-template>
+                <div class="popover-usuario">
+                  <strong>{{ u.nombre }}</strong>
+                  <span>{{ rolTexto() }}</span>
+                  <app-reloj-sistema></app-reloj-sistema>
+                  <ion-button fill="outline" size="small" data-testid="ver-tour-movil" (click)="verTour()">
+                    <ion-icon slot="start" name="help-circle-outline"></ion-icon>
+                    Ver tour
+                  </ion-button>
+                </div>
+              </ng-template>
+            </ion-popover>
           }
         </ion-buttons>
       </ion-toolbar>

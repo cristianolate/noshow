@@ -5,11 +5,11 @@
 - Sprint: Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3
 - Rama: mejora-ui (desde `main` con el PR #36 fusionado)
 - Fase: implementación
-- Issue en curso: ninguno (terminados: #38 UI-1, #39 UI-2, #41 UI-4, #42 UI-5, #43 UI-6; siguiente UI-7)
-- Issues: 5/8 (#38–#45; `docs/sprints/mejora-ui/issues.json`)
+- Issue en curso: ninguno (terminados: #38 UI-1, #39 UI-2, #41 UI-4, #42 UI-5, #43 UI-6, #40 UI-3; siguiente UI-7)
+- Issues: 6/8 (#38–#45; `docs/sprints/mejora-ui/issues.json`)
 - Plan: `docs/sprints/mejora-ui/PLAN.md`
-- Decisiones nuevas: D98 usada (UI-6); siguiente D99 (D94 = puerto configurable, PR #37 abierto)
+- Decisiones nuevas: D99 usada (UI-3); siguiente D100 (D94 = puerto configurable, PR #37 abierto)
 - E2E: Playwright con API mockeada (`page.route` + fixtures), proyectos de 390, 820 y 1440 px
 - Bloqueos / preguntas abiertas: ninguno
 - Pendientes heredados: 7 medios y 6 bajos de `docs/sprints/sprint-2/REVISION.md` sin decidir; recorrido en navegador real
-- Próximo paso: implementar UI-7 (y UI-3 si sigue abierto). Al terminar el sprint: `/revisar`, `/verificar`, `/documentar`, PR a `main`. Puerto: `export NOSHOW_API_PORT=8001` (8000 ocupado por Manager.exe)
+- Próximo paso: implementar UI-7. Al terminar el sprint: `/revisar`, `/verificar`, `/documentar`, PR a `main`. Puerto: `export NOSHOW_API_PORT=8001` (8000 ocupado por Manager.exe)

@@ -14,6 +14,7 @@ import {
   IonMenu,
   IonMenuButton,
   IonMenuToggle,
+  IonPopover,
   IonRouterOutlet,
   IonSplitPane,
   IonTitle,
@@ -27,6 +28,7 @@ import {
   helpCircleOutline,
   menuOutline,
   notificationsOutline,
+  personCircleOutline,
   shieldCheckmarkOutline,
   statsChartOutline,
   swapHorizontalOutline,
@@ -38,7 +40,7 @@ import { RelojService } from '../core/reloj.service';
 import { UsuarioService } from '../core/usuario.service';
 import { TourService } from '../tour/tour.service';
 
-import { PIE_FIJO, opcionesMenu, type OpcionMenu } from './menu';
+import { PIE_FIJO, guardarPreferenciaMenu, menuColapsadoInicial, opcionesMenu, type OpcionMenu } from './menu';
 import { RelojSistemaComponent } from './reloj-sistema.component';
 
 /** Marco de la app: split-pane con menú por rol, barra superior y pie fijo (§11.3). */
@@ -61,6 +63,7 @@ import { RelojSistemaComponent } from './reloj-sistema.component';
     IonMenu,
     IonMenuButton,
     IonMenuToggle,
+    IonPopover,
     IonRouterOutlet,
     IonSplitPane,
     IonTitle,
@@ -76,12 +79,12 @@ export class LayoutComponent implements OnInit {
   private readonly tour = inject(TourService);
   readonly pie = PIE_FIJO;
   /** Menú lateral contraído (se recuerda entre visitas). */
-  readonly colapsado = signal(localStorage.getItem('noshow.menu.colapsado') === '1');
+  readonly colapsado = signal(menuColapsadoInicial());
 
   alternarMenu(): void {
     const v = !this.colapsado();
     this.colapsado.set(v);
-    localStorage.setItem('noshow.menu.colapsado', v ? '1' : '0');
+    guardarPreferenciaMenu(v ? 'colapsado' : 'expandido');
   }
 
   constructor() {
@@ -92,6 +95,7 @@ export class LayoutComponent implements OnInit {
       helpCircleOutline,
       menuOutline,
       notificationsOutline,
+      personCircleOutline,
       shieldCheckmarkOutline,
       statsChartOutline,
       swapHorizontalOutline,
