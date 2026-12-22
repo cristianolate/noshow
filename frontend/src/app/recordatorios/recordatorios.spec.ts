@@ -34,6 +34,23 @@ describe('RecordatoriosPage', () => {
     expect(LEYENDA_ORDEN.endsWith('No se envían mensajes reales.')).toBe(true);
   });
 
+  it('cada fila muestra hora, paciente, especialidad, motivo y último intento; «Confirmó» es la primaria', () => {
+    const listarRecordatorios = vi.fn().mockReturnValue(of([item('CIT-0054', 1, true)]));
+    TestBed.configureTestingModule({ providers: [{ provide: ApiService, useValue: { listarRecordatorios } }] });
+    const f = TestBed.createComponent(RecordatoriosPage);
+    f.detectChanges();
+    const fila = (f.nativeElement as HTMLElement).querySelector('[data-testid="recordatorio-fila"]') as HTMLElement;
+    expect(fila.textContent).toContain('PAC-CIT-0054');
+    expect(fila.textContent).toContain('Medicina interna');
+    expect(fila.querySelector('[data-testid="hora"]')?.textContent?.trim()).toMatch(/\d{2}:\d{2}/);
+    expect(fila.querySelector('[data-testid="motivo"]')?.textContent).toContain('Riesgo de inasistencia');
+    expect(fila.querySelector('[data-testid="ultimo-intento"]')?.textContent).toContain('Sin intentos');
+    expect(fila.querySelector('[data-testid="btn-confirmo"]')?.getAttribute('fill')).not.toBe('outline');
+    expect(fila.querySelector('[data-testid="btn-confirmo"]')?.textContent).toContain('Confirmó');
+    expect(fila.querySelector('[data-testid="btn-no-contesto"]')?.getAttribute('fill')).toBe('outline');
+    expect(fila.querySelector('[data-testid="btn-mensaje"]')?.getAttribute('fill')).toBe('outline');
+  });
+
   it('«Confirmó» registra y saca la cita de la lista', () => {
     const listarRecordatorios = vi.fn().mockReturnValue(of([item('CIT-0054', 1, true), item('CIT-0001', 2, false)]));
     const registrarRecordatorio = vi

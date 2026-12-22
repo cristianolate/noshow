@@ -51,7 +51,9 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
           <span class="prio" data-testid="prioridad">{{ it.prioridad_recordatorio }}</span>
           <app-riesgo-badge [riesgo]="it.riesgo_inasistencia" />
           <div class="datos">
-            <strong>{{ hora(it.fecha_hora) }} · {{ it.paciente.paciente_id }}</strong>
+            <strong
+              ><span data-testid="hora">{{ hora(it.fecha_hora) }}</span> · {{ it.paciente.paciente_id }}</strong
+            >
             <span>{{ it.especialidad.glosa }}</span>
             <ion-note data-testid="motivo">{{ it.motivo }}</ion-note>
             <ion-note data-testid="ultimo-intento">Último intento: {{ textoUltimo(it.ultimo_recordatorio) }}</ion-note>
@@ -59,12 +61,13 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
           <div class="acciones">
             <ion-button
               data-testid="btn-confirmo"
+              class="primaria"
               size="small"
-              appTooltip="Confirmó"
+              fill="solid"
               aria-label="Confirmó"
               (click)="registrar(it, 'confirma')"
-              ><ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon
-            ></ion-button>
+              ><ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>Confirmó</ion-button
+            >
             <ion-button
               data-testid="btn-no-contesto"
               size="small"
@@ -94,7 +97,7 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
       gap: 12px;
       align-items: center;
       flex-wrap: wrap;
-      padding: 8px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--ion-color-light-shade, #ddd);
     }
     .prio {
@@ -110,6 +113,15 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
     .acciones {
       display: flex;
       gap: 6px;
+      align-items: center;
+    }
+    @media (max-width: 767px) {
+      .acciones {
+        width: 100%;
+      }
+      .primaria {
+        flex: 1;
+      }
     }
   `,
 })
