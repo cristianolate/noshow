@@ -65,7 +65,7 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
       </div>
 
       @if (resumen(); as r) {
-        <div class="kpis">
+        <div class="kpi-grid kpis">
           <app-kpi-card
             titulo="Cupos liberados"
             icono="alert-circle-outline"
@@ -235,8 +235,6 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
       max-width: 320px;
     }
     .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
       margin-bottom: 16px;
     }
@@ -245,16 +243,18 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
       gap: 16px;
       margin-bottom: 16px;
     }
-    .graficos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .graficos,
     .tablas {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
     }
-    @media (max-width: 900px) {
-      .graficos,
+    @media (min-width: 1200px) {
+      .graficos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 900px) {
       .tablas {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
     .panel-card {

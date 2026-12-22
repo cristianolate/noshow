@@ -109,6 +109,56 @@ describe('AuditoriaPage, fila de evento (UI-1)', () => {
   });
 });
 
+describe('AuditoriaPage, rediseño (UI-7)', () => {
+  function montar() {
+    const pagina: PaginaAuditoria = {
+      total: 1,
+      pagina: 1,
+      tamano: 50,
+      items: [
+        {
+          id: 1,
+          registrado_en: '2026-12-21T23:02:00Z',
+          momento_sistema: '2026-12-16T12:00:00-03:00',
+          usuario: { usuario_id: 3, nombre: 'María Jefa' },
+          accion: 'R',
+          interaccion: 'agenda',
+          metodo_http: 'GET',
+          ruta: '/api/agenda',
+          http_status: 200,
+          resultado: 0,
+          entidades: [],
+          entidades_truncadas: false,
+        },
+      ],
+    };
+    const listarAuditoria = vi.fn().mockReturnValue(of(pagina));
+    TestBed.configureTestingModule({ providers: [{ provide: ApiService, useValue: { listarAuditoria } }] });
+    const f = TestBed.createComponent(AuditoriaPage);
+    f.detectChanges();
+    return { f, listarAuditoria };
+  }
+
+  it('usa barra-filtros y tabla-datos con etiquetas por celda', () => {
+    const { f } = montar();
+    const el = f.nativeElement as HTMLElement;
+    expect(el.querySelector('app-barra-filtros')).not.toBeNull();
+    const tabla = el.querySelector('[data-testid="tabla-auditoria"]');
+    expect(tabla?.classList.contains('tabla-datos')).toBe(true);
+    const etiquetas = Array.from(tabla?.querySelectorAll('tbody tr td') ?? []).map((td) =>
+      td.getAttribute('data-label'),
+    );
+    expect(etiquetas).toEqual(['Registrado', 'Usuario', 'Acción', 'Interacción', 'Ruta', 'Estado', 'Entidades']);
+  });
+
+  it('«Limpiar» quita los filtros y vuelve a consultar', () => {
+    const { f, listarAuditoria } = montar();
+    f.componentInstance.fijar('accion', 'R');
+    f.componentInstance.limpiarFiltros();
+    expect(listarAuditoria).toHaveBeenLastCalledWith({ pagina: 1, tamano: 50 });
+  });
+});
+
 describe('ruta /auditoria', () => {
   it('solo jefa (guard de rol)', () => {
     const hijos = routes.find((r) => r.path === '')?.children ?? [];

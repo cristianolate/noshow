@@ -42,6 +42,27 @@ describe('SeleccionarUsuarioPage', () => {
   });
 });
 
+describe('SeleccionarUsuarioPage, tarjetas (UI-7)', () => {
+  it('muestra una tarjeta por usuario con ícono, nombre y rol', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: ApiService, useValue: { listarUsuarios: () => of([secretaria, jefa]) } },
+      ],
+    });
+    const f = TestBed.createComponent(SeleccionarUsuarioPage);
+    f.detectChanges();
+    const el = f.nativeElement as HTMLElement;
+    const tarjetas = el.querySelectorAll('[data-testid="usuario-opcion"]');
+    expect(tarjetas.length).toBe(2);
+    expect(tarjetas[0].querySelector('ion-icon')).not.toBeNull();
+    expect(tarjetas[0].textContent).toContain('Sec Demo');
+    expect(tarjetas[0].textContent).toContain('Secretaria');
+    expect(tarjetas[1].textContent).toContain('Jefa');
+    expect(el.querySelector('.lista-usuarios')).not.toBeNull();
+  });
+});
+
 describe('redirigirComodin', () => {
   beforeEach(() => {
     localStorage.removeItem(CLAVE_USUARIO);

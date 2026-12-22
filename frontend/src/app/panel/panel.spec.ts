@@ -6,7 +6,14 @@ import { routes } from '../app.routes';
 import { ApiService } from '../core/api.service';
 import type { PanelResumen, SerieDiariaItem } from '../core/modelos';
 
-import { construirConsultaPanel, datosCausas, datosSerieDiaria, horasDesdeMinutos, porcentaje } from './formato';
+import {
+  PALETA,
+  construirConsultaPanel,
+  datosCausas,
+  datosSerieDiaria,
+  horasDesdeMinutos,
+  porcentaje,
+} from './formato';
 import { PanelPage } from './panel.page';
 
 function resumen(tasaRec: number | null, tasaPer: number | null, recuperados = 1): PanelResumen {
@@ -106,6 +113,12 @@ describe('formato del panel', () => {
     expect(d.datasets[1].data).toEqual([2, 0]);
     expect(datosCausas(resumen(0, 0).causas_perdida).datasets[0].data).toEqual([14]);
   });
+
+  it('los gráficos usan la paleta del tema y no colores propios de Ionic', () => {
+    const d = datosSerieDiaria(SERIE);
+    expect(d.datasets.map((x) => x.backgroundColor)).toEqual([PALETA.secundario, PALETA.terciario, PALETA.alerta]);
+    expect(datosCausas(resumen(0, 0).causas_perdida).datasets[0].backgroundColor).toBe(PALETA.primario);
+  });
 });
 
 describe('PanelPage', () => {
@@ -114,6 +127,8 @@ describe('PanelPage', () => {
     const el = f.nativeElement as HTMLElement;
     const valores = Array.from(el.querySelectorAll('[data-testid="kpi-valor"]')).map((x) => x.textContent?.trim());
     expect(valores).toEqual(['7', '1', '57,1 %', '21', '14 %', '3']);
+    expect(el.querySelector('.kpi-grid')?.querySelectorAll('[data-testid="kpi-card"]').length).toBe(6);
+    expect(el.querySelector('.graficos')).not.toBeNull();
     expect(el.textContent).toContain('línea base ~20 %');
     expect(el.querySelectorAll('[data-testid="fila-especialidad"]').length).toBe(1);
     expect(el.querySelector('[data-testid="grafico-dias"]')).not.toBeNull();
