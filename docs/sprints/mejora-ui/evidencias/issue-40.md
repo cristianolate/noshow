@@ -11,3 +11,5 @@
 
 ## Decisiones
 - D99 (ver `docs/DECISIONES.md`).
+
+Resumen para cierre: Menú lateral colapsable con preferencia guardada en `noshow.menu`, barra superior responsive y ancho máximo de 1.280 px; las pruebas del layout pasaron (139/139 frontend en ese momento).

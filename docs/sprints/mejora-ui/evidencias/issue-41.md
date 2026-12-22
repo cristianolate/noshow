@@ -14,3 +14,5 @@
 
 ## Decisiones
 - D97 (en `docs/DECISIONES.md`).
+
+Resumen para cierre: Componentes compartidos `barra-filtros`, `chips-estado`, `estado-vista` y `tabla-datos` con `kpi-grid`, usados por Agenda; pruebas ampliadas y en verde.

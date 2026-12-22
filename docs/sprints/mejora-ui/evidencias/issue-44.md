@@ -12,3 +12,5 @@
 
 ## Decisiones
 - D100 (ver `docs/DECISIONES.md`).
+
+Resumen para cierre: Panel, Auditoría y Selección de usuario con grilla de indicadores, paleta del tema, filtros en barra y tarjetas. Frontend 143/143 en ese momento.

@@ -19,3 +19,5 @@
 
 ## Pendiente
 - Recorrido manual en navegador real (heredado).
+
+Resumen para cierre: E2E con Playwright y API mockeada en 390, 820 y 1440 px (39/39), tour en ambos roles con el menú expandido y colapsado, y §11 actualizada; el desborde de Auditoría a 820 px quedó corregido.

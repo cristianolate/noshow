@@ -11,3 +11,5 @@
 
 ## Decisiones
 - D98 (ver `docs/DECISIONES.md`).
+
+Resumen para cierre: Recordatorios con «Confirmó» como única acción primaria, e Historial con barra de filtros y «Exportar CSV» junto al total. Frontend 133/133 en ese momento.

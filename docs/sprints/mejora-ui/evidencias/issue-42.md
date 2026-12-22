@@ -11,3 +11,5 @@
 
 ## Decisiones
 - D96 (ver `docs/DECISIONES.md`).
+
+Resumen para cierre: Agenda y Cupo con 3 indicadores, conteos en chips y tarjetas móviles; la acción primaria de Cupo es «Ofrecer a …». Frontend 126/126 en ese momento.

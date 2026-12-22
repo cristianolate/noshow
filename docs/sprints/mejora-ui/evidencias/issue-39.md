@@ -27,3 +27,5 @@
 
 ## Pendiente
 - La regla `.usuario` de `layout.component.scss` (solo margen y tamaño) se rediseña en UI-3. Hexadecimales en componentes (`riesgo-badge`, `cupo`, `recordatorios`, `home.page.scss`) se migran en las issues de cada pantalla.
+
+Resumen para cierre: Tema §23 con paleta, fuentes locales y sin modo oscuro; el contraste WCAG de siete pares de la paleta queda entre 5,47:1 y 11,90:1.

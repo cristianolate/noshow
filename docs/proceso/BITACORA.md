@@ -7,17 +7,19 @@ _Generado por `scripts/bitacora.py`. No editar a mano._
 | Sprint | Solicitudes | Comandos `/` | Ediciones de Claude | Archivos distintos |
 |---|---|---|---|---|
 | 1 — Frontend | 29 | 8 | 11 | 11 |
-| 2 — Backend, estándares de salud e integración | 25 | 5 | 3 | 3 |
+| 2 — Backend, estándares de salud e integración | 29 | 6 | 15 | 6 |
+| Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | 26 | 11 | 2 | 2 |
 
 ## Commits
 
-- Asistidos por Claude (trailer Co-Authored-By): **55**
-- Hechos por el usuario (correcciones o cambios manuales): **3**
+- Asistidos por Claude (trailer Co-Authored-By): **74**
+- Hechos por el usuario (correcciones o cambios manuales): **4**
 
 ### Commits del usuario
 
 | Fecha | Hash | Autor | Asunto |
 |---|---|---|---|
+| 2026-12-21 08:11 | `4d65841` | Cristian OLATE | Merge pull request #36 from cristianolate/sprint-2-backend |
 | 2026-12-21 06:25 | `782c55c` | Cristian OLATE | Merge pull request #19 from cristianolate/sprint-1-frontend |
 | 2026-12-21 02:59 | `d632b65` | Cristian OLATE | Merge pull request #1 from cristianolate/configuracion-inicial |
 | 2026-12-21 00:47 | `98ae932` | Cristian OLATE | Initial commit |
@@ -84,3 +86,33 @@ Ver `docs/proceso/CORRECCIONES.md`.
 | 2026-12-21T07:45 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /verificar 2 |
 | 2026-12-21T07:50 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | <agent-message from="aadff7275c83fea54"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
 | 2026-12-21T07:59 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /documentar 2 |
+| 2026-12-21T08:08 | 2 — Backend, estándares de salud e integración | sprint-2-backend | auto | /sprint-cerrar 2 |
+| 2026-12-21T19:29 | 2 — Backend, estándares de salud e integración | sprint-2-backend | plan | al intentar ejecutar "python scripts/tareas.py api" me arroja el error: ERROR: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de a… |
+| 2026-12-21T19:37 | 2 — Backend, estándares de salud e integración | fix-puerto-api-configurable | auto | Sigue dándome el mismo error |
+| 2026-12-21T20:17 | 2 — Backend, estándares de salud e integración | fix-puerto-api-configurable | plan | Lee @docs/spec/23-rediseno-ui.md y planifica el rediseño de la UI. Sigue CLAUDE.md: rama mejora-ui, issues UI-1 a UI-8, prueba primero y PR para mi aprobación. … |
+| 2026-12-21T20:31 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | <task-notification> <task-id>bj036600o</task-id> <tool-use-id>toolu_012JvoRscZUwFCr8dXjxex5C</tool-use-id> <output-file>C:\Users\crist\AppData\Local\Temp\claude… |
+| 2026-12-21T22:29 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 39 |
+| 2026-12-21T22:50 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | ERROR: [WinError 10013] Intento de acceso a un socket no permitido por sus permisos de acceso |
+| 2026-12-21T23:06 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | <ide_opened_file>The user opened the file c:\Users\crist\Documents\noshow\scripts\tareas.py in the IDE. This may or may not be related to the current task.</ide… |
+| 2026-12-21T23:11 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | El menú debe colapsarse y dejar a la vista los íconos del menú, así como el logo de la aplicación. El resto de la pantalla debe ajustarse al ancho del dispositi… |
+| 2026-12-21T23:16 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Crea un componente para desplegar información de tooltip al pasar el mouse por encima. Agranda el tamaño de los íconos del menú. Privilegia el uso de íconos en … |
+| 2026-12-22T00:13 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Aún no veo que se pueda expandir el menú lateral. Debe poder expandirse y contraerse. Cuando esté contraído, muestra los íconos con un tamaño más grande. Los bo… |
+| 2026-12-22T00:57 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | <ide_opened_file>The user opened the file c:\Users\crist\Documents\noshow\frontend\src\app\compartido\kpi-card.component.ts in the IDE. This may or may not be r… |
+| 2026-12-22T01:17 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Haz commit e indícame lo que sigue para iniciar con el último sprint. |
+| 2026-12-22T01:19 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Sí |
+| 2026-12-22T01:19 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Abre el PR |
+| 2026-12-22T01:20 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 42 |
+| 2026-12-22T01:33 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 43 |
+| 2026-12-22T01:55 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Implementar #41 primero, y después #43. |
+| 2026-12-22T02:09 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 41 |
+| 2026-12-22T02:53 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 43 |
+| 2026-12-22T03:03 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Listo, cierra las issues y genera el PR para poder seguir con el sprint final. |
+| 2026-12-22T03:05 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 40 |
+| 2026-12-22T03:09 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 44 |
+| 2026-12-22T03:15 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /issue-implementar 45 |
+| 2026-12-22T03:46 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /revisar |
+| 2026-12-22T03:48 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | <agent-message from="a0c5ab574be5ae64a"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-22T03:52 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | Sí, corrige los medios y los bajos que propones |
+| 2026-12-22T03:59 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /verificar |
+| 2026-12-22T04:02 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | <agent-message from="a9e6fd60b8a66b3d4"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
+| 2026-12-22T04:05 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | mejora-ui | auto | /documentar |
