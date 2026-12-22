@@ -73,7 +73,7 @@ Además la aplicación trae un tour guiado (Driver.js) que recorre estas pantall
 
 ## 4. Cómo se cumplen las reglas
 
-Las reglas R1–R7 viven solo en `backend/app/dominio/` y `backend/app/servicios/`; las restricciones críticas están además en la BD (`backend/alembic/versions/0001_esquema_inicial.py`). Matriz completa en `docs/spec/21-matriz-de-trazabilidad.md`.
+Las reglas R1–R7 viven solo en `backend/app/dominio/` y `backend/app/servicios/`; las restricciones críticas están además en la BD (`backend/alembic/versions/0001_esquema_inicial.py`). Matriz completa con enlaces en `docs/TRAZABILIDAD.md` (spec: `docs/spec/21-matriz-de-trazabilidad.md`).
 
 | Regla | Dónde se implementa | Pruebas |
 |---|---|---|
