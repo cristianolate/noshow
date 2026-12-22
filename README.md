@@ -21,12 +21,12 @@ Todos los comandos se ejecutan desde la raíz del repositorio en Git Bash:
 | `python scripts/tareas.py db-crear` | Crea el rol y las BD `noshow`, `noshow_test` y `noshow_test_importacion` con `btree_gist`. Es idempotente y no imprime contraseñas (D59, D66) |
 | `python scripts/tareas.py migrate` | Aplica la migración 0001 (`alembic upgrade head`) |
 | `python scripts/tareas.py import` | Importa `data/` en `noshow`. **Hace `--reset`:** baja y vuelve a subir el esquema, así que borra los datos existentes |
-| `python scripts/tareas.py api` | Levanta la API en http://localhost:8000 (uvicorn con `--reload`) |
+| `python scripts/tareas.py api` | Levanta la API en http://localhost:8000 (uvicorn con `--reload`; otro puerto con `NOSHOW_API_PORT`, p. ej. `export NOSHOW_API_PORT=8001`, D94) |
 | `python scripts/tareas.py test` | Pruebas del backend sin rendimiento, con cobertura y umbral de 85 % en `app/dominio` y `app/servicios` |
 | `python scripts/tareas.py test-perf` | Pruebas de rendimiento (lista de espera de 5.000 personas) |
 | `python scripts/tareas.py lint` | `ruff check` y `ruff format --check` del backend, y lint del frontend |
 | `python scripts/tareas.py front-install` | Instala dependencias del frontend (`npm ci`) |
-| `python scripts/tareas.py front` | Levanta el frontend en http://localhost:8100 (proxy de `/api` a la API en http://localhost:8000; requiere `python scripts/tareas.py api`) |
+| `python scripts/tareas.py front` | Levanta el frontend en http://localhost:8100 (proxy de `/api` a la API en http://localhost:$NOSHOW_API_PORT (8000 por defecto); requiere `python scripts/tareas.py api`) |
 | `python scripts/tareas.py demo` | Recorre el guion D27 contra la API real (`api` levantada e `import` hecho) |
 | `python scripts/tareas.py test-front` | Corre las pruebas unitarias (Vitest, `ng test --no-watch`) |
 | `python scripts/tareas.py build-front` | Compila el frontend para producción |
@@ -34,11 +34,11 @@ Todos los comandos se ejecutan desde la raíz del repositorio en Git Bash:
 
 Orden de la primera ejecución: `backend-install` → `db-crear` → `migrate` → `import` → `api`. `db-crear` necesita PostgreSQL local y `POSTGRES_PASSWORD` en el `.env` de la raíz, que no se versiona (D66).
 
-La CLI `sembrar-rendimiento --n 5000` de `app/cli.py` no tiene objetivo en `tareas.py`; su comando exacto queda pendiente de verificar. La tarea `api` fija el puerto 8000: si otro servicio lo ocupa, uvicorn falla (ocurrió en el equipo de desarrollo, `docs/sprints/sprint-2/evidencias/issue-20.md`).
+La CLI `sembrar-rendimiento --n 5000` de `app/cli.py` no tiene objetivo en `tareas.py`; su comando exacto queda pendiente de verificar. Si otro servicio ocupa el puerto 8000, uvicorn falla con WinError 10013: define `NOSHOW_API_PORT` (ocurrió en el equipo de desarrollo, `docs/sprints/sprint-2/evidencias/issue-20.md`).
 
 Lint del frontend: `npm --prefix frontend run lint` (ESLint, tipos e2e y Prettier).
 
-El proxy de `npm start` envía `/api` a http://localhost:8000. El simulador del Sprint 1 fue retirado (D61): el frontend siempre usa la API real.
+El proxy de `npm start` envía `/api` a http://localhost:$NOSHOW_API_PORT (8000 por defecto). El simulador del Sprint 1 fue retirado (D61): el frontend siempre usa la API real.
 
 Puerto en el equipo de desarrollo (Mejora UI): el 8000 lo ocupaba otro servicio (`WinError 10013`). El cambio local a 8001 en `scripts/tareas.py`, `frontend/proxy.conf.json` y `frontend/angular.json` **no está commiteado** en la rama, y la variable `NOSHOW_API_PORT` no existe en el código. Pendiente de decidir (D94 pendiente de verificar).
 
