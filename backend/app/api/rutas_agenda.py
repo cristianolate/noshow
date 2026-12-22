@@ -6,7 +6,7 @@ from datetime import date
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -22,7 +22,7 @@ router = APIRouter(prefix="/api", tags=["agenda"])
 class Transicion(BaseModel):
     estado_destino: str
     motivo_cancelacion: str | None = None
-    observacion: str | None = None
+    observacion: str | None = Field(default=None, max_length=500)  # D111
 
 
 @router.get("/agenda")

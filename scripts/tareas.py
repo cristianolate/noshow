@@ -170,6 +170,12 @@ def lint():
         correr([npm(), "run", "lint", "--if-present"], FRONT)
 
 
+@tarea("fhir-validate")
+def fhir_validate():
+    """Valida un recurso de cada tipo con el validador HL7 (requiere Java 17 y la API levantada, H14)."""
+    correr([sys.executable, str(RAIZ / "scripts/fhir_validar.py")])
+
+
 @tarea("demo")
 def demo():
     """Recorre el guion D27 contra la API real (requiere `api` levantada e `import`)."""

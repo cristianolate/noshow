@@ -23,15 +23,19 @@ def importar(
     reset: Annotated[
         bool, typer.Option("--reset", help="downgrade base + upgrade head antes")
     ] = False,
+    reporte_ruta: Annotated[
+        Path | None,
+        typer.Option("--reporte", help="Ruta del reporte JSON (por defecto, dentro de --dir)"),
+    ] = None,
 ) -> None:
     """Importa los CSV de `--dir` (§6.5) y deja el reloj en RELOJ_INICIAL."""
     try:
-        reporte = importar_datos(dir, reset=reset)
+        reporte = importar_datos(dir, reset=reset, ruta_reporte=reporte_ruta)
     except ErrorImportacion as e:
         typer.echo(f"ERROR: {e}", err=True)
         raise typer.Exit(1) from e
     typer.echo(resumen(reporte))
-    typer.echo(f"Reporte: {dir / 'reporte_importacion.json'}")
+    typer.echo(f"Reporte: {reporte_ruta or dir / 'reporte_importacion.json'}")
 
 
 @app.command("reloj")

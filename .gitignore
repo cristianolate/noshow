@@ -33,3 +33,6 @@ data/reporte_importacion.json
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Ejemplo de producción versionado
+!.env.prod.example

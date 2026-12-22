@@ -7,7 +7,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -22,12 +22,12 @@ router = APIRouter(prefix="/api", tags=["cupos"])
 
 
 class NuevaOferta(BaseModel):
-    observacion: str | None = None
+    observacion: str | None = Field(default=None, max_length=500)  # D111
 
 
 class RespuestaOferta(BaseModel):
     respuesta: Literal["acepta", "rechaza", "no_contesta"]
-    observacion: str | None = None
+    observacion: str | None = Field(default=None, max_length=500)  # D111
 
 
 @router.get("/cupos", dependencies=[Depends(permiso("lectura"))])

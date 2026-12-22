@@ -7,10 +7,11 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.db import get_db
+from app.errores import ErrorNegocio
 from app.modelos import Usuario
 from app.reloj import Reloj, get_reloj
 from app.seguridad import permiso
@@ -19,11 +20,23 @@ from app.servicios import recordatorios as srv_rec
 
 router = APIRouter(prefix="/api", tags=["panel"])
 
+MAX_DIAS_RANGO = 366  # D111: evita iterar rangos sin tope en serie_diaria
+
+
+def _validar_rango(desde: date | None, hasta: date | None) -> None:
+    if desde and hasta and (hasta - desde).days + 1 > MAX_DIAS_RANGO:
+        raise ErrorNegocio(
+            "VALIDACION",
+            f"El rango del panel no puede superar {MAX_DIAS_RANGO} días.",
+            422,
+            {"errores": [{"campo": "query.hasta", "mensaje": "Rango superior a 366 días."}]},
+        )
+
 
 class NuevoRecordatorio(BaseModel):
     cita_id: str
     resultado: Literal["confirma", "no_contesta", "mensaje_dejado"]
-    observacion: str | None = None
+    observacion: str | None = Field(default=None, max_length=500)  # D111
 
 
 @router.get("/panel/resumen", dependencies=[Depends(permiso("panel"))])
@@ -35,6 +48,7 @@ def resumen(
     centro_id: str | None = None,
     especialidad_codigo: str | None = None,
 ) -> dict[str, Any]:
+    _validar_rango(desde, hasta)
     return srv_panel.resumen(db, reloj.ahora(), desde, hasta, centro_id, especialidad_codigo)
 
 
@@ -47,6 +61,7 @@ def serie_diaria(
     centro_id: str | None = None,
     especialidad_codigo: str | None = None,
 ) -> list[dict[str, Any]]:
+    _validar_rango(desde, hasta)
     return srv_panel.serie_diaria(db, reloj.ahora(), desde, hasta, centro_id, especialidad_codigo)
 
 
