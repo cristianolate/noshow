@@ -111,7 +111,6 @@ def test_humo_cd_funciona_con_ip_o_dominio():
     assert "https://$DOMINIO_HUMO/api/salud" in t
 
 
-
 def test_dockerfile_confia_en_x_forwarded_for_de_caddy():
     """Revisión S3 (medio): sin esto, ip_origen de la auditoría sería la IP interna de Caddy."""
     t = _txt("backend/Dockerfile")

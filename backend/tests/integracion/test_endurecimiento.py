@@ -84,3 +84,18 @@ def test_cli_importar_sin_reporte_conserva_d64(tmp_path, monkeypatch):
     assert r.exit_code == 0, r.output
     assert llamadas["ruta_reporte"] is None
     assert str(tmp_path / "reporte_importacion.json") in r.output
+
+
+@pytest.mark.parametrize("ruta", ["/api/panel/resumen", "/api/panel/serie-diaria"])
+@pytest.mark.parametrize("params", [{"desde": "2020-01-01"}, {"hasta": "2099-12-31"}])
+def test_panel_tope_366_rige_con_un_solo_extremo(cliente, ruta, params):
+    """Revisión S3: el rango efectivo (extremo faltante resuelto) también está acotado (D111)."""
+    r = cliente.get(ruta, params=params, headers=H3)
+    assert r.status_code == 422, r.text
+    assert r.json()["error"]["codigo"] == "VALIDACION"
+
+
+@pytest.mark.parametrize("ruta", ["/api/panel/resumen", "/api/panel/serie-diaria"])
+def test_panel_filtros_con_largo_maximo(cliente, ruta):
+    r = cliente.get(ruta, params={"centro_id": "x" * 65}, headers=H3)
+    assert r.status_code == 422, r.text
