@@ -73,3 +73,22 @@ def test_workflow_cd():
         assert f"secrets.{s}" in t, s
     assert "StrictHostKeyChecking=no" not in t
     assert "curl -fsS" in t
+
+
+def test_makefile_delgado_delega_en_tareas():
+    """S3-06 / D112: cada objetivo del Makefile existe en tareas.py y se delega allí."""
+    import re
+
+    mk = _txt("Makefile")
+    assert "python scripts/tareas.py $@" in mk
+    objetivos = re.search(r"^\.PHONY:(.*)$", mk, re.M).group(1).split()
+    tareas = _txt("scripts/tareas.py")
+    for o in objetivos:
+        assert f'@tarea("{o}")' in tareas, o
+    assert "fhir-validate" in objetivos
+
+
+def test_ci_tiene_job_fhir_con_java17():
+    t = _txt(".github/workflows/ci.yml")
+    assert "fhir-validate:" in t and 'java-version: "17"' in t
+    assert "upload-artifact" in t and "build/fhir" in t
