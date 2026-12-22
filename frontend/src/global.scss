@@ -61,6 +61,25 @@ table.tabla-datos td {
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   overflow-wrap: anywhere; /* rutas y códigos largos no ensanchan la tabla (820 px con menú de íconos) */
 }
+/* Apariencia de tabla mejorada (desde 768 px): encabezado en mayúsculas, filas alternadas y resaltado al pasar el mouse */
+@media (min-width: 768px) {
+  table.tabla-datos th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ion-color-medium-shade, #5c5c5c);
+    border-bottom: 2px solid var(--app-primary-soft, #f1eaf6);
+  }
+  table.tabla-datos td {
+    border-bottom: 1px solid #eee;
+  }
+  table.tabla-datos tbody tr:nth-child(even) {
+    background: #faf8fc;
+  }
+  table.tabla-datos tbody tr:hover {
+    background: var(--app-primary-soft, #f1eaf6);
+  }
+}
 @media (max-width: 767px) {
   table.tabla-datos,
   table.tabla-datos tbody,

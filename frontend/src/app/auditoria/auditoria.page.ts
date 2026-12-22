@@ -16,6 +16,7 @@ import { BarraFiltrosComponent } from '../compartido/barra-filtros.component';
 import type { RangoFechas } from '../compartido/filtro-fechas.component';
 import { FiltroFechasComponent } from '../compartido/filtro-fechas.component';
 import { fechaHoraCl } from '../compartido/formato-fecha';
+import { TarjetaTablaComponent } from '../compartido/tarjeta-tabla.component';
 import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { PaginaAuditoria } from '../core/modelos';
@@ -32,6 +33,7 @@ export function textoEntidades(n: number, truncadas: boolean): string {
 @Component({
   selector: 'app-auditoria',
   imports: [
+    TarjetaTablaComponent,
     IonIcon,
     TooltipDirective,
     IonContent,
@@ -86,50 +88,52 @@ export function textoEntidades(n: number, truncadas: boolean): string {
       @if (cargando()) {
         <ion-spinner />
       }
-      <table class="tabla-datos" data-testid="tabla-auditoria">
-        <thead>
-          <tr>
-            <th>Registrado</th>
-            <th>Usuario</th>
-            <th>Acción</th>
-            <th>Interacción</th>
-            <th>Ruta</th>
-            <th>Estado</th>
-            <th>Entidades</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (e of items(); track e.id) {
+      <app-tarjeta-tabla titulo="Eventos registrados">
+        <table class="tabla-datos" data-testid="tabla-auditoria">
+          <thead>
             <tr>
-              <td data-label="Registrado">{{ fechaHora(e.registrado_en) }}</td>
-              <td data-label="Usuario">{{ e.usuario?.nombre ?? '—' }}</td>
-              <td data-label="Acción">{{ etiqueta(e.accion) }}</td>
-              <td data-label="Interacción">{{ e.interaccion }}</td>
-              <td data-label="Ruta">{{ e.metodo_http }} {{ e.ruta }}</td>
-              <td data-label="Estado">{{ e.http_status }}</td>
-              <td data-label="Entidades">
-                @if (e.entidades.length > 0) {
-                  <details>
-                    <summary>{{ textoEntidades(e.entidades.length, e.entidades_truncadas) }}</summary>
-                    @for (en of e.entidades; track $index) {
-                      <span>{{ en.tipo }}/{{ en.id }} </span>
-                    }
-                    @if (e.entidades_truncadas) {
-                      <span>…</span>
-                    }
-                  </details>
-                } @else {
-                  —
-                }
-              </td>
+              <th>Registrado</th>
+              <th>Usuario</th>
+              <th>Acción</th>
+              <th>Interacción</th>
+              <th>Ruta</th>
+              <th>Estado</th>
+              <th>Entidades</th>
             </tr>
-          } @empty {
-            <tr>
-              <td colspan="7">Sin eventos para los filtros elegidos.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (e of items(); track e.id) {
+              <tr>
+                <td data-label="Registrado">{{ fechaHora(e.registrado_en) }}</td>
+                <td data-label="Usuario">{{ e.usuario?.nombre ?? '—' }}</td>
+                <td data-label="Acción">{{ etiqueta(e.accion) }}</td>
+                <td data-label="Interacción">{{ e.interaccion }}</td>
+                <td data-label="Ruta">{{ e.metodo_http }} {{ e.ruta }}</td>
+                <td data-label="Estado">{{ e.http_status }}</td>
+                <td data-label="Entidades">
+                  @if (e.entidades.length > 0) {
+                    <details>
+                      <summary>{{ textoEntidades(e.entidades.length, e.entidades_truncadas) }}</summary>
+                      @for (en of e.entidades; track $index) {
+                        <span>{{ en.tipo }}/{{ en.id }} </span>
+                      }
+                      @if (e.entidades_truncadas) {
+                        <span>…</span>
+                      }
+                    </details>
+                  } @else {
+                    —
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7">Sin eventos para los filtros elegidos.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </app-tarjeta-tabla>
 
       <div class="paginacion">
         <ion-button
