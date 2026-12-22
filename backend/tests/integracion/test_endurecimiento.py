@@ -55,8 +55,7 @@ def test_observacion_mayor_a_500_422(cliente, metodo, ruta, cuerpo):
 def test_observacion_de_500_pasa_la_validacion(cliente, ruta, cuerpo):
     r = cliente.post(ruta, json={**cuerpo, "observacion": OK}, headers=H1)
     campos = [
-        e["campo"]
-        for e in (r.json().get("error", {}).get("detalle", {}) or {}).get("errores", [])
+        e["campo"] for e in (r.json().get("error", {}).get("detalle", {}) or {}).get("errores", [])
     ]
     assert "body.observacion" not in campos
 
@@ -79,9 +78,7 @@ def test_cli_importar_con_reporte_escribe_en_la_ruta(tmp_path, monkeypatch):
 
 def test_cli_importar_sin_reporte_conserva_d64(tmp_path, monkeypatch):
     llamadas = {}
-    monkeypatch.setattr(
-        modulo_cli, "importar_datos", lambda d, **kw: llamadas.update(kw) or {}
-    )
+    monkeypatch.setattr(modulo_cli, "importar_datos", lambda d, **kw: llamadas.update(kw) or {})
     monkeypatch.setattr(modulo_cli, "resumen", lambda r: "ok")
     r = CliRunner().invoke(cli, ["importar", "--dir", str(tmp_path)])
     assert r.exit_code == 0, r.output

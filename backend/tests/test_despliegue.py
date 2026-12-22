@@ -18,16 +18,30 @@ def test_dockerfile_multietapa_no_root():
 
 def test_compose_prod():
     t = _txt("docker-compose.prod.yml")
-    for s in ("postgres:15-alpine", "caddy:2-alpine", "mem_limit: 300m", "pgdata",
-              "caddy_data", "CLOCK_MODE: simulado", "./data:/data:ro", "./deploy/initdb"):
+    for s in (
+        "postgres:15-alpine",
+        "caddy:2-alpine",
+        "mem_limit: 300m",
+        "pgdata",
+        "caddy_data",
+        "CLOCK_MODE: simulado",
+        "./data:/data:ro",
+        "./deploy/initdb",
+    ):
         assert s in t
     assert "5432:" not in t and "8000:" not in t
 
 
 def test_caddyfile_cabeceras():
     t = _txt("deploy/Caddyfile")
-    for s in ("{$DOMINIO}", "Strict-Transport-Security", "X-Frame-Options", "-Server",
-              "reverse_proxy backend:8000", "try_files {path} /index.html"):
+    for s in (
+        "{$DOMINIO}",
+        "Strict-Transport-Security",
+        "X-Frame-Options",
+        "-Server",
+        "reverse_proxy backend:8000",
+        "try_files {path} /index.html",
+    ):
         assert s in t
 
 
