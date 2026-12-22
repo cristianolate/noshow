@@ -54,9 +54,18 @@ jobs:
             $C exec -T backend alembic upgrade head'
       - name: Humo final
         run: |
+          # El certificado de Caddy es del dominio (sslip.io): con VM_HOST=IP se resuelve el dominio a esa IP.
+          if printf '%s' "$VM_HOST" | grep -Eq '^[0-9]+(\.[0-9]+){3}$'; then
+            DOMINIO_HUMO="${VM_HOST//./-}.sslip.io"
+            RESOLVER="--resolve $DOMINIO_HUMO:443:$VM_HOST"
+          else
+            DOMINIO_HUMO="$VM_HOST"
+            RESOLVER=""
+          fi
           for i in 1 2 3 4 5 6; do
-            if curl -fsS --max-time 10 "https://$VM_HOST/api/salud"; then exit 0; fi
+            # shellcheck disable=SC2086
+            if curl -fsS --max-time 10 $RESOLVER "https://$DOMINIO_HUMO/api/salud"; then exit 0; fi
             sleep 10
           done
-          echo "El humo falló: /api/salud no respondió 200" >&2
+          echo "El humo falló: https://$DOMINIO_HUMO/api/salud no respondió 200" >&2
           exit 1

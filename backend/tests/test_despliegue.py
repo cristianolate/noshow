@@ -101,3 +101,12 @@ def test_ci_tiene_job_fhir_con_java17():
     t = _txt(".github/workflows/ci.yml")
     assert "fhir-validate:" in t and 'java-version: "17"' in t
     assert "upload-artifact" in t and "build/fhir" in t
+
+
+def test_humo_cd_funciona_con_ip_o_dominio():
+    """Revisión S3 (medio): con VM_HOST=IP el certificado sslip.io exige el dominio (D121)."""
+    t = _txt(".github/workflows/deploy.yml")
+    assert "sslip.io" in t and "--resolve" in t
+    assert "https://$VM_HOST/api/salud" not in t
+    assert "https://$DOMINIO_HUMO/api/salud" in t
+
