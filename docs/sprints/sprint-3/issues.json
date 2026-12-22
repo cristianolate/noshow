@@ -1,0 +1,167 @@
+{
+  "sprint": 3,
+  "nombre": "Docs y despliegue",
+  "milestone": "Sprint 3 — Docs y despliegue",
+  "rama": "sprint-3-docs-deploy",
+  "issues": [
+    {
+      "clave": "S3-00",
+      "titulo": "Preparación: cerrar #40/#44/#45, rama del sprint y estado",
+      "cuerpo": "## Contexto\nLos issues #40 (UI-3), #44 (UI-7) y #45 (UI-8) están implementados y fusionados en `main` (PR #46) pero siguen abiertos. `docs/sprints/ESTADO.md` aún describe el sprint Mejora UI.\n\n## Secciones de spec\n- —\n\n## Criterios de aceptación\n- [ ] #40, #44 y #45 cerrados con comentario que apunta a `docs/sprints/mejora-ui/evidencias/`\n- [ ] Rama `sprint-3-docs-deploy` creada desde `main` con #46 y #47\n- [ ] `ESTADO.md` describe el Sprint 3 (fase, issue en curso, próximo paso)\n\n## Pruebas esperadas\n- No aplica (tarea administrativa)\n\n## Fuera de alcance\n- Cambios de código\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "tipo:chore"
+      ],
+      "depende_de": [],
+      "tamano": "S",
+      "numero": null
+    },
+    {
+      "clave": "S3-01",
+      "titulo": "Endurecimiento: tope del rango del panel, largo de observación e importar --reporte",
+      "cuerpo": "## Contexto\nAntes de exponer la API en internet (D111): `serie_diaria` itera día por día sin tope y `observacion` acepta texto ilimitado (revisión S2, medios). Además `importar` escribe el reporte en `--dir`, que en producción se monta de solo lectura (I1 del plan).\n\n## Secciones de spec\n- §10 (contratos y errores 422)\n- §12 (panel)\n- §6.5 (reporte de importación)\n\n## Criterios de aceptación\n- [ ] `/api/panel/*` con rango `desde..hasta` > 366 días responde 422 con el formato de error de §10.1\n- [ ] `observacion` con más de 500 caracteres responde 422 en ofertas, respuestas, transiciones y recordatorios\n- [ ] `python -m app.cli importar --dir <d> --reporte <ruta>` escribe el reporte en `<ruta>` y no en `<d>`; sin `--reporte` conserva el comportamiento actual (D64)\n- [ ] Decisión D111 referenciada en el código o el PR\n\n## Pruebas esperadas\n- Pruebas que fallan antes de implementar: rango 367 días → 422; observación de 501 caracteres → 422; importar con `--reporte` sobre carpeta de solo lectura\n- `python scripts/resumen_pruebas.py -- pytest` en verde\n\n## Fuera de alcance\n- Resto de hallazgos medios/bajos de `docs/sprints/sprint-2/REVISION.md` (diferidos)\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "backend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S3-00"
+      ],
+      "tamano": "S",
+      "numero": null
+    },
+    {
+      "clave": "S3-02",
+      "titulo": "Contenedores de producción: Dockerfile, docker-compose.prod.yml, Caddyfile e initdb",
+      "cuerpo": "## Contexto\nArchivos de §16.2 para la VM e2-micro. Sin Docker local (D112): se validan en CI (S3-03). La BD no debe usar un superusuario para la aplicación (P9, I2 del plan).\n\n## Secciones de spec\n- §16.2\n- §22.8 P4, P7, P8, P9\n- §15.2 (variables)\n\n## Criterios de aceptación\n- [ ] `backend/Dockerfile` multi-stage con Python 3.11 slim, usuario no root, `uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1`\n- [ ] `docker-compose.prod.yml` con `db` (`postgres:15-alpine`, sin puerto publicado, volumen `pgdata`, flags y `mem_limit: 300m` de §16.2), `backend` (build `backend/`, `CLOCK_MODE=simulado`, `mem_limit: 300m`, sin puerto, `data/` montado `:ro`) y `web` (`caddy:2-alpine`, 80/443, `frontend/www`, Caddyfile, `caddy_data`)\n- [ ] `deploy/Caddyfile` con el contenido literal de §16.2 (cabeceras P8, `/api/*` → backend, SPA con `try_files`)\n- [ ] `deploy/initdb/` crea la extensión `btree_gist` y el rol de aplicación NOSUPERUSER dueño de la BD; el backend se conecta con ese rol\n- [ ] `.env.prod.example` sin secretos reales (`POSTGRES_*`, `APP_DB_*`, `DOMINIO`, `CORS_ORIGINS`); `.env.prod` en `.gitignore`\n- [ ] `docker compose -f docker-compose.prod.yml config` válido (en CI)\n\n## Pruebas esperadas\n- Build de la imagen y humo del compose en CI (S3-03)\n\n## Fuera de alcance\n- `docker-compose.yml` de desarrollo y `make full` (D112)\n- Imágenes publicadas en un registro (D110)\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "devops",
+        "backend",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S3-01"
+      ],
+      "tamano": "M",
+      "numero": null
+    },
+    {
+      "clave": "S3-03",
+      "titulo": "CI en GitHub Actions: lint, pruebas backend y frontend, e2e y humo del compose",
+      "cuerpo": "## Contexto\nIntegración continua en cada PR y push. Las pruebas backend necesitan PostgreSQL 15 con `btree_gist` y las 3 BD de D59. El repo es público (Actions gratis).\n\n## Secciones de spec\n- §14\n- §15.4 (objetivos equivalentes)\n\n## Criterios de aceptación\n- [ ] Workflow `.github/workflows/ci.yml` en `pull_request` y `push`\n- [ ] Job backend: `ruff check`, `ruff format --check`, pytest con servicio `postgres:15` (crea `noshow`, `noshow_test`, `noshow_test_importacion` con `btree_gist`); excluye `-m rendimiento` salvo que se decida lo contrario\n- [ ] Job frontend: `npm ci`, `npm run lint`, `ng test --watch=false`, `ng build`, Playwright e2e (Chromium) con API mockeada\n- [ ] Job humo: build de la imagen del backend y `docker compose -f docker-compose.prod.yml up` con `DOMINIO=http://localhost`; `curl` a `/api/salud` responde 200\n- [ ] Instrucciones en el PR para que el usuario marque los checks como requeridos en la protección de `main`\n- [ ] Check verde en el PR del sprint\n\n## Pruebas esperadas\n- El propio workflow es la prueba; evidencia: enlace a la ejecución verde\n\n## Fuera de alcance\n- CD (S3-05)\n- fhir-validate (S3-06)\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "devops",
+        "pruebas",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S3-02"
+      ],
+      "tamano": "M",
+      "numero": null
+    },
+    {
+      "clave": "S3-04",
+      "titulo": "setup-vm.sh y DESPLIEGUE.md con comandos exactos para noshow-ucchristus",
+      "cuerpo": "## Contexto\nProcedimiento de §16.3 para el proyecto GCP existente `noshow-ucchristus`. Los recursos los crea el usuario (Claude no ejecuta `gcloud`).\n\n## Secciones de spec\n- §16.1\n- §16.3\n- §22.8 P5, P7\n\n## Criterios de aceptación\n- [ ] `deploy/setup-vm.sh` idempotente: Docker + plugin compose, swap de 2 GB, usuario `deploy` (sin sudo, grupo `docker`, `authorized_keys` para CD), clon del repo, cron diario `pg_dump` (conserva 7, permisos 600)\n- [ ] `deploy/DESPLIEGUE.md` con comandos exactos y `--project=noshow-ucchristus`: verificación de condiciones Always Free vigentes, alerta de presupuesto USD 1, IP estática, VM e2-micro `us-central1-a` Debian 12 pd-standard 30 GB, firewall 80/443, SSH, `.env.prod` (permisos 600), primer despliegue manual (build del front local + `scp`), migraciones e importación con `--reporte`, verificación HTTPS\n- [ ] Secciones de operación: reinicio de la demo (D108), actualización, reversa, rotación de la llave SSH, apagado/borrado de recursos\n- [ ] Revisado por el usuario antes de ejecutar\n\n## Pruebas esperadas\n- `bash -n deploy/setup-vm.sh` y `shellcheck` en CI si está disponible\n\n## Fuera de alcance\n- Ejecución en GCP (S3-07)\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "devops",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S3-02"
+      ],
+      "tamano": "M",
+      "numero": null
+    },
+    {
+      "clave": "S3-05",
+      "titulo": "CD: despliegue automático en la VM por SSH al fusionar en main",
+      "cuerpo": "## Contexto\nDespliegue continuo según D109 y D110.\n\n## Secciones de spec\n- §16.3 paso 9\n\n## Criterios de aceptación\n- [ ] `.github/workflows/deploy.yml` en `push` a `main` y `workflow_dispatch`\n- [ ] Compila el frontend en Actions y copia `www` por SSH (`scp`/`rsync`) a la VM\n- [ ] En la VM: `git pull`, `docker compose -f docker-compose.prod.yml up -d --build`, `alembic upgrade head`\n- [ ] Humo final: `curl https://$VM_HOST/api/salud` 200; el workflow falla si no\n- [ ] Secretos solo en GitHub (`VM_HOST`, `VM_USER`, `VM_SSH_KEY`, `VM_KNOWN_HOSTS`); nada en el repo\n- [ ] `DESPLIEGUE.md` explica cómo cargar los secretos\n\n## Pruebas esperadas\n- Ejecución verde tras una fusión de prueba (en S3-07)\n\n## Fuera de alcance\n- Workload Identity Federation (D109)\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "devops",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S3-03",
+        "S3-04"
+      ],
+      "tamano": "M",
+      "numero": null
+    },
+    {
+      "clave": "S3-06",
+      "titulo": "fhir-validate: objetivo en tareas.py/Makefile y job en CI (H14)",
+      "cuerpo": "## Contexto\n§17 7 bis exige el resultado de `make fhir-validate`. Requiere Java 17 y el validador oficial de HL7 (H14). Se agrega también el `Makefile` delgado de D112.\n\n## Secciones de spec\n- §22.6\n- §17 (7 bis)\n\n## Criterios de aceptación\n- [ ] Objetivo `fhir-validate` en `scripts/tareas.py`: descarga (con caché) `validator_cli.jar`, obtiene recursos de ejemplo de la API y los valida contra FHIR R4 (y CL Core si se configura)\n- [ ] `Makefile` delgado con los objetivos de §15.4 que delegan en `python scripts/tareas.py <objetivo>`\n- [ ] Job en CI con Java 17 que publica el resultado como artefacto\n- [ ] Resultado anotado por tipo de recurso (errores/advertencias); `meta.profile` solo si pasa sin errores (§22.6)\n\n## Pruebas esperadas\n- Ejecución local con Java 17 y en CI\n\n## Fuera de alcance\n- Corregir brechas frente a CL Core (se documentan en README)\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "fhir",
+        "devops",
+        "tipo:feature"
+      ],
+      "depende_de": [
+        "S3-03"
+      ],
+      "tamano": "S",
+      "numero": null
+    },
+    {
+      "clave": "S3-07",
+      "titulo": "Despliegue en GCP (lo ejecuta el usuario) e importación de datos",
+      "cuerpo": "## Contexto\nEl usuario ejecuta `deploy/DESPLIEGUE.md` en el proyecto `noshow-ucchristus`; Claude asiste, revisa salidas y verifica.\n\n## Secciones de spec\n- §16\n\n## Criterios de aceptación\n- [ ] Alerta de presupuesto creada antes de los recursos\n- [ ] VM, IP y firewall creados según §16.1\n- [ ] `setup-vm.sh` ejecutado; `.env.prod` con contraseña fuerte y permisos 600\n- [ ] Datos importados\n- [ ] `https://<ip-con-guiones>.sslip.io/api/salud` responde ok y la SPA carga\n- [ ] Secretos de CD cargados y una fusión de prueba despliega en verde\n- [ ] URL anotada en README\n\n## Pruebas esperadas\n- `curl` a `/api/salud` y a la raíz; captura de la SPA\n\n## Fuera de alcance\n- Dominio propio\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "devops",
+        "tipo:chore",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "S3-04",
+        "S3-05"
+      ],
+      "tamano": "M",
+      "numero": null
+    },
+    {
+      "clave": "S3-08",
+      "titulo": "Verificación normativa (H13) y checklist de privacidad §22.8",
+      "cuerpo": "## Contexto\nLas afirmaciones normativas de §22.1 (Ley 21.668, Ley 21.855 que posterga la 21.719, versión de CL Core) son posteriores al corte de conocimiento del modelo (H13). El README debe incluir el checklist P1–P9.\n\n## Secciones de spec\n- §22.1\n- §22.8\n\n## Criterios de aceptación\n- [ ] Cada afirmación normativa con fuente oficial citada (BCN/Diario Oficial, HL7 Chile); si no se verifica, redacción cautelosa\n- [ ] Checklist P1–P9 con evidencia: archivo, prueba o comando\n- [ ] P4 y P8 verificados con `curl -I` contra la URL pública (tras S3-07)\n- [ ] D108 (sitio sin protección) reflejado en P2\n\n## Pruebas esperadas\n- Comandos `curl -I` con su salida\n\n## Fuera de alcance\n- Asesoría legal\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "tipo:decision"
+      ],
+      "depende_de": [
+        "S3-00"
+      ],
+      "tamano": "S",
+      "numero": null
+    },
+    {
+      "clave": "S3-09",
+      "titulo": "README §17 completo",
+      "cuerpo": "## Contexto\nREADME final en español con las secciones de §17 en orden. Redacción con Haiku; datos medidos y enlaces verificados.\n\n## Secciones de spec\n- §17\n- §19\n- §20\n- §21\n- §14.7\n\n## Criterios de aceptación\n- [ ] Qué es + URL desplegada\n- [ ] Cómo ejecutar (local con `tareas.py`/Makefile, pruebas, rendimiento; prod-like = CI, D112)\n- [ ] Guion de demo §14.7\n- [ ] Tabla R1–R7 → archivo/función → prueba; CA1–CA5 → prueba\n- [ ] Decisiones (§19 + 6.2 + `DECISIONES.md`)\n- [ ] Qué dejé fuera (§2.4 + diferidos de revisiones)\n- [ ] Estándares: tabla 22.1, mapeo 22.4, `curl` a `/api/fhir/*`, resultado de fhir-validate, brechas CL Core, checklist §22.8\n- [ ] 5.000 personas con números medidos de `test-perf`\n- [ ] Uso y validación de la IA desde `docs/proceso/BITACORA.md`\n- [ ] Aviso de datos ficticios y fecha de referencia 16-12-2026\n\n## Pruebas esperadas\n- Revisión del usuario; comandos del README ejecutados al menos una vez\n\n## Fuera de alcance\n- Traducción a otros idiomas\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "tipo:chore"
+      ],
+      "depende_de": [
+        "S3-06",
+        "S3-07",
+        "S3-08"
+      ],
+      "tamano": "M",
+      "numero": null
+    },
+    {
+      "clave": "S3-10",
+      "titulo": "Verificación final: guion de demo en la URL pública y matriz de trazabilidad",
+      "cuerpo": "## Contexto\nCierre del proyecto: recorrer el guion §14.7 en producción y completar la matriz §21 con enlaces.\n\n## Secciones de spec\n- §14.7\n- §21\n\n## Criterios de aceptación\n- [ ] Los 10 pasos del guion de demo funcionan en la URL pública\n- [ ] Matriz §21 con enlaces a archivos y pruebas existentes\n- [ ] Capturas o GIF adjuntos al PR del sprint\n\n## Pruebas esperadas\n- Recorrido manual con evidencia\n\n## Fuera de alcance\n- Pruebas de carga en producción\n\nPlan: `docs/sprints/sprint-3/PLAN.md`.",
+      "etiquetas": [
+        "pruebas",
+        "tipo:chore"
+      ],
+      "depende_de": [
+        "S3-07",
+        "S3-09"
+      ],
+      "tamano": "S",
+      "numero": null
+    }
+  ]
+}

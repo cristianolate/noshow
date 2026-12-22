@@ -38,10 +38,10 @@ Estado: `abierto` → `decidido (D-n)`.
 
 | # | Hallazgo | Propuesta |
 |---|---|---|
-| H11 | La spec asume Docker Compose y `make` en local; el desarrollador trabaja en Windows 10 sin Docker ni WSL, con PostgreSQL local y Git Bash (sin `make`). | `scripts/tareas.py` como ejecutor multiplataforma; Makefile solo como atajo opcional. Verificar versión de PostgreSQL local (≥ 15) y que `btree_gist` esté disponible (`CREATE EXTENSION`). Pruebas contra BD local `noshow_test`. — **decidido (D59)**: PostgreSQL 15.1 con `btree_gist` |
+| H11 | La spec asume Docker Compose y `make` en local; el desarrollador trabaja en Windows 10 sin Docker ni WSL, con PostgreSQL local y Git Bash (sin `make`). | `scripts/tareas.py` como ejecutor multiplataforma; Makefile solo como atajo opcional. Verificar versión de PostgreSQL local (≥ 15) y que `btree_gist` esté disponible (`CREATE EXTENSION`). Pruebas contra BD local `noshow_test`. — **decidido (D59)**: PostgreSQL 15.1 con `btree_gist` Sprint 3: decidido (D112). |
 | H12 | El orden pedido (frontend → backend) es inverso a las fases §18. | Sprint 1 «contract-first»: interfaces TS fieles a §10 + **API simulada** (interceptor con fixtures generados desde `data/`). Sprint 2 implementa el backend y retira el simulador con un issue de integración. Riesgo: deriva de contratos → prueba de contrato en S2 que compara `openapi.json` con `modelos.ts`. — **decidido (D28)** |
-| H13 | Afirmaciones normativas posteriores al corte de conocimiento del modelo (Ley 21.855 que posterga la 21.719; versión de CL Core 2.0.0 en ballot). | Verificar con fuentes oficiales antes de escribirlas en el README (Sprint 3); si no se pueden verificar, redactar con cautela. |
-| H14 | `make fhir-validate` requiere Java 17 y descarga del validador HL7. | Opcional; si no hay Java en Windows, ejecutarlo en CI (GitHub Actions) en Sprint 3. |
+| H13 | Afirmaciones normativas posteriores al corte de conocimiento del modelo (Ley 21.855 que posterga la 21.719; versión de CL Core 2.0.0 en ballot). | Verificar con fuentes oficiales antes de escribirlas en el README (Sprint 3); si no se pueden verificar, redactar con cautela. Planificado en Sprint 3 (S3-08). |
+| H14 | `make fhir-validate` requiere Java 17 y descarga del validador HL7. | Opcional; si no hay Java en Windows, ejecutarlo en CI (GitHub Actions) en Sprint 3. decidido (plan Sprint 3, S3-06): objetivo `fhir-validate` en `tareas.py` y job en CI. |
 
 ## Desviaciones de la spec detectadas en el Sprint 1 (para aprobación en el PR)
 
