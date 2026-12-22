@@ -13,7 +13,7 @@
       ],
       "depende_de": [],
       "tamano": "S",
-      "numero": null
+      "numero": 48
     },
     {
       "clave": "S3-01",
@@ -28,7 +28,7 @@
         "S3-00"
       ],
       "tamano": "S",
-      "numero": null
+      "numero": 49
     },
     {
       "clave": "S3-02",
@@ -43,7 +43,7 @@
         "S3-01"
       ],
       "tamano": "M",
-      "numero": null
+      "numero": 50
     },
     {
       "clave": "S3-03",
@@ -58,7 +58,7 @@
         "S3-02"
       ],
       "tamano": "M",
-      "numero": null
+      "numero": 51
     },
     {
       "clave": "S3-04",
@@ -72,7 +72,7 @@
         "S3-02"
       ],
       "tamano": "M",
-      "numero": null
+      "numero": 52
     },
     {
       "clave": "S3-05",
@@ -87,7 +87,7 @@
         "S3-04"
       ],
       "tamano": "M",
-      "numero": null
+      "numero": 53
     },
     {
       "clave": "S3-06",
@@ -102,7 +102,7 @@
         "S3-03"
       ],
       "tamano": "S",
-      "numero": null
+      "numero": 54
     },
     {
       "clave": "S3-07",
@@ -118,7 +118,7 @@
         "S3-05"
       ],
       "tamano": "M",
-      "numero": null
+      "numero": 55
     },
     {
       "clave": "S3-08",
@@ -131,7 +131,7 @@
         "S3-00"
       ],
       "tamano": "S",
-      "numero": null
+      "numero": 56
     },
     {
       "clave": "S3-09",
@@ -146,7 +146,7 @@
         "S3-08"
       ],
       "tamano": "M",
-      "numero": null
+      "numero": 57
     },
     {
       "clave": "S3-10",
@@ -161,7 +161,7 @@
         "S3-09"
       ],
       "tamano": "S",
-      "numero": null
+      "numero": 58
     }
   ]
 }
