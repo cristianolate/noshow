@@ -8,11 +8,16 @@ import {
   IonSelectOption,
   IonSpinner,
   ToastController,
+  IonIcon,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline, chevronForwardOutline, downloadOutline } from 'ionicons/icons';
 
+import { BarraFiltrosComponent } from '../compartido/barra-filtros.component';
 import type { RangoFechas } from '../compartido/filtro-fechas.component';
 import { FiltroFechasComponent } from '../compartido/filtro-fechas.component';
 import { TablaOfertasComponent } from '../compartido/tabla-ofertas.component';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { Catalogos, PaginaOfertas, RespuestaOferta } from '../core/modelos';
 
@@ -31,6 +36,8 @@ const RESPUESTAS: { valor: RespuestaOferta; etiqueta: string }[] = [
 @Component({
   selector: 'app-historial',
   imports: [
+    IonIcon,
+    TooltipDirective,
     IonContent,
     IonSelect,
     IonSelectOption,
@@ -38,14 +45,16 @@ const RESPUESTAS: { valor: RespuestaOferta; etiqueta: string }[] = [
     IonButton,
     IonNote,
     IonSpinner,
+    BarraFiltrosComponent,
     FiltroFechasComponent,
     TablaOfertasComponent,
   ],
   template: `
     <ion-content class="ion-padding">
-      <h1>Historial de ofertas</h1>
-      <div class="filtros">
-        <app-filtro-fechas (cambio)="cambiarFechas($event)" />
+      <app-barra-filtros class="controles" [activos]="filtrosActivos()" (limpiar)="limpiarFiltros()">
+        @for (k of [claveFechas()]; track k) {
+          <app-filtro-fechas (cambio)="cambiarFechas($event)" />
+        }
         <ion-select
           label="Centro"
           labelPlacement="floating"
@@ -94,7 +103,13 @@ const RESPUESTAS: { valor: RespuestaOferta; etiqueta: string }[] = [
           [value]="filtros().paciente_id"
           (ionInput)="fijar('paciente_id', $any($event).detail.value)"
         ></ion-input>
-        <ion-button data-testid="exportar-csv" fill="outline" (click)="exportar()">Exportar CSV</ion-button>
+      </app-barra-filtros>
+
+      <div class="resumen" data-testid="resumen-resultados">
+        <ion-note data-testid="total-resultados">{{ total() }} ofertas</ion-note>
+        <ion-button data-testid="exportar-csv" fill="outline" size="small" (click)="exportar()"
+          ><ion-icon slot="start" name="download-outline"></ion-icon>Exportar CSV</ion-button
+        >
       </div>
 
       @if (cargando()) {
@@ -103,28 +118,45 @@ const RESPUESTAS: { valor: RespuestaOferta; etiqueta: string }[] = [
       <app-tabla-ofertas [ofertas]="items()" />
 
       <div class="paginacion">
-        <ion-button data-testid="pagina-anterior" size="small" [disabled]="pagina() <= 1" (click)="irA(pagina() - 1)"
-          >Anterior</ion-button
-        >
+        <ion-button
+          data-testid="pagina-anterior"
+          size="small"
+          appTooltip="Página anterior"
+          aria-label="Página anterior"
+          [disabled]="pagina() <= 1"
+          (click)="irA(pagina() - 1)"
+          ><ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon
+        ></ion-button>
         <ion-note data-testid="info-pagina">Página {{ pagina() }} de {{ paginas() }} · {{ total() }} ofertas</ion-note>
         <ion-button
           data-testid="pagina-siguiente"
           size="small"
+          appTooltip="Página siguiente"
+          aria-label="Página siguiente"
           [disabled]="pagina() >= paginas()"
           (click)="irA(pagina() + 1)"
-          >Siguiente</ion-button
-        >
+          ><ion-icon slot="icon-only" name="chevron-forward-outline"></ion-icon
+        ></ion-button>
       </div>
     </ion-content>
   `,
   styles: `
-    .filtros,
+    .controles {
+      margin-bottom: 12px;
+    }
+    .resumen,
     .paginacion {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 12px;
+    }
+    .paginacion {
+      justify-content: center;
+      margin-top: 12px;
+      margin-bottom: 72px;
     }
   `,
 })
@@ -140,9 +172,12 @@ export class HistorialPage {
   readonly cargando = signal(false);
   readonly items = computed(() => this.datos()?.items ?? []);
   readonly total = computed(() => this.datos()?.total ?? 0);
+  readonly claveFechas = signal(0);
+  readonly filtrosActivos = computed(() => Object.values(this.filtros()).filter((v) => !!v).length);
   readonly paginas = computed(() => totalPaginas(this.total(), TAMANO_PAGINA));
 
   constructor() {
+    addIcons({ chevronBackOutline, chevronForwardOutline, downloadOutline });
     this.api.obtenerCatalogos().subscribe((c) => this.catalogos.set(c));
     this.cargar();
   }
@@ -153,6 +188,11 @@ export class HistorialPage {
   }
   fijar(campo: keyof FiltrosHistorial, valor: string | null | undefined): void {
     this.filtros.update((f) => ({ ...f, [campo]: valor ?? '' }));
+    this.reiniciar();
+  }
+  limpiarFiltros(): void {
+    this.filtros.set({});
+    this.claveFechas.update((k) => k + 1);
     this.reiniciar();
   }
   irA(pagina: number): void {

@@ -7,30 +7,55 @@ import {
   IonSelect,
   IonSelectOption,
   IonSpinner,
+  IonIcon,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
+import { BarraFiltrosComponent } from '../compartido/barra-filtros.component';
 import type { RangoFechas } from '../compartido/filtro-fechas.component';
 import { FiltroFechasComponent } from '../compartido/filtro-fechas.component';
+import { fechaHoraCl } from '../compartido/formato-fecha';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { PaginaAuditoria } from '../core/modelos';
 
 import type { FiltrosAuditoria } from './consulta';
 import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } from './consulta';
 
+/** «45 entidades»; con `+` si el backend truncó la lista. */
+export function textoEntidades(n: number, truncadas: boolean): string {
+  return `${n}${truncadas ? '+' : ''} ${n === 1 ? 'entidad' : 'entidades'}`;
+}
+
 /** §10.12 / §11.1 Registro de auditoría (solo jefa). */
 @Component({
   selector: 'app-auditoria',
-  imports: [IonContent, IonSelect, IonSelectOption, IonInput, IonButton, IonNote, IonSpinner, FiltroFechasComponent],
+  imports: [
+    IonIcon,
+    TooltipDirective,
+    IonContent,
+    IonSelect,
+    IonSelectOption,
+    IonInput,
+    IonButton,
+    IonNote,
+    IonSpinner,
+    FiltroFechasComponent,
+    BarraFiltrosComponent,
+  ],
   template: `
     <ion-content class="ion-padding">
-      <h1>Auditoría</h1>
-      <div class="filtros">
-        <app-filtro-fechas (cambio)="cambiarFechas($event)" />
+      <app-barra-filtros class="filtros" [activos]="filtrosActivos()" (limpiar)="limpiarFiltros()">
+        @for (k of [claveFechas()]; track k) {
+          <app-filtro-fechas (cambio)="cambiarFechas($event)" />
+        }
         <ion-input
           label="Usuario (id)"
           labelPlacement="floating"
           fill="outline"
           data-testid="filtro-usuario"
+          [value]="filtros().usuario_id"
           inputmode="numeric"
           (ionInput)="fijar('usuario_id', $any($event).detail.value)"
         ></ion-input>
@@ -40,6 +65,7 @@ import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } f
           fill="outline"
           data-testid="filtro-paciente"
           placeholder="PAC-001"
+          [value]="filtros().paciente_id"
           (ionInput)="fijar('paciente_id', $any($event).detail.value)"
         ></ion-input>
         <ion-select
@@ -47,6 +73,7 @@ import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } f
           labelPlacement="floating"
           fill="outline"
           data-testid="filtro-accion"
+          [value]="filtros().accion"
           (ionChange)="fijar('accion', $any($event).detail.value)"
         >
           <ion-select-option value="">Todas</ion-select-option>
@@ -54,12 +81,12 @@ import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } f
             <ion-select-option [value]="a.valor">{{ a.etiqueta }}</ion-select-option>
           }
         </ion-select>
-      </div>
+      </app-barra-filtros>
 
       @if (cargando()) {
         <ion-spinner />
       }
-      <table data-testid="tabla-auditoria">
+      <table class="tabla-datos" data-testid="tabla-auditoria">
         <thead>
           <tr>
             <th>Registrado</th>
@@ -74,18 +101,25 @@ import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } f
         <tbody>
           @for (e of items(); track e.id) {
             <tr>
-              <td>{{ e.registrado_en }}</td>
-              <td>{{ e.usuario_id ?? '—' }}</td>
-              <td>{{ etiqueta(e.accion) }}</td>
-              <td>{{ e.interaccion }}</td>
-              <td>{{ e.metodo_http }} {{ e.ruta }}</td>
-              <td>{{ e.http_status }}</td>
-              <td>
-                @for (en of e.entidades; track $index) {
-                  <span>{{ en.tipo }}/{{ en.id }} </span>
-                }
-                @if (e.entidades_truncadas) {
-                  <span>…</span>
+              <td data-label="Registrado">{{ fechaHora(e.registrado_en) }}</td>
+              <td data-label="Usuario">{{ e.usuario?.nombre ?? '—' }}</td>
+              <td data-label="Acción">{{ etiqueta(e.accion) }}</td>
+              <td data-label="Interacción">{{ e.interaccion }}</td>
+              <td data-label="Ruta">{{ e.metodo_http }} {{ e.ruta }}</td>
+              <td data-label="Estado">{{ e.http_status }}</td>
+              <td data-label="Entidades">
+                @if (e.entidades.length > 0) {
+                  <details>
+                    <summary>{{ textoEntidades(e.entidades.length, e.entidades_truncadas) }}</summary>
+                    @for (en of e.entidades; track $index) {
+                      <span>{{ en.tipo }}/{{ en.id }} </span>
+                    }
+                    @if (e.entidades_truncadas) {
+                      <span>…</span>
+                    }
+                  </details>
+                } @else {
+                  —
                 }
               </td>
             </tr>
@@ -98,39 +132,42 @@ import { ACCIONES, construirConsultaAuditoria, etiquetaAccion, TAMANO_PAGINA } f
       </table>
 
       <div class="paginacion">
-        <ion-button data-testid="pagina-anterior" size="small" [disabled]="pagina() <= 1" (click)="irA(pagina() - 1)"
-          >Anterior</ion-button
-        >
+        <ion-button
+          data-testid="pagina-anterior"
+          size="small"
+          appTooltip="Página anterior"
+          aria-label="Página anterior"
+          [disabled]="pagina() <= 1"
+          (click)="irA(pagina() - 1)"
+          ><ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon
+        ></ion-button>
         <ion-note data-testid="info-pagina">Página {{ pagina() }} de {{ paginas() }} · {{ total() }} eventos</ion-note>
         <ion-button
           data-testid="pagina-siguiente"
           size="small"
+          appTooltip="Página siguiente"
+          aria-label="Página siguiente"
           [disabled]="pagina() >= paginas()"
           (click)="irA(pagina() + 1)"
-          >Siguiente</ion-button
-        >
+          ><ion-icon slot="icon-only" name="chevron-forward-outline"></ion-icon
+        ></ion-button>
       </div>
     </ion-content>
   `,
   styles: `
-    .filtros,
+    .filtros {
+      margin-bottom: 12px;
+    }
     .paginacion {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 12px;
+      justify-content: center;
+      margin: 12px 0 72px;
     }
     table {
-      width: 100%;
-      border-collapse: collapse;
       font-size: 0.85rem;
-    }
-    th,
-    td {
-      text-align: left;
-      padding: 4px 8px;
-      border-bottom: 1px solid var(--ion-color-light-shade);
     }
   `,
 })
@@ -139,15 +176,20 @@ export class AuditoriaPage {
 
   protected readonly acciones = ACCIONES;
   protected readonly etiqueta = etiquetaAccion;
+  protected readonly fechaHora = fechaHoraCl;
+  protected readonly textoEntidades = textoEntidades;
   readonly filtros = signal<FiltrosAuditoria>({});
   readonly pagina = signal(1);
   readonly datos = signal<PaginaAuditoria | null>(null);
   readonly cargando = signal(false);
+  readonly claveFechas = signal(0);
+  readonly filtrosActivos = computed(() => Object.values(this.filtros()).filter((v) => !!v).length);
   readonly items = computed(() => this.datos()?.items ?? []);
   readonly total = computed(() => this.datos()?.total ?? 0);
   readonly paginas = computed(() => Math.max(1, Math.ceil(this.total() / TAMANO_PAGINA)));
 
   constructor() {
+    addIcons({ chevronBackOutline, chevronForwardOutline });
     this.cargar();
   }
 
@@ -157,6 +199,11 @@ export class AuditoriaPage {
   }
   fijar(campo: keyof FiltrosAuditoria, valor: string | null | undefined): void {
     this.filtros.update((f) => ({ ...f, [campo]: valor ?? '' }));
+    this.reiniciar();
+  }
+  limpiarFiltros(): void {
+    this.filtros.set({});
+    this.claveFechas.update((k) => k + 1);
     this.reiniciar();
   }
   irA(pagina: number): void {

@@ -68,6 +68,35 @@ describe('HistorialPage', () => {
   });
 });
 
+describe('HistorialPage (rediseño)', () => {
+  function montar() {
+    const cat = { centros: [], especialidades: [] } as unknown as Catalogos;
+    const pagina: PaginaOfertas = { total: 7, pagina: 1, tamano: 50, items: [] };
+    const listarOfertas = vi.fn().mockReturnValue(of(pagina));
+    TestBed.configureTestingModule({
+      providers: [{ provide: ApiService, useValue: { obtenerCatalogos: () => of(cat), listarOfertas } }],
+    });
+    const f = TestBed.createComponent(HistorialPage);
+    f.detectChanges();
+    return { f, el: f.nativeElement as HTMLElement, listarOfertas };
+  }
+  it('usa barra-filtros y deja «Exportar CSV» junto al total', () => {
+    const { el } = montar();
+    expect(el.querySelector('app-barra-filtros')).not.toBeNull();
+    const resumen = el.querySelector('[data-testid="resumen-resultados"]') as HTMLElement;
+    expect(resumen.textContent).toContain('7');
+    expect(resumen.querySelector('[data-testid="exportar-csv"]')).not.toBeNull();
+    expect(el.querySelector('app-barra-filtros [data-testid="exportar-csv"]')).toBeNull();
+  });
+  it('limpiar filtros reinicia la consulta', () => {
+    const { f, listarOfertas } = montar();
+    f.componentInstance.fijar('respuesta', 'acepta');
+    f.componentInstance.limpiarFiltros();
+    expect(listarOfertas).toHaveBeenLastCalledWith({ pagina: 1, tamano: 50 });
+    expect(f.componentInstance.filtrosActivos()).toBe(0);
+  });
+});
+
 describe('exportación CSV', () => {
   it('nombra el archivo con la fecha del sistema', () => {
     expect(nombreExportacion(new Date(2026, 11, 5))).toBe('ofertas_2026-12-05.csv');

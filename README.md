@@ -30,6 +30,7 @@ Todos los comandos se ejecutan desde la raíz del repositorio en Git Bash:
 | `python scripts/tareas.py demo` | Recorre el guion D27 contra la API real (`api` levantada e `import` hecho) |
 | `python scripts/tareas.py test-front` | Corre las pruebas unitarias (Vitest, `ng test --no-watch`) |
 | `python scripts/tareas.py build-front` | Compila el frontend para producción |
+| `npm --prefix frontend run test:e2e` | Pruebas E2E con Playwright en 390, 820 y 1440 px, con la API mockeada (no necesita backend ni BD). Primera vez: `cd frontend && npx playwright install chromium` (`docs/sprints/mejora-ui/evidencias/issue-45.md`) |
 
 Orden de la primera ejecución: `backend-install` → `db-crear` → `migrate` → `import` → `api`. `db-crear` necesita PostgreSQL local y `POSTGRES_PASSWORD` en el `.env` de la raíz, que no se versiona (D66).
 
@@ -39,9 +40,11 @@ Lint del frontend: `npm --prefix frontend run lint` (ESLint, tipos e2e y Prettie
 
 El proxy de `npm start` envía `/api` a http://localhost:$NOSHOW_API_PORT (8000 por defecto). El simulador del Sprint 1 fue retirado (D61): el frontend siempre usa la API real.
 
+Puerto en el equipo de desarrollo (Mejora UI): el 8000 lo ocupaba otro servicio (`WinError 10013`). El cambio local a 8001 en `scripts/tareas.py`, `frontend/proxy.conf.json` y `frontend/angular.json` **no está commiteado** en la rama, y la variable `NOSHOW_API_PORT` no existe en el código. Pendiente de decidir (D94 pendiente de verificar).
+
 ## Decisiones
 
-Registro completo en `docs/DECISIONES.md`: K1–K5 (proceso del kit), D26–D50 (Sprint 1) y D51–D93 (Sprint 2). Las principales del frontend:
+Registro completo en `docs/DECISIONES.md`: K1–K5 (proceso del kit), D26–D50 (Sprint 1), D51–D93 (Sprint 2) y D95–D104 (Mejora UI). Las principales del frontend:
 
 - **D26:** reloj simulado en 16-12-2026 12:00 (-03:00). El LEEME prevalece sobre las 08:00 de §9.
 - **D27:** guion de demo §14.7 corregido (CIT-0068, CIT-0069 y PAC-052).
@@ -58,6 +61,15 @@ Sprint 2 (D51–D93):
 - **D63:** el CSV de ofertas neutraliza los valores que empiezan con `=`, `+`, `-` o `@`.
 - **D64:** reloj inicial 16-12-2026 12:00 (-03:00). El reporte de importación se escribe en `data/`, lo que contradice la regla de no modificar `data/`; la revisión lo dejó como hallazgo diferido.
 - **D92 y D93:** al aceptar una oferta se revalida que la persona siga en lista activa (corrección de la revisión). La identidad por cabecera `X-Usuario-Id` es un riesgo aceptado solo para datos ficticios de la demo.
+
+Mejora UI (D95–D104, `docs/sprints/mejora-ui/INFORME.md`):
+
+- **D95:** fuentes locales con `@fontsource` (Montserrat e Inter), sin modo oscuro y foco visible.
+- **D96 y D97:** Agenda y Cupo sin `ion-list`; `barra-filtros` proyecta el mismo contenido en fila o en modal móvil.
+- **D98:** «Confirmó» como única acción primaria en Recordatorios; «Exportar CSV» junto al total en Historial.
+- **D99:** el menú se guarda en `noshow.menu` y parte colapsado entre 768 y 991 px.
+- **D101 y D102:** §11.3 soporta desde 360 px; §11.4 muestra conteos en los chips y 3 indicadores.
+- **D103 y D104:** E2E con API mockeada en 390, 820 y 1440 px; retiro de `src/app/mock/*` y `useMock` tras la revisión.
 
 Las decisiones D1–D25 están en `docs/spec/19-registro-de-decisiones-y-supuestos.md`.
 
@@ -80,6 +92,14 @@ Recortes del Sprint 2 (`docs/sprints/sprint-2/INFORME.md`):
 - Mensajes específicos para `OFERTA_PENDIENTE_EXISTENTE` y `CUPO_NO_DISPONIBLE` (D90, opcionales).
 - Hallazgos medios y bajos de la revisión sin decisión del usuario (`docs/sprints/sprint-2/REVISION.md`), entre ellos el reloj editable por ambos roles y el reloj en memoria con un solo worker.
 - Riesgo aceptado: identidad solo por cabecera `X-Usuario-Id` (D93).
+
+Recortes de Mejora UI (`docs/sprints/mejora-ui/INFORME.md`):
+
+- Recorrido en navegador real a 390, 820 y 1440 px: pendiente.
+- Sin prueba E2E de persistencia del menú tras recargar ni de navegación por teclado; sin prueba de ≥ 4 citas visibles en 1366×768 (exigidas por el PLAN §UI-8).
+- Criterios visuales de Agenda, Cupo, Historial y Panel: no verificados automáticamente.
+- Backend y contrato `modelos.ts`↔OpenAPI: no ejecutados en la verificación del sprint.
+- Hallazgos de revisión B3 (`aria-describedby` del tooltip) y B5 (íconos sin uso) diferidos.
 
 Recortes del Sprint 1 (heredados):
 
@@ -108,3 +128,13 @@ Validación del Sprint 2:
 - Verificación por comandos: 303 pruebas de backend (más 2 de rendimiento), 104 de frontend, demo D27 14/14 pasos, cobertura de dominio y servicios del 97 % y p95 de 53,2 ms con 5.000 personas (`docs/sprints/sprint-2/VERIFICACION.md`).
 - Errores de la IA detectados: aceptación de oferta sin revalidar la lista de espera (corregida); dos issues con pruebas escritas junto con el código y sin fase roja (`docs/sprints/sprint-2/evidencias/issue-24.md` e `issue-29.md`); reporte de importación escrito en `data/` (D64).
 - Correcciones del usuario: ninguna registrada en `docs/proceso/CORRECCIONES.md`; la bitácora no detecta commits del usuario en la rama.
+
+Mejora UI (rediseño de la interfaz, spec §23) se generó con el mismo ciclo en la rama `mejora-ui`. Planificación en modo plan; implementación, revisión y verificación con los modelos de `.claude/`; documentación en Haiku. El modelo efectivo por solicitud no queda registrado (pendiente de verificar).
+
+Validación de Mejora UI (`docs/sprints/mejora-ui/`):
+
+- Revisión: 12 hallazgos (2 altos, 5 medios, 5 bajos); 10 corregidos y 2 diferidos (B3 y B5) (`docs/sprints/mejora-ui/REVISION.md`).
+- Verificación: lint sin errores, build sin warnings de presupuesto, 150/150 pruebas unitarias y 39/39 E2E en tres anchos (`docs/sprints/mejora-ui/VERIFICACION.md`).
+- Errores de la IA detectados: dos altos de la UI-3 (rail de 72 px bajo 768 px y zoom bloqueado, WCAG 1.4.4), corregidos; Auditoría con 31 px de desborde a 820 px, corregido; el issue #41 se escribió con sus pruebas sin fase roja.
+- Correcciones del usuario: 5 registradas en la bitácora (menú colapsable e íconos, tooltip, menú que no se expandía, orden de issues y aprobación de corregir medios y bajos). Ninguna quedó en `docs/proceso/CORRECCIONES.md`.
+- Registro incompleto: `docs/proceso/cambios.jsonl` tiene 2 ediciones de Claude en la rama, frente a 219 archivos cambiados (causa pendiente de verificar).

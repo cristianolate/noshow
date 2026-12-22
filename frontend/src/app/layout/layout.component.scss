@@ -6,6 +6,9 @@
 .contenido {
   position: relative;
   flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
 }
 .usuario {
   margin: 0 12px;
@@ -21,4 +24,121 @@
 ion-item.activo {
   --background: var(--ion-color-light);
   font-weight: 600;
+}
+.marca-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  min-height: 56px;
+  overflow: hidden;
+}
+.logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+.marca {
+  font-family: var(--app-font-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 200px;
+  opacity: 1;
+  transition:
+    max-width 600ms ease,
+    opacity 400ms ease;
+}
+.etiqueta {
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 200px;
+  opacity: 1;
+  transition:
+    max-width 600ms ease,
+    opacity 400ms ease;
+}
+/* Menú contraído: solo íconos y logo (rail de 72 px); el contenido ocupa el resto. */
+ion-menu {
+  transition:
+    width 600ms ease,
+    min-width 600ms ease,
+    max-width 600ms ease;
+}
+ion-menu ion-icon {
+  font-size: 28px;
+  transition: font-size 600ms ease;
+}
+/* Rail contraído solo con el menú fijo (≥ 768 px); en móvil el panel superpuesto conserva su ancho. */
+@media (min-width: 768px) {
+  ion-split-pane.colapsado {
+    --side-width: 72px;
+    --side-min-width: 72px;
+    --side-max-width: 72px;
+  }
+  ion-split-pane.colapsado ion-menu {
+    --width: 72px;
+    --min-width: 72px;
+    --max-width: 72px;
+  }
+  ion-split-pane.colapsado .marca,
+  ion-split-pane.colapsado .etiqueta {
+    max-width: 0;
+    opacity: 0;
+  }
+  ion-split-pane.colapsado ion-menu ion-icon {
+    font-size: 34px;
+  }
+}
+ion-menu ion-item {
+  --padding-start: 19px;
+  --inner-padding-end: 0;
+}
+/* Colapsar/expandir solo tiene sentido con el menú fijo (≥ 768 px); en móvil es un panel superpuesto */
+.alternar-menu {
+  display: none;
+  margin: 0 auto;
+}
+@media (min-width: 768px) {
+  .alternar-menu {
+    display: block;
+  }
+}
+.alternar-menu ion-icon {
+  font-size: 26px;
+}
+/* Barra superior: bajo 768 px solo ☰, título y avatar (el resto va en el popover) */
+.solo-movil {
+  display: none;
+}
+@media (max-width: 767px) {
+  .solo-escritorio {
+    display: none;
+  }
+  .solo-movil {
+    display: inline-block;
+  }
+}
+.popover-usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 16px;
+}
+/* Foco visible en todo el menú y la barra (teclado) */
+ion-menu ion-item:focus-visible,
+ion-menu ion-button:focus-visible,
+ion-menu-button:focus-visible,
+ion-button:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: -2px;
+}
+[data-testid='ver-tour'] {
+  --border-radius: 12px;
+}
+.principal {
+  min-width: 0;
 }

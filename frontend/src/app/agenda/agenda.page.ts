@@ -6,24 +6,34 @@ import {
   IonButton,
   IonChip,
   IonContent,
-  IonItem,
-  IonItemDivider,
-  IonLabel,
-  IonList,
   IonNote,
   IonSearchbar,
   IonSegment,
   IonSegmentButton,
   IonSelect,
   IonSelectOption,
-  IonSpinner,
   ToastController,
+  IonIcon,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  checkmarkOutline,
+  walkOutline,
+  medkitOutline,
+  personRemoveOutline,
+  closeOutline,
+  ellipseOutline,
+} from 'ionicons/icons';
 
-import { ESTADOS_CITA, EstadoChipComponent, infoEstado } from '../compartido/estado-chip.component';
+import { BarraFiltrosComponent } from '../compartido/barra-filtros.component';
+import { ChipsEstadoComponent } from '../compartido/chips-estado.component';
+import { EstadoChipComponent } from '../compartido/estado-chip.component';
+import type { EstadoVista } from '../compartido/estado-vista.component';
+import { EstadoVistaComponent } from '../compartido/estado-vista.component';
 import { fechaCl } from '../compartido/formato-fecha';
 import { KpiCardComponent } from '../compartido/kpi-card.component';
 import { RiesgoBadgeComponent } from '../compartido/riesgo-badge.component';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { Agenda, AgruparPor, Catalogos, Cita, EstadoCita, GrupoAgenda, MotivoCancelacion } from '../core/modelos';
 import { RelojService } from '../core/reloj.service';
@@ -34,14 +44,20 @@ import { avisoTrasTransicion, botonesAccion, horaCl } from './acciones';
 
 export const INTERVALO_AGENDA_MS = 60_000;
 
+const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
+  confirmada: 'checkmark-outline',
+  llego: 'walk-outline',
+  atendida: 'medkit-outline',
+  no_asistio: 'person-remove-outline',
+  cancelada: 'close-outline',
+};
+
 @Component({
   selector: 'app-agenda',
   imports: [
+    IonIcon,
+    TooltipDirective,
     IonContent,
-    IonList,
-    IonItem,
-    IonItemDivider,
-    IonLabel,
     IonNote,
     IonButton,
     IonChip,
@@ -50,14 +66,16 @@ export const INTERVALO_AGENDA_MS = 60_000;
     IonSegment,
     IonSegmentButton,
     IonSearchbar,
-    IonSpinner,
     EstadoChipComponent,
+    BarraFiltrosComponent,
+    ChipsEstadoComponent,
+    EstadoVistaComponent,
     RiesgoBadgeComponent,
     KpiCardComponent,
   ],
   template: `
     <ion-content class="ion-padding">
-      <div class="controles">
+      <app-barra-filtros class="controles" [activos]="filtrosActivos()" (limpiar)="limpiarFiltros()">
         <ion-select
           label="Fecha"
           labelPlacement="floating"
@@ -87,104 +105,176 @@ export const INTERVALO_AGENDA_MS = 60_000;
           <ion-segment-button value="box">Por box</ion-segment-button>
         </ion-segment>
         <ion-searchbar
-          placeholder="Buscar por paciente_id"
+          placeholder="Buscar por código de paciente"
           data-testid="buscador"
           (ionInput)="busqueda.set(($any($event).detail.value ?? '').toString())"
         ></ion-searchbar>
-      </div>
+      </app-barra-filtros>
 
-      <div class="chips" data-testid="filtro-estados">
-        @for (e of estados; track e) {
-          <ion-chip
-            [outline]="!estadosActivos().has(e)"
-            [color]="info(e).color"
-            [attr.data-testid]="'filtro-' + e"
-            (click)="alternarEstado(e)"
-            >{{ info(e).etiqueta }}</ion-chip
-          >
-        }
-      </div>
+      <app-chips-estado
+        [conteos]="agenda()?.resumen?.por_estado ?? {}"
+        [activos]="estadosActivos()"
+        (alternar)="alternarEstado($event)"
+      />
 
-      @if (error()) {
-        <p data-testid="error">No se pudo cargar la agenda.</p>
-      } @else if (agenda() === null) {
-        <ion-spinner />
-      } @else {
-        <div class="resumen" data-testid="resumen">
-          <app-kpi-card titulo="Total de citas" [valor]="agenda()!.resumen.total" />
-          @for (e of estados; track e) {
-            <app-kpi-card [titulo]="info(e).etiqueta" [valor]="agenda()!.resumen.por_estado[e] ?? 0" />
-          }
-          <app-kpi-card titulo="Cupos abiertos" [valor]="agenda()!.resumen.cupos_abiertos" />
-          <app-kpi-card titulo="Pacientes en riesgo" [valor]="agenda()!.resumen.pacientes_en_riesgo" />
-        </div>
+      <app-estado-vista
+        [estado]="vista()"
+        testidError="error"
+        testidVacio="agenda-vacia"
+        mensajeError="No se pudo cargar la agenda."
+        mensajeVacio="Este centro no tiene agenda cargada para esta fecha. Los datos de demostración solo incluyen agenda del centro CEN-01; elige otro centro o fecha para ver citas."
+        (reintentar)="reintentar()"
+      >
+        @if (agenda()) {
+          <div class="kpi-grid" data-testid="resumen">
+            <app-kpi-card titulo="Total de citas" icono="stats-chart-outline" [valor]="agenda()!.resumen.total" />
+            <app-kpi-card
+              titulo="Pacientes en riesgo"
+              icono="alert-circle-outline"
+              tono="danger"
+              [valor]="agenda()!.resumen.pacientes_en_riesgo"
+            />
+            <app-kpi-card
+              titulo="Cupos abiertos"
+              icono="hourglass-outline"
+              tono="success"
+              [valor]="agenda()!.resumen.cupos_abiertos"
+            />
+          </div>
 
-        @if (agenda()!.resumen.total === 0) {
-          <p data-testid="agenda-vacia">
-            Este centro no tiene agenda cargada para esta fecha. Los datos de demostración solo incluyen agenda del
-            centro CEN-01; elige otro centro o fecha para ver citas.
-          </p>
-        } @else {
-          <ion-list>
+          <div class="lista">
             @for (g of gruposFiltrados(); track g.clave) {
-              <ion-item-divider color="light" data-testid="grupo">
-                <ion-label>{{ g.etiqueta }}</ion-label>
-              </ion-item-divider>
+              <div class="grupo" data-testid="grupo">{{ g.etiqueta }}</div>
               @for (c of g.citas; track c.cita_id) {
-                <ion-item data-testid="cita" [attr.data-cita]="c.cita_id" lines="full">
-                  <ion-label>
-                    <h3>
+                <div class="cita" data-testid="cita" [attr.data-cita]="c.cita_id">
+                  <div class="cita-datos">
+                    <strong class="cita-titulo">
                       {{ hora(c.fecha_hora) }}–{{ hora(c.fecha_hora_fin) }} · {{ c.paciente.paciente_id }}
                       <app-riesgo-badge [riesgo]="c.riesgo_inasistencia" />
                       @if (c.origen === 'recuperada') {
                         <ion-chip color="success" data-testid="recuperada">Recuperada</ion-chip>
                       }
-                    </h3>
-                    <p [attr.title]="'N231 ' + c.especialidad.codigo">
+                    </strong>
+                    <span class="cita-detalle" [attr.title]="'N231 ' + c.especialidad.codigo">
                       {{ c.especialidad.glosa }} · {{ agruparPor() === 'box' ? c.profesional_id : c.box }}
                       @if (c.tipo_consulta) {
                         · {{ c.tipo_consulta.glosa }}
                       }
-                    </p>
-                  </ion-label>
-                  <app-estado-chip [estado]="c.estado" slot="end" />
-                  @if (c.cupo; as cupo) {
-                    <ion-chip slot="end" data-testid="chip-cupo" (click)="irACupo(cupo.cupo_id)"
-                      >Cupo: {{ cupo.estado }}</ion-chip
-                    >
-                  }
-                  @for (b of botones(c); track b.destino) {
-                    <ion-button
-                      slot="end"
-                      size="small"
-                      [color]="b.color"
-                      [attr.data-testid]="'accion-' + b.destino"
-                      (click)="accionar(c, b)"
-                      >{{ b.etiqueta }}</ion-button
-                    >
-                  }
-                </ion-item>
+                    </span>
+                  </div>
+                  <div class="cita-acciones">
+                    <app-estado-chip [estado]="c.estado" />
+                    @if (c.cupo; as cupo) {
+                      <ion-chip data-testid="chip-cupo" (click)="irACupo(cupo.cupo_id)"
+                        >Cupo: {{ cupo.estado }}</ion-chip
+                      >
+                    }
+                    @for (b of botones(c); track b.destino) {
+                      <ion-button
+                        class="btn-icono"
+                        size="small"
+                        [color]="b.color"
+                        [attr.data-testid]="'accion-' + b.destino"
+                        [appTooltip]="b.etiqueta"
+                        [attr.aria-label]="b.etiqueta"
+                        (click)="accionar(c, b)"
+                      >
+                        <ion-icon slot="icon-only" [name]="icono(b.destino)"></ion-icon>
+                      </ion-button>
+                    }
+                  </div>
+                </div>
               }
             }
-          </ion-list>
+          </div>
           @if (gruposFiltrados().length === 0) {
             <ion-note>Ninguna cita coincide con los filtros.</ion-note>
           }
         }
-      }
+      </app-estado-vista>
     </ion-content>
   `,
   styles: `
-    .controles,
-    .chips,
-    .resumen {
-      display: flex;
-      flex-wrap: wrap;
+    .controles {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 8px;
       align-items: center;
     }
-    .controles ion-select {
-      min-width: 200px;
+    @media (min-width: 768px) {
+      .controles {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 992px) {
+      .controles {
+        grid-template-columns: 180px minmax(180px, 1fr) auto minmax(220px, 1.2fr);
+      }
+    }
+    .controles ion-searchbar {
+      padding: 0;
+    }
+    .lista {
+      background: #fff;
+      border-radius: var(--app-radio, 8px);
+      box-shadow: var(--app-sombra, 0 1px 4px rgba(0, 0, 0, 0.12));
+      overflow: hidden;
+    }
+    .grupo {
+      padding: 6px 16px;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      background: var(--app-primary-soft, #f1eaf6);
+      color: var(--ion-color-primary);
+    }
+    .cita {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 6px 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .cita-datos {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .cita-titulo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .cita-detalle {
+      font-size: 0.8125rem;
+      color: var(--ion-color-medium-shade, #5c5c5c);
+    }
+    .cita-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .cita-acciones ion-chip {
+      margin: 0;
+    }
+    .btn-icono {
+      --padding-start: 0;
+      --padding-end: 0;
+      width: 36px;
+      height: 36px;
+      margin: 0;
+    }
+    @media (max-width: 767px) {
+      .cita {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cita-acciones {
+        justify-content: flex-start;
+      }
     }
   `,
 })
@@ -197,8 +287,6 @@ export class AgendaPage implements OnDestroy {
   private readonly toasts = inject(ToastController);
   private temporizador: ReturnType<typeof setInterval> | null = null;
 
-  protected readonly estados = ESTADOS_CITA;
-  protected readonly info = infoEstado;
   protected readonly fechaCl = fechaCl;
   protected readonly hora = horaCl;
 
@@ -233,7 +321,12 @@ export class AgendaPage implements OnDestroy {
       .filter((g) => g.citas.length > 0);
   });
 
+  icono(destino: EstadoCita): string {
+    return ICONOS_ACCION[destino] ?? 'ellipse-outline';
+  }
+
   constructor() {
+    addIcons({ checkmarkOutline, walkOutline, medkitOutline, personRemoveOutline, closeOutline, ellipseOutline });
     this.api.obtenerCatalogos().subscribe({
       next: (cat) => {
         this.catalogos.set(cat);
@@ -276,6 +369,25 @@ export class AgendaPage implements OnDestroy {
     this.agruparPor.set(a);
     this.cargar();
   }
+  readonly vista = computed<EstadoVista>(() => {
+    if (this.error()) return 'error';
+    const a = this.agenda();
+    if (a === null) return 'cargando';
+    return a.resumen.total === 0 ? 'vacio' : 'datos';
+  });
+
+  readonly filtrosActivos = computed(() => (this.busqueda().trim() ? 1 : 0) + this.estadosActivos().size);
+
+  limpiarFiltros(): void {
+    this.busqueda.set('');
+    this.estadosActivos.set(new Set());
+  }
+
+  reintentar(): void {
+    this.error.set(false);
+    this.cargar();
+  }
+
   alternarEstado(e: EstadoCita): void {
     const s = new Set(this.estadosActivos());
     if (!s.delete(e)) s.add(e);

@@ -1,0 +1,129 @@
+{
+  "sprint": "ui",
+  "nombre": "Rediseño de la UI",
+  "milestone": "Mejora UI",
+  "rama": "mejora-ui",
+  "issues": [
+    {
+      "clave": "UI-1",
+      "titulo": "Corregir usuario en Auditoría",
+      "cuerpo": "## Contexto\nEl backend envía `usuario: {usuario_id, nombre}` y el frontend lee `usuario_id`, por eso la columna Usuario siempre muestra «—». Ajustar `modelos.ts` y `auditoria.page.ts` (§23, Auditoría).\n\n## Criterios de aceptación\n- [ ] La columna Usuario muestra el nombre\n- [ ] La fecha se muestra como `21-12-2026 20:02`\n- [ ] «Entidades» muestra la cantidad («45 entidades») y se despliega al pulsar\n- [ ] La prueba de contrato `modelos.ts`↔OpenAPI sigue en verde\n\n## Pruebas esperadas\n- `auditoria.spec.ts`: nombre, formato de fecha y conteo de entidades\n- `backend/tests/contrato/test_contrato_frontend.py`\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:bug",
+        "prioridad:alta"
+      ],
+      "depende_de": [],
+      "tamano": "S",
+      "numero": 38
+    },
+    {
+      "clave": "UI-2",
+      "titulo": "Tema, tipografía y estilos globales",
+      "cuerpo": "## Contexto\nPaleta del §23 como variables en `theme/variables.scss` (ningún componente con hexadecimales propios), Montserrat 600 en títulos e Inter 400/600 en el resto instaladas localmente, espaciado de 4 px, radio de 8 px, una sombra, sin modo oscuro y accesibilidad (contraste 4,5:1, foco visible).\n\n## Criterios de aceptación\n- [ ] Variables primary/secondary/tertiary (con rgb/shade/tint), `--app-accent`, `--app-primary-hover`, `--app-primary-soft`, fondo y texto según §23\n- [ ] Fuentes locales sin CDN\n- [ ] Se quita `dark.system.css` y `color-scheme: light dark`\n- [ ] Botones sin mayúsculas sostenidas; foco visible; áreas táctiles ≥ 44 px\n- [ ] Se elimina la regla que oculta el usuario en móvil\n\n## Pruebas esperadas\n- Prueba de variables del tema y de ausencia de modo oscuro\n- Cálculo de contraste en la evidencia\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [],
+      "tamano": "M",
+      "numero": 39
+    },
+    {
+      "clave": "UI-3",
+      "titulo": "Layout, menú colapsable y barra superior",
+      "cuerpo": "## Contexto\nMenú con tres comportamientos según el ancho sobre el `ion-split-pane` actual: < 768 px oculto con ☰; 768–991 px solo íconos (72 px) expandible; ≥ 992 px 240 px colapsable a 72 px. Barra superior con título, reloj, «Ver tour» y usuario; bajo 768 px avatar con popover.\n\n## Criterios de aceptación\n- [ ] El menú se colapsa y expande, y recuerda el estado al recargar (`localStorage` `noshow.menu`, con `try/catch`)\n- [ ] Botón «Colapsar menú»/«Expandir menú» con `aria-expanded`\n- [ ] Todo el menú se usa con teclado y muestra foco visible\n- [ ] Título y acceso a usuario, reloj y tour en los tres anchos; el reloj conserva «(simulado)»\n- [ ] Contenido con ancho máximo de 1.280 px centrado\n\n## Pruebas esperadas\n- `layout.spec.ts`: alternar, persistencia, `localStorage` que falla, `aria-expanded`\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "UI-2"
+      ],
+      "tamano": "M",
+      "numero": 40
+    },
+    {
+      "clave": "UI-4",
+      "titulo": "Componentes compartidos",
+      "cuerpo": "## Contexto\nComponentes en `frontend/src/app/compartido/`: `barra-filtros`, `kpi-card` en grilla, `chips-estado`, `estado-chip` informativo, `tabla-datos` (tarjetas bajo 768 px), `filtro-fechas` en una fila y estados de vista (cargando, vacío, error con «Reintentar», con datos).\n\n## Criterios de aceptación\n- [ ] `barra-filtros`: una fila en ≥ 768 px; en móvil «Filtros (n)» abre un modal; incluye «Limpiar»\n- [ ] `chips-estado` con contador y `aria-pressed`; conserva `filtro-estados` y `filtro-<estado>`\n- [ ] KPIs en grilla de 2 columnas en móvil y 3 o más en escritorio\n- [ ] `tabla-datos`: tabla en ≥ 768 px y tarjetas etiqueta–valor bajo 768 px\n- [ ] Toda vista con datos define cargando, vacío, error y con datos\n\n## Pruebas esperadas\n- `compartido.spec.ts` ampliado\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:feature",
+        "prioridad:media"
+      ],
+      "depende_de": [
+        "UI-2"
+      ],
+      "tamano": "M",
+      "numero": 41
+    },
+    {
+      "clave": "UI-5",
+      "titulo": "Agenda y Cupo",
+      "cuerpo": "## Contexto\nRediseño de Agenda y Cupo con los componentes compartidos (§23).\n\n## Criterios de aceptación\n- [ ] Agenda: fecha, centro, agrupación y búsqueda en una fila en ≥ 992 px\n- [ ] Agenda: 3 indicadores (Total de citas, Pacientes en riesgo, Cupos abiertos)\n- [ ] Agenda: conteos por estado en los chips («Atendida 39»)\n- [ ] Agenda: en 1366 × 768 se ven al menos 4 citas sin desplazar\n- [ ] Agenda: búsqueda «Buscar por código de paciente»\n- [ ] Agenda: en móvil las acciones van bajo los datos, sin cortarse\n- [ ] Cupo: cabecera resumida en una tarjeta; «Ofrecer a …» es la única acción primaria\n- [ ] Cupo: candidatos en tarjetas en móvil con la primera destacada\n- [ ] Cupo: «Aceptó», «Rechazó» y «No contestó» apiladas bajo 768 px\n\n## Pruebas esperadas\n- `agenda.spec.ts` y `cupo.spec.ts` ajustados\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:feature",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "UI-3",
+        "UI-4"
+      ],
+      "tamano": "L",
+      "numero": 42
+    },
+    {
+      "clave": "UI-6",
+      "titulo": "Recordatorios e Historial",
+      "cuerpo": "## Contexto\nRediseño de Recordatorios e Historial de ofertas (§23).\n\n## Criterios de aceptación\n- [ ] Recordatorios: cada fila muestra prioridad, hora, paciente, especialidad, motivo y último intento\n- [ ] Recordatorios: «Confirmó» es la acción principal; las otras dos son secundarias\n- [ ] Historial: usa `barra-filtros`; «Exportar CSV» junto al total de resultados\n- [ ] Historial: la paginación no queda cortada por el pie\n\n## Pruebas esperadas\n- `recordatorios.spec.ts` e `historial.spec.ts` ajustados\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:feature",
+        "prioridad:media"
+      ],
+      "depende_de": [
+        "UI-3",
+        "UI-4"
+      ],
+      "tamano": "M",
+      "numero": 43
+    },
+    {
+      "clave": "UI-7",
+      "titulo": "Panel, Auditoría y Selección de usuario",
+      "cuerpo": "## Contexto\nRediseño de Panel, Auditoría y Selección de usuario (§23).\n\n## Criterios de aceptación\n- [ ] Panel: indicadores en grilla alineada\n- [ ] Panel: gráficos con la paleta del tema, adaptados al ancho y de dos en dos en ≥ 1200 px\n- [ ] Auditoría: `tabla-datos` y `barra-filtros`\n- [ ] Selección de usuario: tarjetas centradas (máx. 480 px) con nombre, rol e ícono\n\n## Pruebas esperadas\n- `panel.spec.ts`, `auditoria.spec.ts` y `seleccionar-usuario.spec.ts` ajustados\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "tipo:feature",
+        "prioridad:media"
+      ],
+      "depende_de": [
+        "UI-1",
+        "UI-4"
+      ],
+      "tamano": "M",
+      "numero": 44
+    },
+    {
+      "clave": "UI-8",
+      "titulo": "Pruebas responsive, tour y actualización de §11",
+      "cuerpo": "## Contexto\nPlaywright en 390, 820 y 1440 px con API mockeada (`page.route` + fixtures), reemplazo de `e2e/app.spec.ts` (aún busca el texto de la plantilla de Ionic), recorrido del tour en ambos roles con el menú expandido y colapsado, y actualización de §11 (soporte ≥ 360 px y conteos en los chips) con decisiones desde D95.\n\n## Criterios de aceptación\n- [ ] Cada pantalla cumple sus criterios en 390, 820 y 1440 px sin desplazamiento horizontal\n- [ ] El tour se recorre completo en ambos roles con el menú expandido y colapsado\n- [ ] Pruebas unitarias, lint y build en verde\n- [ ] Decisiones D95+ registradas y §11 actualizada\n\n## Pruebas esperadas\n- `e2e/*.spec.ts` con proyectos de 390, 820 y 1440 px\n\n## Fuera de alcance\nCambios de API, base de datos o reglas R1–R7. Logo o marca de UC CHRISTUS. Se conservan todos los `data-testid` y `data-cita`.\n\nPlan: `docs/sprints/mejora-ui/PLAN.md` · Spec: `docs/spec/23-rediseno-ui.md`",
+      "etiquetas": [
+        "frontend",
+        "pruebas",
+        "prioridad:alta"
+      ],
+      "depende_de": [
+        "UI-5",
+        "UI-6",
+        "UI-7"
+      ],
+      "tamano": "M",
+      "numero": 45
+    }
+  ]
+}

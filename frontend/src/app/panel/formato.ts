@@ -34,13 +34,21 @@ export function construirConsultaPanel(f: FiltrosPanelUi): ConsultaPanel {
   return c;
 }
 
+/** Colores de los gráficos: los mismos de `theme/variables.scss` (Chart.js no resuelve variables CSS). */
+export const PALETA = {
+  primario: '#671e75',
+  secundario: '#1f66c1',
+  terciario: '#0f766e',
+  alerta: '#b45309',
+} as const;
+
 export function datosSerieDiaria(serie: SerieDiariaItem[]): ChartData<'bar'> {
   return {
     labels: serie.map((s) => s.fecha.slice(8, 10) + '-' + s.fecha.slice(5, 7)),
     datasets: [
-      { label: 'Liberados', data: serie.map((s) => s.liberados), backgroundColor: '#3880ff' },
-      { label: 'Recuperados', data: serie.map((s) => s.recuperados), backgroundColor: '#2dd36f' },
-      { label: 'Perdidos', data: serie.map((s) => s.perdidos), backgroundColor: '#eb445a' },
+      { label: 'Liberados', data: serie.map((s) => s.liberados), backgroundColor: PALETA.secundario },
+      { label: 'Recuperados', data: serie.map((s) => s.recuperados), backgroundColor: PALETA.terciario },
+      { label: 'Perdidos', data: serie.map((s) => s.perdidos), backgroundColor: PALETA.alerta },
     ],
   };
 }
@@ -48,6 +56,6 @@ export function datosSerieDiaria(serie: SerieDiariaItem[]): ChartData<'bar'> {
 export function datosCausas(causas: CausaPerdidaItem[]): ChartData<'bar'> {
   return {
     labels: causas.map((c) => c.etiqueta),
-    datasets: [{ label: 'Cantidad', data: causas.map((c) => c.cantidad), backgroundColor: '#ffc409' }],
+    datasets: [{ label: 'Cantidad', data: causas.map((c) => c.cantidad), backgroundColor: PALETA.primario }],
   };
 }

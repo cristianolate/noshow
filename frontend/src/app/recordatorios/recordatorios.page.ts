@@ -1,8 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { IonButton, IonContent, IonInput, IonNote, IonSpinner } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonInput, IonNote, IonSpinner, IonIcon } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { checkmarkCircleOutline, callOutline, chatbubbleEllipsesOutline } from 'ionicons/icons';
 
 import { fechaCl, fechaHoraCl } from '../compartido/formato-fecha';
 import { RiesgoBadgeComponent } from '../compartido/riesgo-badge.component';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { RecordatorioItem, ResultadoRecordatorio, UltimoRecordatorio } from '../core/modelos';
 
@@ -22,10 +25,9 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
 /** §13 Recordatorios priorizados (S2). Solo secretaria (guard en la ruta). */
 @Component({
   selector: 'app-recordatorios',
-  imports: [IonContent, IonButton, IonInput, IonNote, IonSpinner, RiesgoBadgeComponent],
+  imports: [IonIcon, TooltipDirective, IonContent, IonButton, IonInput, IonNote, IonSpinner, RiesgoBadgeComponent],
   template: `
     <ion-content class="ion-padding">
-      <h1>Recordatorios priorizados</h1>
       <p data-testid="leyenda-orden">{{ leyenda }}</p>
       <ion-input
         label="Fecha"
@@ -49,21 +51,41 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
           <span class="prio" data-testid="prioridad">{{ it.prioridad_recordatorio }}</span>
           <app-riesgo-badge [riesgo]="it.riesgo_inasistencia" />
           <div class="datos">
-            <strong>{{ hora(it.fecha_hora) }} · {{ it.paciente.paciente_id }}</strong>
+            <strong
+              ><span data-testid="hora">{{ hora(it.fecha_hora) }}</span> · {{ it.paciente.paciente_id }}</strong
+            >
             <span>{{ it.especialidad.glosa }}</span>
             <ion-note data-testid="motivo">{{ it.motivo }}</ion-note>
             <ion-note data-testid="ultimo-intento">Último intento: {{ textoUltimo(it.ultimo_recordatorio) }}</ion-note>
           </div>
           <div class="acciones">
-            <ion-button data-testid="btn-confirmo" size="small" (click)="registrar(it, 'confirma')"
-              >Confirmó</ion-button
+            <ion-button
+              data-testid="btn-confirmo"
+              class="primaria"
+              size="small"
+              fill="solid"
+              aria-label="Confirmó"
+              (click)="registrar(it, 'confirma')"
+              ><ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>Confirmó</ion-button
             >
-            <ion-button data-testid="btn-no-contesto" size="small" fill="outline" (click)="registrar(it, 'no_contesta')"
-              >No contestó</ion-button
-            >
-            <ion-button data-testid="btn-mensaje" size="small" fill="outline" (click)="registrar(it, 'mensaje_dejado')"
-              >Dejé mensaje</ion-button
-            >
+            <ion-button
+              data-testid="btn-no-contesto"
+              size="small"
+              appTooltip="No contestó"
+              aria-label="No contestó"
+              fill="outline"
+              (click)="registrar(it, 'no_contesta')"
+              ><ion-icon slot="icon-only" name="call-outline"></ion-icon
+            ></ion-button>
+            <ion-button
+              data-testid="btn-mensaje"
+              size="small"
+              appTooltip="Dejé mensaje"
+              aria-label="Dejé mensaje"
+              fill="outline"
+              (click)="registrar(it, 'mensaje_dejado')"
+              ><ion-icon slot="icon-only" name="chatbubble-ellipses-outline"></ion-icon
+            ></ion-button>
           </div>
         </div>
       }
@@ -75,7 +97,7 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
       gap: 12px;
       align-items: center;
       flex-wrap: wrap;
-      padding: 8px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--ion-color-light-shade, #ddd);
     }
     .prio {
@@ -91,6 +113,15 @@ export function textoUltimo(u: UltimoRecordatorio | null): string {
     .acciones {
       display: flex;
       gap: 6px;
+      align-items: center;
+    }
+    @media (max-width: 767px) {
+      .acciones {
+        width: 100%;
+      }
+      .primaria {
+        flex: 1;
+      }
     }
   `,
 })
@@ -105,6 +136,7 @@ export class RecordatoriosPage {
   readonly cargando = signal(false);
 
   constructor() {
+    addIcons({ checkmarkCircleOutline, callOutline, chatbubbleEllipsesOutline });
     this.cargar();
   }
 

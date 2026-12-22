@@ -11,8 +11,9 @@ import {
   IonToolbar,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { timeOutline } from 'ionicons/icons';
+import { closeOutline, timeOutline } from 'ionicons/icons';
 
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { RelojService } from '../core/reloj.service';
 
 import { formatearReloj } from './formato-reloj';
@@ -20,12 +21,30 @@ import { formatearReloj } from './formato-reloj';
 /** Muestra `ahora` y, si `editable`, permite fijar la hora o reiniciarla (§11.3). */
 @Component({
   selector: 'app-reloj-sistema',
-  imports: [IonButton, IonButtons, IonContent, IonDatetime, IonHeader, IonIcon, IonModal, IonTitle, IonToolbar],
+  imports: [
+    TooltipDirective,
+    IonButton,
+    IonButtons,
+    IonContent,
+    IonDatetime,
+    IonHeader,
+    IonIcon,
+    IonModal,
+    IonTitle,
+    IonToolbar,
+  ],
   template: `
     @if (reloj(); as r) {
       <span class="reloj-texto" data-testid="reloj-texto">{{ texto() }}</span>
       @if (r.editable) {
-        <ion-button fill="clear" size="small" data-testid="cambiar-hora" aria-label="Cambiar hora" (click)="abrir()">
+        <ion-button
+          fill="clear"
+          size="small"
+          data-testid="cambiar-hora"
+          aria-label="Cambiar hora"
+          appTooltip="Cambiar hora"
+          (click)="abrir()"
+        >
           <ion-icon slot="icon-only" name="time-outline" aria-hidden="true"></ion-icon>
         </ion-button>
         <ion-modal [isOpen]="abierto()" (didDismiss)="abierto.set(false)">
@@ -34,7 +53,9 @@ import { formatearReloj } from './formato-reloj';
               <ion-toolbar>
                 <ion-title>Hora del sistema</ion-title>
                 <ion-buttons slot="end">
-                  <ion-button (click)="abierto.set(false)">Cerrar</ion-button>
+                  <ion-button appTooltip="Cerrar" aria-label="Cerrar" (click)="abierto.set(false)"
+                    ><ion-icon slot="icon-only" name="close-outline"></ion-icon
+                  ></ion-button>
                 </ion-buttons>
               </ion-toolbar>
             </ion-header>
@@ -74,7 +95,7 @@ export class RelojSistemaComponent {
   });
 
   constructor() {
-    addIcons({ timeOutline });
+    addIcons({ timeOutline, closeOutline });
   }
 
   abrir(): void {

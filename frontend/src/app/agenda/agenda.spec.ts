@@ -100,6 +100,11 @@ describe('AgendaPage', () => {
     resumen: { total: 0, por_estado: {}, cupos_abiertos: 0, pacientes_en_riesgo: 0 },
     grupos: [],
   });
+  const conCitas = (): Agenda => ({
+    ...vacia('CEN-01'),
+    resumen: { total: 2, por_estado: { atendida: 1, agendada: 1 }, cupos_abiertos: 3, pacientes_en_riesgo: 1 },
+    grupos: [{ clave: 'PRO-01', etiqueta: 'PRO-01', citas: [cita('atendida', []), cita('agendada', ['confirmada'])] }],
+  });
 
   beforeEach(() => {
     localStorage.removeItem(CLAVE_USUARIO);
@@ -134,6 +139,42 @@ describe('AgendaPage', () => {
     fixture.detectChanges();
     const vacio = fixture.nativeElement.querySelector('[data-testid="agenda-vacia"]');
     expect(vacio?.textContent).toContain('no tiene agenda');
+    fixture.destroy();
+  });
+
+  it('muestra 3 indicadores, conteos en los chips y el buscador por código de paciente', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        {
+          provide: ApiService,
+          useValue: { obtenerCatalogos: () => of(catalogos), obtenerAgenda: () => of(conCitas()) },
+        },
+        {
+          provide: RelojService,
+          useValue: {
+            reloj: () => ({ ahora: ANTES, fecha_referencia: '2026-12-16', modo: 'simulado', editable: true }),
+            refrescar: () => undefined,
+          },
+        },
+      ],
+    });
+    TestBed.inject(UsuarioService).seleccionar(sec);
+    const fixture = TestBed.createComponent(AgendaPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('[data-testid="resumen"] app-kpi-card').length).toBe(3);
+    const atendida = el.querySelector('[data-testid="filtro-atendida"]');
+    expect(atendida?.textContent).toContain('Atendida');
+    expect(atendida?.textContent).toContain('1');
+    expect(atendida?.getAttribute('aria-pressed')).toBe('false');
+    expect(el.querySelector('[data-testid="buscador"]')?.getAttribute('placeholder')).toBe(
+      'Buscar por código de paciente',
+    );
+    expect(el.querySelectorAll('[data-testid="cita"]').length).toBe(2);
     fixture.destroy();
   });
 });

@@ -1,3 +1,4 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
@@ -59,7 +60,68 @@ describe('LayoutComponent', () => {
     return fx.nativeElement as HTMLElement;
   }
 
-  afterEach(() => localStorage.clear());
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  const boton = (el: HTMLElement) => el.querySelector('[data-testid="alternar-menu-lateral"]') as HTMLElement;
+
+  it('el botón alterna Colapsar/Expandir con aria-expanded', () => {
+    localStorage.setItem('noshow.menu', 'expandido');
+    const el = montar('jefa', true);
+    expect(boton(el).getAttribute('aria-label')).toBe('Colapsar menú');
+    expect(boton(el).getAttribute('aria-expanded')).toBe('true');
+    boton(el).click();
+    TestBed.inject(ApplicationRef).tick();
+    expect(boton(el).getAttribute('aria-label')).toBe('Expandir menú');
+    expect(boton(el).getAttribute('aria-expanded')).toBe('false');
+    expect(el.querySelector('ion-split-pane')?.classList.contains('colapsado')).toBe(true);
+  });
+
+  it('persiste la preferencia en localStorage (noshow.menu)', () => {
+    localStorage.setItem('noshow.menu', 'expandido');
+    const el = montar('jefa', true);
+    boton(el).click();
+    expect(localStorage.getItem('noshow.menu')).toBe('colapsado');
+    boton(el).click();
+    expect(localStorage.getItem('noshow.menu')).toBe('expandido');
+  });
+
+  it('recuerda el estado al recargar', () => {
+    localStorage.setItem('noshow.menu', 'colapsado');
+    const el = montar('jefa', true);
+    expect(el.querySelector('ion-split-pane')?.classList.contains('colapsado')).toBe(true);
+    expect(boton(el).getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('si localStorage falla, el menú sigue funcionando', () => {
+    const original = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, k: string, v: string) {
+      if (k === 'noshow.menu') throw new Error('cuota');
+      original.call(this, k, v);
+    });
+    const el = montar('jefa', true);
+    expect(() => boton(el).click()).not.toThrow();
+    expect(boton(el).getAttribute('aria-label')).toBeTruthy();
+  });
+
+  it('si leer localStorage falla, usa el valor por defecto', () => {
+    const original = Storage.prototype.getItem;
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(function (this: Storage, k: string) {
+      if (k === 'noshow.menu') throw new Error('bloqueado');
+      return original.call(this, k);
+    });
+    const el = montar('jefa', true);
+    expect(boton(el)).not.toBeNull();
+  });
+
+  it('ofrece usuario y tour en la barra y un botón de avatar para móvil', () => {
+    const el = montar('jefa', true);
+    expect(el.querySelector('[data-testid="usuario"]')?.textContent).toContain('Usuaria Prueba');
+    expect(el.querySelector('[data-testid="ver-tour"]')).not.toBeNull();
+    expect(el.querySelector('[data-testid="avatar-usuario"]')).not.toBeNull();
+  });
 
   it('muestra reloj, pie, usuario y menú del rol', () => {
     const el = montar('jefa', true);

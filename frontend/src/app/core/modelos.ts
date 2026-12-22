@@ -441,7 +441,7 @@ export interface EventoAuditoria {
   id: number;
   registrado_en: string;
   momento_sistema: string;
-  usuario_id: number | null;
+  usuario: UsuarioRef | null;
   accion: AccionAuditoria;
   interaccion: string;
   metodo_http: string;

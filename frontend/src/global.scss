@@ -1,4 +1,4 @@
-@import "driver.js/dist/driver.css";
+@import 'driver.js/dist/driver.css';
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
@@ -11,31 +11,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
-
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /* Responsive (≥ 768 px): tablas con desplazamiento horizontal en pantallas angostas */
 table,
@@ -44,8 +33,72 @@ ion-grid {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* KPIs en grilla: 2 columnas en móvil, 3 o más en escritorio (§23) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (min-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+/* tabla-datos: tabla desde 768 px; bajo 768 px cada fila es una tarjeta etiqueta–valor (usa data-label en td) */
+table.tabla-datos {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  border-collapse: collapse;
+}
+table.tabla-datos th,
+table.tabla-datos td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  overflow-wrap: anywhere; /* rutas y códigos largos no ensanchan la tabla (820 px con menú de íconos) */
+}
 @media (max-width: 767px) {
-  .usuario {
-    display: none;
+  table.tabla-datos,
+  table.tabla-datos tbody,
+  table.tabla-datos tr,
+  table.tabla-datos td {
+    display: block;
+  }
+  table.tabla-datos thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  table.tabla-datos tr {
+    margin-bottom: 8px;
+    background: #fff;
+    border-radius: var(--app-radio, 8px);
+    box-shadow: var(--app-sombra, 0 1px 4px rgba(0, 0, 0, 0.12));
+  }
+  table.tabla-datos td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  table.tabla-datos td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--ion-color-medium-shade, #5c5c5c);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

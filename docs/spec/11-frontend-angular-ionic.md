@@ -30,12 +30,12 @@ Ruta inicial tras elegir usuario: secretaria → `/agenda`; jefa → `/panel`.
 - `ion-split-pane` con `ion-menu` lateral: Agenda, Recordatorios (secretaria), Historial de ofertas, Panel (jefa), Auditoría (jefa), Cambiar usuario.
 - Pie de página fijo: «Datos 100 % ficticios · Prototipo sin autenticación real · API FHIR R4: /api/fhir/metadata».
 - Barra superior: nombre de la página, componente `reloj-sistema` (muestra `ahora` como `Mié 16-12-2026 09:12 (simulado)` y botón que abre `ion-modal` con `ion-datetime` para fijar la hora y botón «Reiniciar»), nombre y rol del usuario.
-- Diseño pensado para escritorio (secretaria en su puesto) y usable en tablet (≥ 768 px).
+- Diseño responsive desde 360 px (D101, spec 23): menú oculto bajo 768 px (☰ sobre el contenido), solo íconos de 768 a 991 px y expandido desde 992 px, colapsable con preferencia en `localStorage` (`noshow.menu`). Bajo 768 px la barra superior deja ☰, título y un avatar que abre un popover con usuario, rol, reloj y «Ver tour».
 
 ### 11.4 Página Agenda (HU1, HU2)
 
 - Controles: selector de fecha (`ion-datetime` en popover, limitado a `fechas_con_agenda` + fecha de referencia), selector de centro (`ion-select`), `ion-segment` «Por profesional | Por box», buscador por `paciente_id`, filtro por estado (chips múltiples).
-- Tarjetas resumen: total, por estado, cupos abiertos, pacientes en riesgo.
+- Indicadores: Total de citas, Pacientes en riesgo y Cupos abiertos. Los conteos por estado ya no son tarjetas: van dentro de los chips de filtro («Atendida 39»), D102.
 - Lista por grupo (`ion-list` con `ion-item-divider` por profesional/box). Cada cita muestra: hora inicio–fin, `paciente_id`, especialidad (glosa + código N231 en tooltip), box o profesional (el que no es el agrupador), tipo de consulta, `estado-chip` (color por estado), `riesgo-badge` (ícono de alerta naranjo «Riesgo de inasistencia» con tooltip: «2 inasistencias en 90 días: 05-10-2026, 20-11-2026»), badge «Recuperada» si `origen='recuperada'`.
 - Acciones (solo secretaria): botones generados **exclusivamente** desde `acciones_permitidas`:
   - `confirmada` → «Confirmar»; `llego` → «Llegó»; `atendida` → «Atendida»; `no_asistio` → «No asistió» (visible solo si `ahora >= fecha_hora`); `cancelada` → «Cancelar» abre `ion-alert` con radio de motivos + campo observación.
