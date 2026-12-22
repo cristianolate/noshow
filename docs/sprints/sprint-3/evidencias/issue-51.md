@@ -10,3 +10,7 @@
 **Para el usuario (PR):** en GitHub, Settings > Branches > regla de `main` > «Require status checks to pass» y marcar `backend`, `frontend` y `humo-compose`.
 
 **Decisiones:** D114.
+
+**Ejecución verde:** https://github.com/cristianolate/noshow/actions/runs/51013510314 (backend, frontend y humo-compose en success).
+
+**Hallazgos corregidos por el CI:** `ruff format` pendiente en 2 archivos; BD de CI en UTC rompía 2 pruebas (se fija `PGTZ=America/Santiago`); el `Caddyfile` de S3-02 tenía sintaxis inválida en `handle /api/*` (una línea) y Caddy no arrancaba. El humo ahora corre `alembic upgrade head` antes del `curl`.
