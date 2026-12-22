@@ -31,6 +31,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/noshow
       DATABASE_URL_TEST: postgresql+psycopg://postgres:postgres@localhost:5432/noshow_test
       CLOCK_MODE: simulado
+      PGTZ: America/Santiago
       DATA_DIR: ${{ github.workspace }}/data
     defaults:
       run:
