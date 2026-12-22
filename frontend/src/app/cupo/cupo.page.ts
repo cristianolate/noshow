@@ -55,11 +55,17 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
       @if (error()) {
         <p data-testid="error">No se pudo cargar el cupo.</p>
       } @else if (cupo(); as k) {
-        <section data-testid="cabecera">
-          <h2>{{ k.especialidad.glosa }} · {{ fechaHora(k.fecha_hora) }}</h2>
-          <p>{{ k.duracion_min }} min · {{ k.profesional_id }} · {{ k.box }} · cita de origen {{ k.cita_origen_id }}</p>
-          <ion-chip data-testid="estado-cupo">Cupo: {{ k.estado }}</ion-chip>
-          <ion-chip data-testid="cuenta-regresiva" color="medium">{{ cuenta() }}</ion-chip>
+        <section class="tarjeta cabecera" data-testid="cabecera">
+          <div>
+            <h2>{{ k.especialidad.glosa }} · {{ fechaHora(k.fecha_hora) }}</h2>
+            <p>
+              {{ k.duracion_min }} min · {{ k.profesional_id }} · {{ k.box }} · cita de origen {{ k.cita_origen_id }}
+            </p>
+          </div>
+          <div class="cabecera-chips">
+            <ion-chip data-testid="estado-cupo">Cupo: {{ k.estado }}</ion-chip>
+            <ion-chip data-testid="cuenta-regresiva" color="medium">{{ cuenta() }}</ion-chip>
+          </div>
         </section>
 
         @if (k.cita_recuperada; as rec) {
@@ -72,7 +78,7 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
         }
 
         @if (k.oferta_pendiente; as p) {
-          <section data-testid="oferta-en-curso">
+          <section class="tarjeta" data-testid="oferta-en-curso">
             <h3>Oferta en curso</h3>
             @if (ofertaPendiente(); as o) {
               <p>{{ o.paciente_id }} · {{ o.motivo }} · ofrecida {{ fechaHora(o.ofrecida_en) }}</p>
@@ -90,45 +96,48 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
               ></ion-textarea>
               <div class="respuestas">
                 <ion-button
-                  size="large"
+                  class="btn-resp"
                   color="success"
                   data-testid="resp-acepta"
                   appTooltip="Aceptó"
                   aria-label="Aceptó"
                   (click)="responder('acepta')"
-                  ><ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon
-                ></ion-button>
+                  ><ion-icon slot="start" name="checkmark-circle-outline"></ion-icon
+                  ><span class="txt">Aceptó</span></ion-button
+                >
                 <ion-button
-                  size="large"
+                  class="btn-resp"
                   color="danger"
                   data-testid="resp-rechaza"
                   appTooltip="Rechazó"
                   aria-label="Rechazó"
                   (click)="responder('rechaza')"
-                  ><ion-icon slot="icon-only" name="close-circle-outline"></ion-icon
-                ></ion-button>
+                  ><ion-icon slot="start" name="close-circle-outline"></ion-icon
+                  ><span class="txt">Rechazó</span></ion-button
+                >
                 <ion-button
-                  size="large"
+                  class="btn-resp"
                   color="medium"
                   data-testid="resp-no-contesta"
                   appTooltip="No contestó"
                   aria-label="No contestó"
                   (click)="responder('no_contesta')"
-                  ><ion-icon slot="icon-only" name="call-outline"></ion-icon
-                ></ion-button>
+                  ><ion-icon slot="start" name="call-outline"></ion-icon
+                  ><span class="txt">No contestó</span></ion-button
+                >
               </div>
             }
           </section>
         }
 
-        <section data-testid="a-quien-ofrecer">
+        <section class="tarjeta" data-testid="a-quien-ofrecer">
           <h3>A quién ofrecer</h3>
           @if (candidatos(); as c) {
             <p data-testid="criterio-orden">{{ c.criterio_orden }}</p>
             @if (c.candidatos.length === 0) {
               <ion-note data-testid="sin-candidatos">No hay candidatos elegibles.</ion-note>
             } @else {
-              <table data-testid="tabla-candidatos">
+              <table class="candidatos" data-testid="tabla-candidatos">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -143,13 +152,13 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
                 <tbody>
                   @for (f of c.candidatos; track f.lista_espera_id) {
                     <tr data-testid="fila-candidato" [class.destacada]="f.posicion === 1">
-                      <td>{{ f.posicion }}</td>
-                      <td>{{ f.paciente_id }}</td>
-                      <td>{{ f.prioridad }}</td>
-                      <td>{{ fechaIngreso(f.fecha_ingreso) }}</td>
-                      <td>{{ f.dias_en_espera }}</td>
-                      <td><app-riesgo-badge [riesgo]="f.riesgo_inasistencia" /></td>
-                      <td>{{ f.motivo }}</td>
+                      <td data-etiqueta="#">{{ f.posicion }}</td>
+                      <td data-etiqueta="Paciente">{{ f.paciente_id }}</td>
+                      <td data-etiqueta="Prioridad">{{ f.prioridad }}</td>
+                      <td data-etiqueta="Ingreso">{{ fechaIngreso(f.fecha_ingreso) }}</td>
+                      <td data-etiqueta="Días en espera">{{ f.dias_en_espera }}</td>
+                      <td data-etiqueta="Riesgo"><app-riesgo-badge [riesgo]="f.riesgo_inasistencia" /></td>
+                      <td data-etiqueta="Motivo">{{ f.motivo }}</td>
                     </tr>
                   }
                 </tbody>
@@ -173,16 +182,18 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
           }
           @if (puedeOfrecer(); as pac) {
             <ion-button
+              class="btn-ofrecer"
+              color="primary"
               data-testid="ofrecer"
               [appTooltip]="'Ofrecer a ' + pac"
               [attr.aria-label]="'Ofrecer a ' + pac"
               (click)="ofrecer()"
-              ><ion-icon slot="icon-only" name="send-outline"></ion-icon
-            ></ion-button>
+              ><ion-icon slot="start" name="send-outline"></ion-icon>Ofrecer a {{ pac }}</ion-button
+            >
           }
         </section>
 
-        <section>
+        <section class="tarjeta">
           <h3>Línea de tiempo de ofertas</h3>
           <app-tabla-ofertas [ofertas]="k.ofertas" />
         </section>
@@ -192,18 +203,37 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
     </ion-content>
   `,
   styles: `
+    .tarjeta {
+      background: #fff;
+      border-radius: var(--app-radio, 8px);
+      box-shadow: var(--app-sombra, 0 1px 4px rgba(0, 0, 0, 0.12));
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    .tarjeta h2,
+    .tarjeta h3,
+    .tarjeta p {
+      margin: 0 0 4px;
+    }
+    .cabecera {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .banner {
-      background: #2dd36f;
+      background: var(--ion-color-success);
       color: #000;
       padding: 12px;
-      border-radius: 6px;
+      border-radius: var(--app-radio, 8px);
       margin: 8px 0;
     }
     .banner-error {
       background: #fff3cd;
       color: #000;
       padding: 12px;
-      border-radius: 6px;
+      border-radius: var(--app-radio, 8px);
       margin: 8px 0;
     }
     .respuestas {
@@ -211,14 +241,79 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
       gap: 8px;
       flex-wrap: wrap;
     }
-    tr.destacada {
-      background: rgba(var(--ion-color-primary-rgb), 0.15);
-      font-weight: 600;
+    .btn-resp {
+      --padding-start: 0;
+      --padding-end: 0;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+    }
+    .btn-resp .txt {
+      display: none;
+    }
+    .btn-ofrecer {
+      margin: 8px 0 0;
+    }
+    @media (max-width: 767px) {
+      .respuestas {
+        flex-direction: column;
+      }
+      .btn-resp {
+        --padding-start: 12px;
+        --padding-end: 12px;
+        width: 100%;
+      }
+      .btn-resp .txt {
+        display: inline;
+      }
+      .btn-ofrecer {
+        width: 100%;
+      }
+    }
+    table.candidatos {
+      width: 100%;
+      border-collapse: collapse;
     }
     th,
     td {
-      padding: 4px 8px;
+      padding: 6px 8px;
       text-align: left;
+    }
+    tr.destacada {
+      background: var(--app-primary-soft, #f1eaf6);
+      font-weight: 600;
+    }
+    @media (max-width: 767px) {
+      table.candidatos thead {
+        position: absolute;
+        left: -9999px;
+      }
+      table.candidatos,
+      table.candidatos tbody,
+      table.candidatos tr,
+      table.candidatos td {
+        display: block;
+      }
+      table.candidatos tr {
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: var(--app-radio, 8px);
+        padding: 4px 8px;
+        margin-bottom: 8px;
+      }
+      table.candidatos tr.destacada {
+        border: 2px solid var(--ion-color-primary);
+      }
+      table.candidatos td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 0;
+      }
+      table.candidatos td::before {
+        content: attr(data-etiqueta);
+        font-weight: 400;
+        color: var(--ion-color-medium-shade, #5c5c5c);
+      }
     }
   `,
 })

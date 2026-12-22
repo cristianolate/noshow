@@ -6,10 +6,6 @@ import {
   IonButton,
   IonChip,
   IonContent,
-  IonItem,
-  IonItemDivider,
-  IonLabel,
-  IonList,
   IonNote,
   IonSearchbar,
   IonSegment,
@@ -59,10 +55,6 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
     IonIcon,
     TooltipDirective,
     IonContent,
-    IonList,
-    IonItem,
-    IonItemDivider,
-    IonLabel,
     IonNote,
     IonButton,
     IonChip,
@@ -108,7 +100,7 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
           <ion-segment-button value="box">Por box</ion-segment-button>
         </ion-segment>
         <ion-searchbar
-          placeholder="Buscar por paciente_id"
+          placeholder="Buscar por código de paciente"
           data-testid="buscador"
           (ionInput)="busqueda.set(($any($event).detail.value ?? '').toString())"
         ></ion-searchbar>
@@ -120,8 +112,13 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
             [outline]="!estadosActivos().has(e)"
             [color]="info(e).color"
             [attr.data-testid]="'filtro-' + e"
+            [attr.aria-pressed]="estadosActivos().has(e)"
+            role="button"
+            tabindex="0"
             (click)="alternarEstado(e)"
-            >{{ info(e).etiqueta }}</ion-chip
+            (keydown.enter)="alternarEstado(e)"
+            (keydown.space)="alternarEstado(e); $event.preventDefault()"
+            >{{ info(e).etiqueta }} {{ agenda()?.resumen?.por_estado?.[e] ?? 0 }}</ion-chip
           >
         }
       </div>
@@ -132,12 +129,19 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
         <ion-spinner />
       } @else {
         <div class="resumen" data-testid="resumen">
-          <app-kpi-card titulo="Total de citas" [valor]="agenda()!.resumen.total" />
-          @for (e of estados; track e) {
-            <app-kpi-card [titulo]="info(e).etiqueta" [valor]="agenda()!.resumen.por_estado[e] ?? 0" />
-          }
-          <app-kpi-card titulo="Cupos abiertos" [valor]="agenda()!.resumen.cupos_abiertos" />
-          <app-kpi-card titulo="Pacientes en riesgo" [valor]="agenda()!.resumen.pacientes_en_riesgo" />
+          <app-kpi-card titulo="Total de citas" icono="stats-chart-outline" [valor]="agenda()!.resumen.total" />
+          <app-kpi-card
+            titulo="Pacientes en riesgo"
+            icono="alert-circle-outline"
+            tono="danger"
+            [valor]="agenda()!.resumen.pacientes_en_riesgo"
+          />
+          <app-kpi-card
+            titulo="Cupos abiertos"
+            icono="hourglass-outline"
+            tono="success"
+            [valor]="agenda()!.resumen.cupos_abiertos"
+          />
         </div>
 
         @if (agenda()!.resumen.total === 0) {
@@ -146,51 +150,51 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
             centro CEN-01; elige otro centro o fecha para ver citas.
           </p>
         } @else {
-          <ion-list>
+          <div class="lista">
             @for (g of gruposFiltrados(); track g.clave) {
-              <ion-item-divider color="light" data-testid="grupo">
-                <ion-label>{{ g.etiqueta }}</ion-label>
-              </ion-item-divider>
+              <div class="grupo" data-testid="grupo">{{ g.etiqueta }}</div>
               @for (c of g.citas; track c.cita_id) {
-                <ion-item data-testid="cita" [attr.data-cita]="c.cita_id" lines="full">
-                  <ion-label>
-                    <h3>
+                <div class="cita" data-testid="cita" [attr.data-cita]="c.cita_id">
+                  <div class="cita-datos">
+                    <strong class="cita-titulo">
                       {{ hora(c.fecha_hora) }}–{{ hora(c.fecha_hora_fin) }} · {{ c.paciente.paciente_id }}
                       <app-riesgo-badge [riesgo]="c.riesgo_inasistencia" />
                       @if (c.origen === 'recuperada') {
                         <ion-chip color="success" data-testid="recuperada">Recuperada</ion-chip>
                       }
-                    </h3>
-                    <p [attr.title]="'N231 ' + c.especialidad.codigo">
+                    </strong>
+                    <span class="cita-detalle" [attr.title]="'N231 ' + c.especialidad.codigo">
                       {{ c.especialidad.glosa }} · {{ agruparPor() === 'box' ? c.profesional_id : c.box }}
                       @if (c.tipo_consulta) {
                         · {{ c.tipo_consulta.glosa }}
                       }
-                    </p>
-                  </ion-label>
-                  <app-estado-chip [estado]="c.estado" slot="end" />
-                  @if (c.cupo; as cupo) {
-                    <ion-chip slot="end" data-testid="chip-cupo" (click)="irACupo(cupo.cupo_id)"
-                      >Cupo: {{ cupo.estado }}</ion-chip
-                    >
-                  }
-                  @for (b of botones(c); track b.destino) {
-                    <ion-button
-                      slot="end"
-                      size="small"
-                      [color]="b.color"
-                      [attr.data-testid]="'accion-' + b.destino"
-                      [appTooltip]="b.etiqueta"
-                      [attr.aria-label]="b.etiqueta"
-                      (click)="accionar(c, b)"
-                    >
-                      <ion-icon slot="icon-only" [name]="icono(b.destino)"></ion-icon>
-                    </ion-button>
-                  }
-                </ion-item>
+                    </span>
+                  </div>
+                  <div class="cita-acciones">
+                    <app-estado-chip [estado]="c.estado" />
+                    @if (c.cupo; as cupo) {
+                      <ion-chip data-testid="chip-cupo" (click)="irACupo(cupo.cupo_id)"
+                        >Cupo: {{ cupo.estado }}</ion-chip
+                      >
+                    }
+                    @for (b of botones(c); track b.destino) {
+                      <ion-button
+                        class="btn-icono"
+                        size="small"
+                        [color]="b.color"
+                        [attr.data-testid]="'accion-' + b.destino"
+                        [appTooltip]="b.etiqueta"
+                        [attr.aria-label]="b.etiqueta"
+                        (click)="accionar(c, b)"
+                      >
+                        <ion-icon slot="icon-only" [name]="icono(b.destino)"></ion-icon>
+                      </ion-button>
+                    }
+                  </div>
+                </div>
               }
             }
-          </ion-list>
+          </div>
           @if (gruposFiltrados().length === 0) {
             <ion-note>Ninguna cita coincide con los filtros.</ion-note>
           }
@@ -199,16 +203,107 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
     </ion-content>
   `,
   styles: `
-    .controles,
-    .chips,
-    .resumen {
-      display: flex;
-      flex-wrap: wrap;
+    .controles {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 8px;
       align-items: center;
     }
-    .controles ion-select {
-      min-width: 200px;
+    @media (min-width: 768px) {
+      .controles {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 992px) {
+      .controles {
+        grid-template-columns: 180px minmax(180px, 1fr) auto minmax(220px, 1.2fr);
+      }
+    }
+    .controles ion-searchbar {
+      padding: 0;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 4px 0 8px;
+    }
+    .chips ion-chip {
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .resumen {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 575px) {
+      .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .lista {
+      background: #fff;
+      border-radius: var(--app-radio, 8px);
+      box-shadow: var(--app-sombra, 0 1px 4px rgba(0, 0, 0, 0.12));
+      overflow: hidden;
+    }
+    .grupo {
+      padding: 6px 16px;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      background: var(--app-primary-soft, #f1eaf6);
+      color: var(--ion-color-primary);
+    }
+    .cita {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 6px 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .cita-datos {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .cita-titulo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .cita-detalle {
+      font-size: 0.8125rem;
+      color: var(--ion-color-medium-shade, #5c5c5c);
+    }
+    .cita-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .cita-acciones ion-chip {
+      margin: 0;
+    }
+    .btn-icono {
+      --padding-start: 0;
+      --padding-end: 0;
+      width: 36px;
+      height: 36px;
+      margin: 0;
+    }
+    @media (max-width: 767px) {
+      .cita {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cita-acciones {
+        justify-content: flex-start;
+      }
     }
   `,
 })
