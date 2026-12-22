@@ -1,0 +1,29 @@
+# Revisión del Sprint 3 (rama `sprint-3-docs-deploy`)
+
+## Revisión 2026-12-22
+
+Alcance: `git diff main...HEAD` (CI/CD, Dockerfile, compose de producción, `deploy/*`, `scripts/fhir_validar.py`, endurecimiento #49). Referencias: §16, §22.8, D108–D120.
+Resultado: 0 críticos, 1 alto, 6 medios, 6 bajos. Sin secretos versionados (`.env.prod.example` solo trae marcadores `CAMBIAR_*`); `db` y `backend` no publican puertos; solo Caddy expone 80/443.
+
+| Severidad | Archivo:línea | Hallazgo | Corrección sugerida |
+|---|---|---|---|
+| alto | `.github/workflows/deploy.yml:37,39` | Los secretos `VM_SSH_KEY` y `VM_KNOWN_HOSTS` se interpolan con `${{ }}` dentro del script `run`. Es inyección de plantilla: si el valor trae comillas o `$(...)` se ejecuta en el runner, y GitHub no enmascara bien un secreto multilínea. | Pasarlos por `env:` del paso (`SSH_KEY: ${{ secrets.VM_SSH_KEY }}`) y usar `printf '%s\n' "$SSH_KEY"`; o usar `webfactory/ssh-agent`. |
+| medio | `deploy/setup-vm.sh:217` + `deploy.yml` (D109) | `deploy` está en el grupo `docker`, lo que equivale a root. Una filtración de la llave del CD da root en la VM, y la llave no tiene restricciones. | Restringir la entrada de `authorized_keys` (`restrict,from=...`) o usar un script forzado `command=` que haga pull, up y migrate. Documentar el riesgo residual. |
+| medio | `.github/workflows/deploy.yml:55` | El humo usa `https://$VM_HOST`. Si `VM_HOST` es la IP, el certificado de Caddy (sslip.io) no coincide y `curl -fsS` falla (D116 ya lo advierte). Tampoco se imprime el cuerpo de error. | Usar un secreto `VM_DOMINIO` (o `vars.DOMINIO`) para el humo, o `--resolve dominio:443:$VM_HOST`. |
+| medio | `deploy/Caddyfile:11` + `backend/Dockerfile:21` + `middleware_auditoria.py:41` | Detrás de Caddy, `request.client.host` es la IP interna del contenedor Caddy. uvicorn solo confía en `X-Forwarded-For` desde 127.0.0.1, así que `ip_origen` de la auditoría (§22.7, `AuditEvent.agent.network`) queda inútil. | Agregar `--proxy-headers --forwarded-allow-ips="*"` (la red del compose es privada, solo Caddy llega al backend) o fijar la IP de Caddy. |
+| medio | `backend/app/api/rutas_panel.py:26-27` (D111) | El tope de 366 días solo se evalúa si vienen `desde` y `hasta`. Con solo uno (o ninguno, según el servicio) el rango queda abierto, lo contrario de la intención de D111. Además `centro_id`, `paciente_id` y `estado` son cadenas sin largo máximo. | Resolver los valores por defecto antes de validar (o exigir ambos), y agregar prueba con un solo extremo. Limitar `max_length` en filtros. |
+| medio | `docker-compose.prod.yml:90` y `deploy/setup-vm.sh:245` | `APP_DB_PASSWORD` entra sin codificar en la URL: si trae `@ : / # %` rompe la conexión. El script de respaldo hace `. ./.env.prod`, que ejecuta o interpreta valores con `$`, espacios o comillas. | Documentar contraseñas solo alfanuméricas, o armar `DATABASE_URL` con la contraseña codificada. En el respaldo, leer solo las dos variables con `grep`/`sed` o pasar `--env-file`. |
+| medio | `docker-compose.prod.yml` / README (D108) | Sin autenticación real: `X-Usuario-Id` es suficiente, `/api/usuarios`, `PUT /sistema/reloj` y `/api/fhir/*` están públicos, y no hay límite de tasa. Es riesgo aceptado (D108) y los datos son ficticios, pero un cliente puede agotar la e2-micro. | Mantener D108. Agregar en Caddy un límite de tasa (plugin `rate_limit` o a nivel GCP) o `request_body max_size`, y registrar el riesgo en el README «Qué dejé fuera». |
+| bajo | `deploy/Caddyfile:5` | La CSP bloquea los CDN de Swagger, por lo que `/api/docs` (publicado) queda roto. Además `/api/docs` y `/api/openapi.json` quedan expuestos. | Deshabilitar docs en producción (`docs_url=None` con una variable) o servirlos con CSP propia. |
+| bajo | `deploy/setup-vm.sh:251` | Con `pipefail`, `ls -1t ... \| tail \| xargs` falla si aún no hay archivos. Los respaldos viven en la misma VM (sin copia externa) y quedan `.tmp` huérfanos si falla `pg_dump`. | Usar `find ... -mtime +7 -delete`, limpiar el `.tmp` con `trap`, y documentar la copia externa como pendiente. |
+| bajo | `deploy/setup-vm.sh:186,199` | No instala `rsync`, que el CD exige también en el servidor (`deploy.yml:45`). La llave GPG de Docker se descarga sin verificar la huella. | Agregar `rsync` a `apt-get install`; verificar la huella o usar el repositorio de Debian. |
+| bajo | `scripts/fhir_validar.py:30-31,58` | Descarga `validator_cli.jar` desde `latest` sin checksum ni versión fija. Es una dependencia de CI no reproducible, y `urlopen` acepta cualquier esquema (p. ej. `file://`) desde `FHIR_VALIDATOR_URL`/argv. | Fijar la versión y validar SHA-256; aceptar solo `https://`. |
+| bajo | `.github/workflows/*.yml`, `backend/Dockerfile:1,8`, `docker-compose.prod.yml` | Actions por etiqueta (`@v4`) y no por SHA; imágenes `python:3.11-slim`, `postgres:15-alpine` y `caddy:2-alpine` sin versión fija; sin `HEALTHCHECK` en el backend. El Dockerfile instala el wheel de la app y además copia `app/`. | Fijar por SHA o por versión menor, agregar `healthcheck` al backend (`/api/salud`) y quitar la copia duplicada de `app`. |
+| bajo | `.github/workflows/deploy.yml:3-7` | El CD se dispara en `push` a `main` sin esperar al CI ni usar un `environment` protegido. Hoy depende de que los checks sean requeridos (D114). | Usar `workflow_run` o un `environment: produccion` con aprobación. |
+
+### Apego a la spec y a las decisiones
+- §16.2/§16.3 cumplido: compose con límites de memoria, front compilado en Actions, Caddy con HTTPS y cabeceras (HSTS, nosniff, CSP, frame-ancestors).
+- D111: cumple en parte (ver hallazgo del tope de rango). `observacion` tiene `max_length=500` en las 4 rutas.
+- D113: rol NOSUPERUSER y valores pasados a `psql` con `:'var'` (sin concatenar SQL). Correcto.
+- D116: sin `StrictHostKeyChecking=no`; `known_hosts` fijo. Correcto.
+- No hay datos clínicos en logs, workflows ni scripts (el humo solo consulta `/api/salud`).

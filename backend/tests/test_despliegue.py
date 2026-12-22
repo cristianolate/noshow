@@ -75,6 +75,15 @@ def test_workflow_cd():
     assert "curl -fsS" in t
 
 
+def test_workflow_cd_no_interpola_secretos_en_run():
+    """Revisión S3: los secretos van por `env:` del paso, nunca dentro del script `run`."""
+    import re
+
+    t = _txt(".github/workflows/deploy.yml")
+    for bloque in re.findall(r"run: \|\n((?:\s{10}.*\n?)+)", t):
+        assert "${{" not in bloque, bloque
+
+
 def test_makefile_delgado_delega_en_tareas():
     """S3-06 / D112: cada objetivo del Makefile existe en tareas.py y se delega allí."""
     import re

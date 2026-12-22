@@ -32,11 +32,14 @@ jobs:
           npm ci
           npm run build
       - name: Configurar SSH
+        env:
+          SSH_KEY: ${{ secrets.VM_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VM_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/id_cd
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_cd
           chmod 600 ~/.ssh/id_cd
-          printf '%s\n' "${{ secrets.VM_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
       - name: Actualizar código en la VM
         run: |
           ssh -i ~/.ssh/id_cd "$VM_USER@$VM_HOST" "cd ~/noshow && git pull --ff-only"
