@@ -59,3 +59,4 @@ Estado: NO verificado completo hasta corregir las fallas 1 a 3.
 - Falla 2 (issues #49–#58 abiertos): se cierran en `/sprint-cerrar` tras el PR (la skill indica no cerrar issues antes).
 - Falla 3 (protección de `main`, checks `backend`, `frontend`, `humo-compose`): acción manual del usuario en GitHub (Settings > Branches).
 - Aclaración: el PR #59 fue la fusión de prueba del CD (Deploy en `main` en verde); `main` quedó en e15c574. La rama va 13 commits por delante, así que se necesita un PR nuevo.
+- **Aceptación del usuario (2026-12-22):** acepta avanzar a documentación con las fallas 2 (issues #49–#58 abiertos; se cierran en `/sprint-cerrar`) y 3 (protección de `main`; acción manual en GitHub) abiertas.
