@@ -137,3 +137,14 @@ def test_limite_de_tasa_y_tope_de_cuerpo_d121():
 def test_llave_del_cd_restringida_d125():
     assert "restrict" in _txt("deploy/setup-vm.sh")
     assert "grupo `docker`" in _txt("deploy/DESPLIEGUE.md")
+
+
+def test_build_prod_sin_css_critico_inline_d126():
+    """La CSP (`script-src 'self'`) bloquea el `onload` inline con que Angular carga el CSS."""
+    import json
+
+    conf = json.loads(_txt("frontend/angular.json"))
+    prod = conf["projects"]["app"]["architect"]["build"]["configurations"]["production"]
+    assert prod["optimization"]["styles"]["inlineCritical"] is False
+    assert "script-src 'self'" in _txt("deploy/Caddyfile")
+
