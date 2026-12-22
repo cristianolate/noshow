@@ -1,10 +1,10 @@
 // Tema noshow (spec §23). Todos los colores viven aquí; los componentes no usan hexadecimales propios.
-@import "driver.js/dist/driver.css";
+@import 'driver.js/dist/driver.css';
 
 // Fuentes locales (sin CDN): Montserrat 600 en títulos, Inter 400/600 en el resto.
-@import "@fontsource/montserrat/latin-600.css";
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-600.css";
+@import '@fontsource/montserrat/latin-600.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-600.css';
 
 :root {
   color-scheme: light;
@@ -43,8 +43,8 @@
   --ion-toolbar-background: #ffffff;
 
   // Tipografía, espaciado (múltiplos de 4 px), radio y sombra única
-  --ion-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --app-font-titulo: "Montserrat", "Inter", system-ui, sans-serif;
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-font-titulo: 'Montserrat', 'Inter', system-ui, sans-serif;
   --app-espacio-1: 4px;
   --app-espacio-2: 8px;
   --app-espacio-3: 12px;
@@ -72,6 +72,34 @@ ion-button {
   --border-radius: var(--app-radio);
   text-transform: none;
   min-height: 44px;
+}
+
+/* Botones de solo ícono: cuadrados (44 px; 56 px large). */
+ion-button:has(> ion-icon[slot='icon-only']) {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+ion-button[size='large']:has(> ion-icon[slot='icon-only']) {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+}
+
+/* Campos de formulario con la misma altura en toda la app. */
+ion-input,
+ion-select,
+ion-textarea {
+  min-height: 56px;
+}
+ion-select::part(container) {
+  min-height: 56px;
 }
 
 ion-button:hover {

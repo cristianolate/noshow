@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import {
   IonButton,
@@ -22,6 +22,10 @@ import {
 import { addIcons } from 'ionicons';
 import {
   calendarOutline,
+  chevronBackOutline,
+  chevronForwardOutline,
+  helpCircleOutline,
+  menuOutline,
   notificationsOutline,
   shieldCheckmarkOutline,
   statsChartOutline,
@@ -29,6 +33,7 @@ import {
   timeOutline,
 } from 'ionicons/icons';
 
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { RelojService } from '../core/reloj.service';
 import { UsuarioService } from '../core/usuario.service';
 import { TourService } from '../tour/tour.service';
@@ -61,6 +66,7 @@ import { RelojSistemaComponent } from './reloj-sistema.component';
     IonTitle,
     IonToolbar,
     RelojSistemaComponent,
+    TooltipDirective,
   ],
 })
 export class LayoutComponent implements OnInit {
@@ -69,10 +75,22 @@ export class LayoutComponent implements OnInit {
   readonly usuario = inject(UsuarioService).usuarioActual;
   private readonly tour = inject(TourService);
   readonly pie = PIE_FIJO;
+  /** Menú lateral contraído (se recuerda entre visitas). */
+  readonly colapsado = signal(localStorage.getItem('noshow.menu.colapsado') === '1');
+
+  alternarMenu(): void {
+    const v = !this.colapsado();
+    this.colapsado.set(v);
+    localStorage.setItem('noshow.menu.colapsado', v ? '1' : '0');
+  }
 
   constructor() {
     addIcons({
       calendarOutline,
+      chevronBackOutline,
+      chevronForwardOutline,
+      helpCircleOutline,
+      menuOutline,
       notificationsOutline,
       shieldCheckmarkOutline,
       statsChartOutline,
@@ -92,7 +110,8 @@ export class LayoutComponent implements OnInit {
 
   titulo(): string {
     const url = this.router.url;
-    return this.opciones().find((o) => url.startsWith(o.ruta))?.titulo ?? 'noshow';
+    const o = this.opciones().find((x) => url.startsWith(x.ruta));
+    return o?.tituloPagina ?? o?.titulo ?? 'No-Show';
   }
 
   verTour(): void {

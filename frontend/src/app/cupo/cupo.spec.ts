@@ -130,7 +130,7 @@ describe('CupoPage', () => {
 
   it('con cupo disponible muestra «Ofrecer a PAC-014»; con cupo recuperado lo oculta y muestra el banner', () => {
     const f = montar('secretaria', { ...cupoBase, estado: 'disponible', oferta_pendiente: null });
-    expect(q(f, 'ofrecer')?.textContent).toContain('Ofrecer a PAC-014');
+    expect(q(f, 'ofrecer')?.getAttribute('aria-label')).toBe('Ofrecer a PAC-014');
     f.destroy();
     TestBed.resetTestingModule();
     const rec = {

@@ -18,12 +18,23 @@ import {
   IonSelectOption,
   IonSpinner,
   ToastController,
+  IonIcon,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import {
+  checkmarkOutline,
+  walkOutline,
+  medkitOutline,
+  personRemoveOutline,
+  closeOutline,
+  ellipseOutline,
+} from 'ionicons/icons';
 
 import { ESTADOS_CITA, EstadoChipComponent, infoEstado } from '../compartido/estado-chip.component';
 import { fechaCl } from '../compartido/formato-fecha';
 import { KpiCardComponent } from '../compartido/kpi-card.component';
 import { RiesgoBadgeComponent } from '../compartido/riesgo-badge.component';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { Agenda, AgruparPor, Catalogos, Cita, EstadoCita, GrupoAgenda, MotivoCancelacion } from '../core/modelos';
 import { RelojService } from '../core/reloj.service';
@@ -34,9 +45,19 @@ import { avisoTrasTransicion, botonesAccion, horaCl } from './acciones';
 
 export const INTERVALO_AGENDA_MS = 60_000;
 
+const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
+  confirmada: 'checkmark-outline',
+  llego: 'walk-outline',
+  atendida: 'medkit-outline',
+  no_asistio: 'person-remove-outline',
+  cancelada: 'close-outline',
+};
+
 @Component({
   selector: 'app-agenda',
   imports: [
+    IonIcon,
+    TooltipDirective,
     IonContent,
     IonList,
     IonItem,
@@ -159,9 +180,12 @@ export const INTERVALO_AGENDA_MS = 60_000;
                       size="small"
                       [color]="b.color"
                       [attr.data-testid]="'accion-' + b.destino"
+                      [appTooltip]="b.etiqueta"
+                      [attr.aria-label]="b.etiqueta"
                       (click)="accionar(c, b)"
-                      >{{ b.etiqueta }}</ion-button
                     >
+                      <ion-icon slot="icon-only" [name]="icono(b.destino)"></ion-icon>
+                    </ion-button>
                   }
                 </ion-item>
               }
@@ -233,7 +257,12 @@ export class AgendaPage implements OnDestroy {
       .filter((g) => g.citas.length > 0);
   });
 
+  icono(destino: EstadoCita): string {
+    return ICONOS_ACCION[destino] ?? 'ellipse-outline';
+  }
+
   constructor() {
+    addIcons({ checkmarkOutline, walkOutline, medkitOutline, personRemoveOutline, closeOutline, ellipseOutline });
     this.api.obtenerCatalogos().subscribe({
       next: (cat) => {
         this.catalogos.set(cat);

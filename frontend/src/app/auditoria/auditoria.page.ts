@@ -7,11 +7,15 @@ import {
   IonSelect,
   IonSelectOption,
   IonSpinner,
+  IonIcon,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { chevronBackOutline, chevronForwardOutline } from 'ionicons/icons';
 
 import type { RangoFechas } from '../compartido/filtro-fechas.component';
 import { FiltroFechasComponent } from '../compartido/filtro-fechas.component';
 import { fechaHoraCl } from '../compartido/formato-fecha';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { PaginaAuditoria } from '../core/modelos';
 
@@ -26,10 +30,20 @@ export function textoEntidades(n: number, truncadas: boolean): string {
 /** §10.12 / §11.1 Registro de auditoría (solo jefa). */
 @Component({
   selector: 'app-auditoria',
-  imports: [IonContent, IonSelect, IonSelectOption, IonInput, IonButton, IonNote, IonSpinner, FiltroFechasComponent],
+  imports: [
+    IonIcon,
+    TooltipDirective,
+    IonContent,
+    IonSelect,
+    IonSelectOption,
+    IonInput,
+    IonButton,
+    IonNote,
+    IonSpinner,
+    FiltroFechasComponent,
+  ],
   template: `
     <ion-content class="ion-padding">
-      <h1>Auditoría</h1>
       <div class="filtros">
         <app-filtro-fechas (cambio)="cambiarFechas($event)" />
         <ion-input
@@ -111,17 +125,25 @@ export function textoEntidades(n: number, truncadas: boolean): string {
       </table>
 
       <div class="paginacion">
-        <ion-button data-testid="pagina-anterior" size="small" [disabled]="pagina() <= 1" (click)="irA(pagina() - 1)"
-          >Anterior</ion-button
-        >
+        <ion-button
+          data-testid="pagina-anterior"
+          size="small"
+          appTooltip="Página anterior"
+          aria-label="Página anterior"
+          [disabled]="pagina() <= 1"
+          (click)="irA(pagina() - 1)"
+          ><ion-icon slot="icon-only" name="chevron-back-outline"></ion-icon
+        ></ion-button>
         <ion-note data-testid="info-pagina">Página {{ pagina() }} de {{ paginas() }} · {{ total() }} eventos</ion-note>
         <ion-button
           data-testid="pagina-siguiente"
           size="small"
+          appTooltip="Página siguiente"
+          aria-label="Página siguiente"
           [disabled]="pagina() >= paginas()"
           (click)="irA(pagina() + 1)"
-          >Siguiente</ion-button
-        >
+          ><ion-icon slot="icon-only" name="chevron-forward-outline"></ion-icon
+        ></ion-button>
       </div>
     </ion-content>
   `,
@@ -163,6 +185,7 @@ export class AuditoriaPage {
   readonly paginas = computed(() => Math.max(1, Math.ceil(this.total() / TAMANO_PAGINA)));
 
   constructor() {
+    addIcons({ chevronBackOutline, chevronForwardOutline });
     this.cargar();
   }
 

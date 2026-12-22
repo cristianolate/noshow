@@ -1,17 +1,27 @@
-<ion-split-pane contentId="principal">
+<ion-split-pane contentId="principal" [class.colapsado]="colapsado()">
   <ion-menu contentId="principal">
     <ion-header>
       <ion-toolbar>
-        <ion-title>noshow</ion-title>
+        <div class="marca-menu">
+          <img class="logo" src="assets/icon/favicon.png" alt="" />
+          <span class="marca">No-Show: Gestión de Agenda</span>
+        </div>
       </ion-toolbar>
     </ion-header>
     <ion-content>
       <ion-list>
         @for (o of opciones(); track o.ruta) {
           <ion-menu-toggle [autoHide]="false">
-            <ion-item [routerLink]="o.ruta" routerLinkActive="activo" lines="none" detail="false">
+            <ion-item
+              [appTooltip]="colapsado() ? o.titulo : ''"
+              posicion="derecha"
+              [routerLink]="o.ruta"
+              routerLinkActive="activo"
+              lines="none"
+              detail="false"
+            >
               <ion-icon slot="start" [name]="o.icono"></ion-icon>
-              <ion-label>{{ o.titulo }}</ion-label>
+              <ion-label class="etiqueta">{{ o.titulo }}</ion-label>
             </ion-item>
           </ion-menu-toggle>
         }
@@ -22,12 +32,34 @@
   <div id="principal" class="principal">
     <ion-header>
       <ion-toolbar>
-        <ion-buttons slot="start"><ion-menu-button aria-label="Abrir menú"></ion-menu-button></ion-buttons>
+        <ion-buttons slot="start">
+          <ion-menu-button data-testid="abrir-menu" aria-label="Abrir menú"></ion-menu-button>
+          <ion-button
+            class="alternar-menu"
+            fill="clear"
+            data-testid="alternar-menu-lateral"
+            [appTooltip]="colapsado() ? 'Expandir menú' : 'Contraer menú'"
+            [attr.aria-label]="colapsado() ? 'Expandir menú' : 'Contraer menú'"
+            [attr.aria-expanded]="!colapsado()"
+            (click)="alternarMenu()"
+          >
+            <ion-icon slot="icon-only" src="assets/icon/panel-lateral.svg"></ion-icon>
+          </ion-button>
+        </ion-buttons>
         <ion-title>{{ titulo() }}</ion-title>
         <ion-buttons slot="end">
           <app-reloj-sistema></app-reloj-sistema>
           @if (usuario()) {
-            <ion-button data-testid="ver-tour" fill="outline" size="small" (click)="verTour()">Ver tour</ion-button>
+            <ion-button
+              data-testid="ver-tour"
+              fill="outline"
+              size="small"
+              appTooltip="Ver tour"
+              aria-label="Ver tour"
+              (click)="verTour()"
+            >
+              <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+            </ion-button>
           }
           @if (usuario(); as u) {
             <span class="usuario" data-testid="usuario">{{ u.nombre }} · {{ rolTexto() }}</span>

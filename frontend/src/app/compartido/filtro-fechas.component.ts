@@ -30,7 +30,7 @@ export interface RangoFechas {
       (ionInput)="fijarHasta($any($event).detail.value)"
     ></ion-input>
   `,
-  styles: ':host { display: flex; gap: 8px; flex-wrap: wrap; }',
+  styles: ':host { display: flex; gap: 12px; flex-wrap: nowrap; } ion-input { flex: 1 1 0; min-width: 0; }',
 })
 export class FiltroFechasComponent {
   readonly valorInicial = input<RangoFechas>({ desde: null, hasta: null });

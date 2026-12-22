@@ -22,3 +22,88 @@ ion-item.activo {
   --background: var(--ion-color-light);
   font-weight: 600;
 }
+.marca-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  min-height: 56px;
+  overflow: hidden;
+}
+.logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+.marca {
+  font-family: var(--app-fuente-titulo, inherit);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 200px;
+  opacity: 1;
+  transition:
+    max-width 600ms ease,
+    opacity 400ms ease;
+}
+.etiqueta {
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 200px;
+  opacity: 1;
+  transition:
+    max-width 600ms ease,
+    opacity 400ms ease;
+}
+/* Menú contraído: solo íconos y logo (rail de 72 px); el contenido ocupa el resto. */
+ion-menu {
+  transition:
+    width 600ms ease,
+    min-width 600ms ease,
+    max-width 600ms ease;
+}
+ion-split-pane.colapsado {
+  --side-width: 72px;
+  --side-min-width: 72px;
+  --side-max-width: 72px;
+}
+ion-split-pane.colapsado ion-menu {
+  --width: 72px;
+  --min-width: 72px;
+  --max-width: 72px;
+}
+ion-split-pane.colapsado .marca,
+ion-split-pane.colapsado .etiqueta {
+  max-width: 0;
+  opacity: 0;
+}
+ion-menu ion-icon {
+  font-size: 28px;
+  transition: font-size 600ms ease;
+}
+ion-split-pane.colapsado ion-menu ion-icon {
+  font-size: 34px;
+}
+ion-menu ion-item {
+  --padding-start: 19px;
+  --inner-padding-end: 0;
+}
+.alternar-menu {
+  display: none;
+}
+@media (min-width: 768px) {
+  .alternar-menu {
+    display: inline-block;
+  }
+}
+.alternar-menu ion-icon {
+  font-size: 26px;
+}
+[data-testid='ver-tour'] {
+  --border-radius: 12px;
+}
+.principal {
+  min-width: 0;
+}

@@ -10,11 +10,15 @@ import {
   IonTextarea,
   IonToggle,
   ToastController,
+  IonIcon,
 } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { checkmarkCircleOutline, closeCircleOutline, callOutline, sendOutline } from 'ionicons/icons';
 
 import { fechaHoraCl } from '../compartido/formato-fecha';
 import { RiesgoBadgeComponent } from '../compartido/riesgo-badge.component';
 import { TablaOfertasComponent } from '../compartido/tabla-ofertas.component';
+import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { CandidatosRespuesta, CodigoError, CupoDetalle, ErrorApi, RespuestaOfertaEnviable } from '../core/modelos';
 import { RelojService } from '../core/reloj.service';
@@ -34,6 +38,8 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
 @Component({
   selector: 'app-cupo',
   imports: [
+    IonIcon,
+    TooltipDirective,
     IonContent,
     IonButton,
     IonChip,
@@ -83,19 +89,33 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
                 (ionInput)="observacion.set(($any($event).detail.value ?? '').toString())"
               ></ion-textarea>
               <div class="respuestas">
-                <ion-button size="large" color="success" data-testid="resp-acepta" (click)="responder('acepta')"
-                  >Aceptó</ion-button
-                >
-                <ion-button size="large" color="danger" data-testid="resp-rechaza" (click)="responder('rechaza')"
-                  >Rechazó</ion-button
-                >
+                <ion-button
+                  size="large"
+                  color="success"
+                  data-testid="resp-acepta"
+                  appTooltip="Aceptó"
+                  aria-label="Aceptó"
+                  (click)="responder('acepta')"
+                  ><ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon
+                ></ion-button>
+                <ion-button
+                  size="large"
+                  color="danger"
+                  data-testid="resp-rechaza"
+                  appTooltip="Rechazó"
+                  aria-label="Rechazó"
+                  (click)="responder('rechaza')"
+                  ><ion-icon slot="icon-only" name="close-circle-outline"></ion-icon
+                ></ion-button>
                 <ion-button
                   size="large"
                   color="medium"
                   data-testid="resp-no-contesta"
+                  appTooltip="No contestó"
+                  aria-label="No contestó"
                   (click)="responder('no_contesta')"
-                  >No contestó</ion-button
-                >
+                  ><ion-icon slot="icon-only" name="call-outline"></ion-icon
+                ></ion-button>
               </div>
             }
           </section>
@@ -152,7 +172,13 @@ const CONFLICTOS_ACEPTAR: CodigoError[] = ['PACIENTE_CON_CITA_A_ESA_HORA', 'BOX_
             }
           }
           @if (puedeOfrecer(); as pac) {
-            <ion-button data-testid="ofrecer" (click)="ofrecer()">Ofrecer a {{ pac }}</ion-button>
+            <ion-button
+              data-testid="ofrecer"
+              [appTooltip]="'Ofrecer a ' + pac"
+              [attr.aria-label]="'Ofrecer a ' + pac"
+              (click)="ofrecer()"
+              ><ion-icon slot="icon-only" name="send-outline"></ion-icon
+            ></ion-button>
           }
         </section>
 
@@ -240,6 +266,7 @@ export class CupoPage {
   });
 
   constructor() {
+    addIcons({ checkmarkCircleOutline, closeCircleOutline, callOutline, sendOutline });
     this.cargar();
   }
 
