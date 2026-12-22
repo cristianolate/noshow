@@ -83,7 +83,7 @@ cat > /usr/local/bin/noshow-respaldo.sh <<SCRIPT
 set -euo pipefail
 umask 077
 cd "${APP_DIR}"
-# D124: no se hace `source` de .env.prod (valores con $, espacios o comillas); se leen solo 2 variables.
+# D124: no se hace source de .env.prod (valores con $, espacios o comillas); se leen solo 2 variables.
 leer_var() { sed -n "s/^\$1=//p" .env.prod | head -n 1; }
 POSTGRES_USER="\$(leer_var POSTGRES_USER)"
 POSTGRES_DB="\$(leer_var POSTGRES_DB)"
