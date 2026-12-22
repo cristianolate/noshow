@@ -147,4 +147,3 @@ def test_build_prod_sin_css_critico_inline_d126():
     prod = conf["projects"]["app"]["architect"]["build"]["configurations"]["production"]
     assert prod["optimization"]["styles"]["inlineCritical"] is False
     assert "script-src 'self'" in _txt("deploy/Caddyfile")
-
