@@ -10,6 +10,7 @@ import type { RangoFechas } from '../compartido/filtro-fechas.component';
 import { FiltroFechasComponent } from '../compartido/filtro-fechas.component';
 import { KpiCardComponent } from '../compartido/kpi-card.component';
 import { TablaOfertasComponent } from '../compartido/tabla-ofertas.component';
+import { TarjetaTablaComponent } from '../compartido/tarjeta-tabla.component';
 import { TooltipDirective } from '../compartido/tooltip.directive';
 import { ApiService } from '../core/api.service';
 import type { Catalogos, Oferta, PanelResumen, SerieDiariaItem } from '../core/modelos';
@@ -27,6 +28,7 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
     IonButton,
     IonIcon,
     TooltipDirective,
+    TarjetaTablaComponent,
     RouterLink,
     BaseChartDirective,
     FiltroFechasComponent,
@@ -137,27 +139,24 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
         </div>
 
         <div class="fila tablas">
-          <section class="panel-card">
-            <h2>Motivos de cancelación</h2>
-            <div class="tabla-scroll">
-              <table data-testid="tabla-motivos">
-                <thead>
+          <app-tarjeta-tabla titulo="Motivos de cancelación"
+            ><table class="tabla-datos" data-testid="tabla-motivos">
+              <thead>
+                <tr>
+                  <th>Motivo</th>
+                  <th>Cantidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (m of r.motivos_cancelacion; track m.motivo) {
                   <tr>
-                    <th>Motivo</th>
-                    <th>Cantidad</th>
+                    <td data-label="Motivo">{{ m.etiqueta }}</td>
+                    <td data-label="Cantidad">{{ m.cantidad }}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  @for (m of r.motivos_cancelacion; track m.motivo) {
-                    <tr>
-                      <td>{{ m.etiqueta }}</td>
-                      <td>{{ m.cantidad }}</td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            </div>
-          </section>
+                }
+              </tbody>
+            </table></app-tarjeta-tabla
+          >
           <section class="panel-card">
             <h2>Embudo de ofertas</h2>
             <ul data-testid="embudo" class="embudo">
@@ -171,35 +170,32 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
           </section>
         </div>
 
-        <section class="panel-card">
-          <h2>Por especialidad</h2>
-          <div class="tabla-scroll">
-            <table data-testid="tabla-especialidades">
-              <thead>
-                <tr>
-                  <th>Especialidad</th>
-                  <th>Citas</th>
-                  <th>No asistió</th>
-                  <th>Liberados</th>
-                  <th>Recuperados</th>
-                  <th>Tasa</th>
+        <app-tarjeta-tabla class="bloque" titulo="Por especialidad"
+          ><table class="tabla-datos" data-testid="tabla-especialidades">
+            <thead>
+              <tr>
+                <th>Especialidad</th>
+                <th>Citas</th>
+                <th>No asistió</th>
+                <th>Liberados</th>
+                <th>Recuperados</th>
+                <th>Tasa</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of r.por_especialidad; track e.especialidad.codigo) {
+                <tr data-testid="fila-especialidad">
+                  <td data-label="Especialidad">{{ e.especialidad.glosa }}</td>
+                  <td data-label="Citas">{{ e.citas_programadas }}</td>
+                  <td data-label="No asistió">{{ e.no_asistio }}</td>
+                  <td data-label="Liberados">{{ e.cupos_liberados }}</td>
+                  <td data-label="Recuperados">{{ e.cupos_recuperados }}</td>
+                  <td data-label="Tasa">{{ pct(e.tasa_recuperacion) }}</td>
                 </tr>
-              </thead>
-              <tbody>
-                @for (e of r.por_especialidad; track e.especialidad.codigo) {
-                  <tr data-testid="fila-especialidad">
-                    <td>{{ e.especialidad.glosa }}</td>
-                    <td>{{ e.citas_programadas }}</td>
-                    <td>{{ e.no_asistio }}</td>
-                    <td>{{ e.cupos_liberados }}</td>
-                    <td>{{ e.cupos_recuperados }}</td>
-                    <td>{{ pct(e.tasa_recuperacion) }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        </section>
+              }
+            </tbody>
+          </table></app-tarjeta-tabla
+        >
       }
 
       <section class="panel-card">
@@ -285,37 +281,14 @@ import { construirConsultaPanel, datosCausas, datosSerieDiaria, LINEA_BASE, porc
       position: relative;
       height: 300px;
     }
-    .tabla-scroll {
-      overflow-x: auto;
+    .bloque {
+      margin-bottom: 16px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ion-color-medium-shade, #5c5c5c);
-      border-bottom: 2px solid var(--app-primary-soft, #f1eaf6);
-    }
-    td,
-    th {
-      padding: 8px 12px;
-      text-align: left;
-    }
-    td {
-      border-bottom: 1px solid #eee;
-    }
-    tbody tr:nth-child(even) {
-      background: #faf8fc;
-    }
-    tbody tr:hover {
-      background: var(--app-primary-soft, #f1eaf6);
-    }
-    td:not(:first-child),
-    th:not(:first-child) {
-      text-align: right;
+    @media (min-width: 768px) {
+      app-tarjeta-tabla td:not(:first-child),
+      app-tarjeta-tabla th:not(:first-child) {
+        text-align: right;
+      }
     }
     .embudo {
       list-style: none;

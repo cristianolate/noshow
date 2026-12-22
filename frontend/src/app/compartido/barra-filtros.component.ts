@@ -51,8 +51,10 @@ const CONSULTA_MOVIL = '(max-width: 767px)';
     :host {
       display: block;
     }
+    /* La página puede fijar --filtros-display: grid y --filtros-columnas para ordenar los controles. */
     .fila {
-      display: flex;
+      display: var(--filtros-display, flex);
+      grid-template-columns: var(--filtros-columnas, none);
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
