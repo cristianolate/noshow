@@ -4,7 +4,7 @@
 
 - Sprint: Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3
 - Rama: mejora-ui (desde `main` con el PR #36 fusionado)
-- Fase: implementación
+- Fase: verificación (revisión hecha: docs/sprints/mejora-ui/REVISION.md)
 - Issue en curso: ninguno (terminados: #38 UI-1, #39 UI-2, #41 UI-4, #42 UI-5, #43 UI-6, #40 UI-3, #44 UI-7, #45 UI-8)
 - Issues: 8/8 (#38–#45; `docs/sprints/mejora-ui/issues.json`)
 - Plan: `docs/sprints/mejora-ui/PLAN.md`

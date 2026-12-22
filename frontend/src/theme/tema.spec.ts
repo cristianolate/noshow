@@ -64,4 +64,15 @@ describe('tema (§23)', () => {
       expect(contraste(fg, bg), `${fg} sobre ${bg}`).toBeGreaterThanOrEqual(4.5);
     }
   });
+
+  it('el viewport no bloquea el zoom (WCAG 1.4.4)', () => {
+    expect(indexHtml).not.toMatch(/user-scalable\s*=\s*no/);
+    expect(indexHtml).not.toMatch(/maximum-scale/);
+  });
+
+  it('el menú contraído (72 px) solo aplica desde 768 px; en móvil el panel conserva su ancho', () => {
+    const scss = leer('src/app/layout/layout.component.scss');
+    const fuera = scss.replace(/@media \(min-width: 768px\) \{[\s\S]*?\n\}\n/g, '');
+    expect(fuera).not.toMatch(/ion-split-pane\.colapsado/);
+  });
 });
