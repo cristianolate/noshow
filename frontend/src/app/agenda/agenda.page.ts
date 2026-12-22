@@ -100,16 +100,16 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
             <ion-select-option [value]="c.centro_id">{{ c.nombre }}</ion-select-option>
           }
         </ion-select>
-        <ion-segment [value]="agruparPor()" (ionChange)="cambiarAgrupacion($any($event).detail.value)">
-          <ion-segment-button value="profesional">Por profesional</ion-segment-button>
-          <ion-segment-button value="box">Por box</ion-segment-button>
-        </ion-segment>
         <ion-searchbar
           placeholder="Buscar por código de paciente"
           data-testid="buscador"
           (ionInput)="busqueda.set(($any($event).detail.value ?? '').toString())"
         ></ion-searchbar>
       </app-barra-filtros>
+      <ion-segment class="agrupacion" [value]="agruparPor()" (ionChange)="cambiarAgrupacion($any($event).detail.value)">
+        <ion-segment-button value="profesional">Por profesional</ion-segment-button>
+        <ion-segment-button value="box">Por box</ion-segment-button>
+      </ion-segment>
 
       <app-chips-estado
         [conteos]="agenda()?.resumen?.por_estado ?? {}"
@@ -196,20 +196,23 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
   `,
   styles: `
     .controles {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      align-items: center;
+      --filtros-display: grid;
+      --filtros-columnas: minmax(0, 1fr);
     }
     @media (min-width: 768px) {
       .controles {
-        grid-template-columns: 1fr 1fr;
+        --filtros-columnas: minmax(150px, 1fr) minmax(150px, 1fr);
       }
     }
+    /* Fecha, centro y búsqueda en una sola fila, con «Limpiar» al final. Las pestañas van fuera de la barra para verse también en móvil. */
     @media (min-width: 992px) {
       .controles {
-        grid-template-columns: 180px minmax(180px, 1fr) auto minmax(220px, 1.2fr);
+        --filtros-columnas: 180px minmax(180px, 1fr) minmax(220px, 1.2fr) auto;
       }
+    }
+    .agrupacion {
+      max-width: 420px;
+      margin-top: 8px;
     }
     .controles ion-searchbar {
       padding: 0;
