@@ -1,0 +1,59 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    env:
+      VM_HOST: ${{ secrets.VM_HOST }}
+      VM_USER: ${{ secrets.VM_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Compilar el frontend (nunca en la e2-micro, D110)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Configurar SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/id_cd
+          chmod 600 ~/.ssh/id_cd
+          printf '%s\n' "${{ secrets.VM_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Actualizar código en la VM
+        run: |
+          ssh -i ~/.ssh/id_cd "$VM_USER@$VM_HOST" "cd ~/noshow && git pull --ff-only"
+      - name: Copiar el frontend compilado
+        run: |
+          rsync -az --delete -e "ssh -i ~/.ssh/id_cd" frontend/www/ "$VM_USER@$VM_HOST:noshow/frontend/www/"
+      - name: Reconstruir y migrar
+        run: |
+          ssh -i ~/.ssh/id_cd "$VM_USER@$VM_HOST" 'set -e; cd ~/noshow
+            C="docker compose -f docker-compose.prod.yml --env-file .env.prod"
+            $C up -d --build
+            $C exec -T backend alembic upgrade head'
+      - name: Humo final
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 10 "https://$VM_HOST/api/salud"; then exit 0; fi
+            sleep 10
+          done
+          echo "El humo falló: /api/salud no respondió 200" >&2
+          exit 1

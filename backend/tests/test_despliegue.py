@@ -55,3 +55,21 @@ def test_env_prod_ignorado_y_ejemplo_sin_secretos():
     t = _txt(".env.prod.example")
     for k in ("POSTGRES_PASSWORD", "APP_DB_USER", "APP_DB_PASSWORD", "DOMINIO", "CORS_ORIGINS"):
         assert k in t
+
+
+def test_workflow_cd():
+    t = _txt(".github/workflows/deploy.yml")
+    assert "branches: [main]" in t and "workflow_dispatch" in t
+    for s in (
+        "npm run build",
+        "rsync",
+        "git pull --ff-only",
+        "up -d --build",
+        "alembic upgrade head",
+        "/api/salud",
+    ):
+        assert s in t, s
+    for s in ("VM_HOST", "VM_USER", "VM_SSH_KEY", "VM_KNOWN_HOSTS"):
+        assert f"secrets.{s}" in t, s
+    assert "StrictHostKeyChecking=no" not in t
+    assert "curl -fsS" in t
