@@ -1,16 +1,17 @@
 """Recorre el guion de demo D27 contra la API real (solo stdlib).
 
-Uso: python scripts/demo_d27.py [URL_BASE]   (por defecto http://localhost:8000/api)
+Uso: python scripts/demo_d27.py [URL_BASE]   (por defecto http://localhost:$NOSHOW_API_PORT o 8000/api)
 Requiere BD importada (`tareas.py import`) y la API levantada. Modifica la BD de desarrollo.
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000/api").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else f"http://localhost:{os.environ.get('NOSHOW_API_PORT', '8000')}/api").rstrip("/")
 usuario = {"id": None}
 fallas = []
 
