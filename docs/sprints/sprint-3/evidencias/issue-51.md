@@ -1,0 +1,12 @@
+# Evidencia S3-03 (#51) — CI en GitHub Actions
+
+**Hecho:** `.github/workflows/ci.yml` (en `pull_request` y `push` a `main`/`sprint-*`) con tres jobs:
+- `backend`: servicio `postgres:15`, crea `noshow`, `noshow_test`, `noshow_test_importacion` con `btree_gist`; `ruff check`, `ruff format --check`, `pytest -m "not rendimiento"`.
+- `frontend`: `npm ci`, `npm run lint`, `npm run test:unit`, `npm run build`, Playwright (Chromium) e2e con API mockeada.
+- `humo-compose`: `docker compose -f docker-compose.prod.yml up -d --build` con `DOMINIO=http://localhost`; `curl` a `/api/salud` espera 200.
+
+**Pruebas:** el workflow es la prueba; sintaxis YAML validada localmente. Enlace a la ejecución verde: ver el check del PR del sprint (se completa al ejecutar el PR).
+
+**Para el usuario (PR):** en GitHub, Settings > Branches > regla de `main` > «Require status checks to pass» y marcar `backend`, `frontend` y `humo-compose`.
+
+**Decisiones:** D114.
