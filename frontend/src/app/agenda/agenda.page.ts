@@ -12,7 +12,6 @@ import {
   IonSegmentButton,
   IonSelect,
   IonSelectOption,
-  IonSpinner,
   ToastController,
   IonIcon,
 } from '@ionic/angular/standalone';
@@ -26,7 +25,11 @@ import {
   ellipseOutline,
 } from 'ionicons/icons';
 
-import { ESTADOS_CITA, EstadoChipComponent, infoEstado } from '../compartido/estado-chip.component';
+import { BarraFiltrosComponent } from '../compartido/barra-filtros.component';
+import { ChipsEstadoComponent } from '../compartido/chips-estado.component';
+import { EstadoChipComponent } from '../compartido/estado-chip.component';
+import type { EstadoVista } from '../compartido/estado-vista.component';
+import { EstadoVistaComponent } from '../compartido/estado-vista.component';
 import { fechaCl } from '../compartido/formato-fecha';
 import { KpiCardComponent } from '../compartido/kpi-card.component';
 import { RiesgoBadgeComponent } from '../compartido/riesgo-badge.component';
@@ -63,14 +66,16 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
     IonSegment,
     IonSegmentButton,
     IonSearchbar,
-    IonSpinner,
     EstadoChipComponent,
+    BarraFiltrosComponent,
+    ChipsEstadoComponent,
+    EstadoVistaComponent,
     RiesgoBadgeComponent,
     KpiCardComponent,
   ],
   template: `
     <ion-content class="ion-padding">
-      <div class="controles">
+      <app-barra-filtros class="controles" [activos]="filtrosActivos()" (limpiar)="limpiarFiltros()">
         <ion-select
           label="Fecha"
           labelPlacement="floating"
@@ -104,52 +109,39 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
           data-testid="buscador"
           (ionInput)="busqueda.set(($any($event).detail.value ?? '').toString())"
         ></ion-searchbar>
-      </div>
+      </app-barra-filtros>
 
-      <div class="chips" data-testid="filtro-estados">
-        @for (e of estados; track e) {
-          <ion-chip
-            [outline]="!estadosActivos().has(e)"
-            [color]="info(e).color"
-            [attr.data-testid]="'filtro-' + e"
-            [attr.aria-pressed]="estadosActivos().has(e)"
-            role="button"
-            tabindex="0"
-            (click)="alternarEstado(e)"
-            (keydown.enter)="alternarEstado(e)"
-            (keydown.space)="alternarEstado(e); $event.preventDefault()"
-            >{{ info(e).etiqueta }} {{ agenda()?.resumen?.por_estado?.[e] ?? 0 }}</ion-chip
-          >
-        }
-      </div>
+      <app-chips-estado
+        [conteos]="agenda()?.resumen?.por_estado ?? {}"
+        [activos]="estadosActivos()"
+        (alternar)="alternarEstado($event)"
+      />
 
-      @if (error()) {
-        <p data-testid="error">No se pudo cargar la agenda.</p>
-      } @else if (agenda() === null) {
-        <ion-spinner />
-      } @else {
-        <div class="resumen" data-testid="resumen">
-          <app-kpi-card titulo="Total de citas" icono="stats-chart-outline" [valor]="agenda()!.resumen.total" />
-          <app-kpi-card
-            titulo="Pacientes en riesgo"
-            icono="alert-circle-outline"
-            tono="danger"
-            [valor]="agenda()!.resumen.pacientes_en_riesgo"
-          />
-          <app-kpi-card
-            titulo="Cupos abiertos"
-            icono="hourglass-outline"
-            tono="success"
-            [valor]="agenda()!.resumen.cupos_abiertos"
-          />
-        </div>
+      <app-estado-vista
+        [estado]="vista()"
+        testidError="error"
+        testidVacio="agenda-vacia"
+        mensajeError="No se pudo cargar la agenda."
+        mensajeVacio="Este centro no tiene agenda cargada para esta fecha. Los datos de demostración solo incluyen agenda del centro CEN-01; elige otro centro o fecha para ver citas."
+        (reintentar)="reintentar()"
+      >
+        @if (agenda()) {
+          <div class="kpi-grid" data-testid="resumen">
+            <app-kpi-card titulo="Total de citas" icono="stats-chart-outline" [valor]="agenda()!.resumen.total" />
+            <app-kpi-card
+              titulo="Pacientes en riesgo"
+              icono="alert-circle-outline"
+              tono="danger"
+              [valor]="agenda()!.resumen.pacientes_en_riesgo"
+            />
+            <app-kpi-card
+              titulo="Cupos abiertos"
+              icono="hourglass-outline"
+              tono="success"
+              [valor]="agenda()!.resumen.cupos_abiertos"
+            />
+          </div>
 
-        @if (agenda()!.resumen.total === 0) {
-          <p data-testid="agenda-vacia">
-            Este centro no tiene agenda cargada para esta fecha. Los datos de demostración solo incluyen agenda del
-            centro CEN-01; elige otro centro o fecha para ver citas.
-          </p>
-        } @else {
           <div class="lista">
             @for (g of gruposFiltrados(); track g.clave) {
               <div class="grupo" data-testid="grupo">{{ g.etiqueta }}</div>
@@ -199,7 +191,7 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
             <ion-note>Ninguna cita coincide con los filtros.</ion-note>
           }
         }
-      }
+      </app-estado-vista>
     </ion-content>
   `,
   styles: `
@@ -221,27 +213,6 @@ const ICONOS_ACCION: Partial<Record<EstadoCita, string>> = {
     }
     .controles ion-searchbar {
       padding: 0;
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin: 4px 0 8px;
-    }
-    .chips ion-chip {
-      cursor: pointer;
-      min-height: 32px;
-    }
-    .resumen {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    @media (max-width: 575px) {
-      .resumen {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
     .lista {
       background: #fff;
@@ -316,8 +287,6 @@ export class AgendaPage implements OnDestroy {
   private readonly toasts = inject(ToastController);
   private temporizador: ReturnType<typeof setInterval> | null = null;
 
-  protected readonly estados = ESTADOS_CITA;
-  protected readonly info = infoEstado;
   protected readonly fechaCl = fechaCl;
   protected readonly hora = horaCl;
 
@@ -400,6 +369,25 @@ export class AgendaPage implements OnDestroy {
     this.agruparPor.set(a);
     this.cargar();
   }
+  readonly vista = computed<EstadoVista>(() => {
+    if (this.error()) return 'error';
+    const a = this.agenda();
+    if (a === null) return 'cargando';
+    return a.resumen.total === 0 ? 'vacio' : 'datos';
+  });
+
+  readonly filtrosActivos = computed(() => (this.busqueda().trim() ? 1 : 0) + this.estadosActivos().size);
+
+  limpiarFiltros(): void {
+    this.busqueda.set('');
+    this.estadosActivos.set(new Set());
+  }
+
+  reintentar(): void {
+    this.error.set(false);
+    this.cargar();
+  }
+
   alternarEstado(e: EstadoCita): void {
     const s = new Set(this.estadosActivos());
     if (!s.delete(e)) s.add(e);

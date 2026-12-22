@@ -27,7 +27,10 @@ export function infoEstado(estado: EstadoCita): InfoEstado {
 @Component({
   selector: 'app-estado-chip',
   imports: [IonChip],
-  template: `<ion-chip [color]="info().color" data-testid="estado-chip">{{ info().etiqueta }}</ion-chip>`,
+  styles: 'ion-chip.informativo { cursor: default; pointer-events: none; }',
+  template: `<ion-chip class="informativo" [color]="info().color" data-testid="estado-chip">{{
+    info().etiqueta
+  }}</ion-chip>`,
 })
 export class EstadoChipComponent {
   readonly estado = input.required<EstadoCita>();

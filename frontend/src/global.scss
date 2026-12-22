@@ -33,3 +33,62 @@ ion-grid {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* KPIs en grilla: 2 columnas en móvil, 3 o más en escritorio (§23) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (min-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+/* tabla-datos: tabla desde 768 px; bajo 768 px cada fila es una tarjeta etiqueta–valor (usa data-label en td) */
+table.tabla-datos {
+  display: table;
+  width: 100%;
+  overflow: visible;
+  border-collapse: collapse;
+}
+table.tabla-datos th,
+table.tabla-datos td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+@media (max-width: 767px) {
+  table.tabla-datos,
+  table.tabla-datos tbody,
+  table.tabla-datos tr,
+  table.tabla-datos td {
+    display: block;
+  }
+  table.tabla-datos thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  table.tabla-datos tr {
+    margin-bottom: 8px;
+    background: #fff;
+    border-radius: var(--app-radio, 8px);
+    box-shadow: var(--app-sombra, 0 1px 4px rgba(0, 0, 0, 0.12));
+  }
+  table.tabla-datos td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  table.tabla-datos td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--ion-color-medium-shade, #5c5c5c);
+  }
+}
