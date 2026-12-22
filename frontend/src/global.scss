@@ -59,6 +59,7 @@ table.tabla-datos td {
   text-align: left;
   padding: 8px 12px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  overflow-wrap: anywhere; /* rutas y códigos largos no ensanchan la tabla (820 px con menú de íconos) */
 }
 @media (max-width: 767px) {
   table.tabla-datos,
