@@ -340,7 +340,7 @@ Sprint 3 (documentación, despliegue en GCP y CI/CD) se generó con el mismo cic
 Validación del Sprint 3 (`docs/sprints/sprint-3/`):
 
 - Revisión: 0 críticos, 1 alto, 6 medios y 6 bajos. Se corrigieron el alto y los 6 medios; quedan diferidos los 6 bajos (`REVISION.md`).
-- Verificación: 344 pruebas de backend (más 2 de rendimiento, p95 de 45,9 ms) y 151 de frontend, sin fallas; cobertura 93 %; CI en verde en el commit `55c073d`. Quedan abiertas la protección de `main` y el cierre de los issues #49 a #58 (`VERIFICACION.md`).
+- Verificación: 344 pruebas de backend (más 2 de rendimiento, p95 de 45,9 ms) y 151 de frontend, sin fallas; cobertura 93 %; CI en verde en los commits `b719b07` y `e6e03a9` (en `092b8db` y `55c073d` no hay run registrado: pendiente de verificar). Quedan abiertas la protección de `main` y el cierre de los issues #49 a #58 (`VERIFICACION.md`).
 - Errores de la IA detectados y corregidos: Caddyfile con sintaxis inválida, formato pendiente y BD de CI en UTC (CI); secretos SSH interpolados en el CD (alto); humo del CD con la IP frente al certificado; `X-Forwarded-For` no confiado, así que `ip_origen` no servía; tope de rango incompleto; contraseña de BD sin codificar; y el supuesto de que CL Core 2.0.0 estaba vigente (la publicada es 1.9.3). Detalle en `docs/sprints/sprint-3/INFORME.md`.
 - Correcciones del usuario: ninguna en `docs/proceso/CORRECCIONES.md`. Sus decisiones (aprobación de cada comando de `gcloud`, reimportación de la demo y aceptación de la verificación con fallas abiertas) están en `docs/proceso/prompts.jsonl`.
 
@@ -350,16 +350,16 @@ Datos del proceso (`docs/proceso/BITACORA.md`, generada por `scripts/bitacora.py
 |---|---|---|---|---|
 | 1 — Frontend | 29 | 8 | 11 | 11 |
 | 2 — Backend, estándares e integración | 29 | 6 | 15 | 6 |
-| 3 — Documentación, despliegue en GCP y CI/CD | 33 | 5 | 4 | 4 |
+| 3 — Documentación, despliegue en GCP y CI/CD | 34 | 6 | 23 | 8 |
 | Mejora UI | 32 | 12 | 13 | 5 |
 
-- Commits asistidos por Claude (trailer `Co-Authored-By`): 108. Commits del usuario: 10, todos fusiones o el commit inicial; ninguna corrección de código registrada.
+- Commits asistidos por Claude (trailer `Co-Authored-By`): 109. Commits del usuario: 10, todos fusiones o el commit inicial; ninguna corrección de código registrada.
 - Qué se revisó a mano: las decisiones de datos §6.2 (D51–D55), el guion de demo (D27), la fusión de cada PR y la ejecución de cada comando de despliegue.
 - Pruebas que fallaban antes de implementar: se exigió en cada issue; dos casos sin fase roja quedaron declarados (issues #24, #29 y #41).
 - Verificación contra `ejemplos_aceptacion.json`: `backend/tests/aceptacion/test_ejemplos_json.py`.
 - Revisión de SQL con `EXPLAIN`: `tests/rendimiento/test_lista_5000.py` afirma `Index Scan` sobre `idx_lista_espera_orden` (sección 8).
 - Errores de la IA detectados y corregidos: ver los listados por sprint más arriba; en el Sprint 3, `fhir-validate` mostró 3 errores en extensiones propias que quedan documentados como brecha, no ocultos.
-- Límite del registro: los hooks no capturan el modelo efectivo por solicitud, y `cambios.jsonl` subregistra las ediciones frente a los archivos cambiados.
+- Límite del registro: los hooks no capturan el modelo efectivo por solicitud. `cambios.jsonl` registra 23 ediciones de Claude en el Sprint 3 (8 archivos); si el registro está completo no se puede comprobar desde el repo (pendiente de verificar).
 
 ## 10. Datos
 

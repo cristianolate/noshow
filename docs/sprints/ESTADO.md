@@ -4,7 +4,7 @@
 
 - Sprint: 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`)
 - Rama: sprint-3-docs-deploy (desde `main` con #46 y #47 fusionados)
-- Fase: cierre (informe `docs/sprints/sprint-3/INFORME.md` y bitácora generados; pendiente el PR y `/sprint-cerrar 3`)
+- Fase: cierre (informe `docs/sprints/sprint-3/INFORME.md` y bitácora regenerados el 22-12-2026 con `/documentar 3`; pendiente el PR y `/sprint-cerrar 3`)
 - Issue en curso: ninguno. S3-00 a S3-10 con evidencia (#48–#58); en GitHub solo #48 está cerrado. Falta cerrar #49–#58 en `/sprint-cerrar`
 - Issues: 11/11 con evidencia (`docs/sprints/sprint-3/issues.json`); S3-07 #55 con captura de la SPA pendiente
 - Plan: `docs/sprints/sprint-3/PLAN.md`

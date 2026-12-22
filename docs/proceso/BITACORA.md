@@ -8,12 +8,12 @@ _Generado por `scripts/bitacora.py`. No editar a mano._
 |---|---|---|---|---|
 | 1 — Frontend | 29 | 8 | 11 | 11 |
 | 2 — Backend, estándares de salud e integración | 29 | 6 | 15 | 6 |
-| 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`) | 33 | 5 | 4 | 4 |
+| 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`) | 34 | 6 | 23 | 8 |
 | Mejora UI — rediseño de la interfaz (spec `docs/spec/23-rediseno-ui.md`), antes del Sprint 3 | 32 | 12 | 13 | 5 |
 
 ## Commits
 
-- Asistidos por Claude (trailer Co-Authored-By): **108**
+- Asistidos por Claude (trailer Co-Authored-By): **109**
 - Hechos por el usuario (correcciones o cambios manuales): **10**
 
 ### Commits del usuario
@@ -162,3 +162,4 @@ Ver `docs/proceso/CORRECCIONES.md`.
 | 2026-12-22T07:36 | 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`) | sprint-3-docs-deploy | auto | <agent-message from="ab91e55bba658b139"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NO… |
 | 2026-12-22T07:40 | 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`) | sprint-3-docs-deploy | auto | Sí, acepto y pasa a documentación |
 | 2026-12-22T07:42 | 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`) | sprint-3-docs-deploy | auto | /documentar 3 |
+| 2026-12-22T07:55 | 3 — Documentación, despliegue en GCP y CI/CD (proyecto GCP `noshow-ucchristus`) | sprint-3-docs-deploy | auto | /documentar 3 |
