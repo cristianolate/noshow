@@ -114,12 +114,14 @@ export function textoEntidades(n: number, truncadas: boolean): string {
                   @if (e.entidades.length > 0) {
                     <details>
                       <summary>{{ textoEntidades(e.entidades.length, e.entidades_truncadas) }}</summary>
-                      @for (en of e.entidades; track $index) {
-                        <span>{{ en.tipo }}/{{ en.id }} </span>
-                      }
-                      @if (e.entidades_truncadas) {
-                        <span>…</span>
-                      }
+                      <ul class="entidades" data-testid="lista-entidades">
+                        @for (en of e.entidades; track $index) {
+                          <li>{{ en.tipo }}/{{ en.id }}</li>
+                        }
+                        @if (e.entidades_truncadas) {
+                          <li>…</li>
+                        }
+                      </ul>
                     </details>
                   } @else {
                     —
@@ -172,6 +174,44 @@ export function textoEntidades(n: number, truncadas: boolean): string {
     }
     table {
       font-size: 0.85rem;
+    }
+    /* Con poco ancho la tarjeta se desplaza en horizontal en vez de aplastar las columnas. */
+    @media (min-width: 768px) {
+      table {
+        min-width: 860px;
+      }
+    }
+    /* El detalle de entidades tiene ancho fijo y altura acotada: la columna no crece aunque haya muchas. */
+    details {
+      width: 240px;
+      max-width: 100%;
+    }
+    @media (max-width: 767px) {
+      details {
+        width: 100%;
+      }
+    }
+    summary {
+      cursor: pointer;
+    }
+    .entidades {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-height: 160px;
+      overflow-y: auto;
+      margin: 6px 0 0;
+      padding: 6px;
+      background: var(--app-primary-soft, #f1eaf6);
+      border-radius: var(--app-radio, 8px);
+    }
+    .entidades li {
+      padding: 2px 8px;
+      background: #fff;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
     }
   `,
 })
